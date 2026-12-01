@@ -97,6 +97,10 @@ function hallwayExit(plan, origin, kind = 'desk') {
       return [{ x: side, z: origin.z }, { x: side, z: aisle }, { x: 0, z: aisle }];
     }
   }
+  if (Math.abs(origin.z - root.work.z) < .02 && origin.x > root.work.x + 2 && origin.x < root.rest.x) {
+    const side = root.work.x + 2, aisle = root.work.z + 1.1;
+    return [{ x: side, z: origin.z }, { x: side, z: aisle }, { x: 0, z: aisle }];
+  }
   // Newly settled snapshots use their own seat geometry.
   const side = origin.x + (kind === 'executive' ? 2 : 1.15);
   return [{ x: side, z: origin.z }, { x: side, z: origin.z + 1.1 }, { x: 0, z: origin.z + 1.1 }];
@@ -104,6 +108,31 @@ function hallwayExit(plan, origin, kind = 'desk') {
 
 export function departureRoute(plan, origin) {
   return [...hallwayExit(plan, origin), companyEntrance(plan)];
+}
+
+export function handoffRoute(plan, origin, recipient) {
+  const control = plan.rooms[0];
+  const inControlStrip = point => point.z === control.work.z && point.x >= control.work.x && point.x <= control.rest.x + 1.15;
+  const viaHallway = inControlStrip(origin) && inControlStrip(recipient) ? [] : [hallwayExit(plan, origin), hallwayExit(plan, recipient).reverse()].flat();
+  const path = [];
+  for (const point of [origin, ...viaHallway, recipient]) {
+    const previous = path.at(-1), before = path.at(-2);
+    // Collapse overlapping aisles and corridors, including an out-and-back at their junction.
+    if (before && ((before.x === previous.x && previous.x === point.x) || (before.z === previous.z && previous.z === point.z))) path.pop();
+    if (path.at(-1)?.x !== point.x || path.at(-1)?.z !== point.z) path.push(point);
+  }
+  // Stop within passing distance along the walkable path, including in a side aisle.
+  let gap = 1.15;
+  for (let i = path.length - 1; i > 0; i--) {
+    const end = path[i], start = path[i - 1];
+    const length = Math.hypot(end.x - start.x, end.z - start.z);
+    if (length > gap) {
+      const fraction = gap / length;
+      return [...path.slice(1, i), { x: end.x + (start.x - end.x) * fraction, z: end.z + (start.z - end.z) * fraction }];
+    }
+    gap -= length;
+  }
+  return [];
 }
 
 // Row aisles join the central hallway; no route cuts through another workstation.

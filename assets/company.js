@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { retainedStages, controlTransitionRoute, planOffice, workstationRoute, isEmployed, companyEntrance, arrivalRoute, departureRoute } from './office-layout.js';
+import { retainedStages, controlTransitionRoute, planOffice, workstationRoute, handoffRoute, isEmployed, companyEntrance, arrivalRoute, departureRoute } from './office-layout.js';
 import { officeStyles } from './office-styles.js';
 import { createProps } from './office-props.js';
 import { buildActorModel } from './office-actor.js';
@@ -391,7 +391,7 @@ function startOffice() {
     actor.coffee = null; actor.coffeeRequest = null; actor.isDrinkingCoffee = false; actor.cup.visible = false;
     if (hadBreak && !actor.delivery) {
       if (reduced || paused || actor.member.isRoot) { actor.group.position.copy(actor.target); actor.route = []; }
-      else actor.route = deliveryRoute(actor, actor.target, actor.group.scale.x, false, actor.slotKind);
+      else actor.route = routeToStation(actor, actor.target, actor.slotKind);
     }
   }
 
@@ -447,16 +447,17 @@ function startOffice() {
     const room = officePlan?.rooms[0];
     return !!room && v.z >= room.back && v.z <= room.back + room.d && Math.abs(v.x - room.x) <= room.w / 2;
   };
-  function deliveryRoute(actor, destination, destinationScale, visiting = false, destinationKind = 'desk') {
+  function routeToStation(actor, destination, destinationKind) {
     const atExecutive = actor.group.position.distanceTo(rootDesk.target) < .2;
     const toExecutive = destination.distanceTo(rootDesk.target) < .2;
-    return workstationRoute(actor.group.position, destination, visiting,
+    return workstationRoute(actor.group.position, destination, false,
       toExecutive ? 'executive' : destinationKind, atExecutive ? 'executive' : actor.slotKind, officePlan)
       .map(point => new THREE.Vector3(point.x, .09, point.z));
   }
   function returnFromDelivery(actor) {
     const delivery = actor.delivery; delivery.phase = 'return'; delivery.returnTarget = actor.target.clone();
-    delivery.route = deliveryRoute(actor, actor.target, actor.group.scale.x, false, actor.slotKind); actor.document.visible = false;
+    delivery.route = actor.group.position.distanceTo(actor.target) > .05 ? routeToStation(actor, actor.target, actor.slotKind) : [];
+    actor.document.visible = false;
   }
   function approachRecipient(actor) {
     const delivery = actor.delivery;
@@ -464,7 +465,9 @@ function startOffice() {
     if (delivery.index >= delivery.targets.length) { returnFromDelivery(actor); return; }
     const recipient = actors.get(delivery.targets[delivery.index]);
     delivery.phase = 'outbound'; delivery.recipient = recipient.id;
-    delivery.route = deliveryRoute(actor, recipient.target, recipient.group.scale.x, true, recipient.slotKind);
+    delivery.recipientPosition = recipient.group.position.clone();
+    delivery.route = handoffRoute(officePlan, actor.group.position, delivery.recipientPosition)
+      .map(point => new THREE.Vector3(point.x, .09, point.z));
   }
   function updateDelivery(actor, dt) {
     if (reduced) {
@@ -480,32 +483,28 @@ function startOffice() {
     if (!actor.delivery) {
       const queue = deliveryQueues.get(actor.id);
       while (queue?.length && queue[0].expires < Date.now()) queue.shift();
-      if (!queue?.length || actor.route.length || actor.coffee) return;
+      if (!queue?.length || actor.coffee) return;
       actor.delivery = { ...queue.shift(), index: 0, phase: 'outbound', route: [], handed: 0 };
       approachRecipient(actor);
     }
     const delivery = actor.delivery;
     if (delivery.phase === 'return' && delivery.returnTarget.distanceTo(actor.target) > .05) returnFromDelivery(actor);
-    if (!delivery.route.length && delivery.phase === 'outbound') {
+    if (delivery.phase === 'outbound' || delivery.phase === 'handoff') {
       const recipient = actors.get(delivery.recipient);
-      if (!recipient) { delivery.index++; approachRecipient(actor); }
-      else if (actor.group.position.distanceTo(recipient.target) > 2.2) {
-        delivery.route = deliveryRoute(actor, recipient.target, 1, true, recipient.slotKind);
-      } else { delivery.phase = 'handoff'; delivery.hold = 0; }
+      if (!recipient) { delivery.index++; approachRecipient(actor); return; }
+      if (delivery.recipientPosition.distanceTo(recipient.group.position) > .24) approachRecipient(actor);
+      if (delivery.phase === 'outbound' && !delivery.route.length) { delivery.phase = 'handoff'; delivery.hold = 0; }
     }
     if (delivery.phase === 'handoff') {
       const recipient = actors.get(delivery.recipient);
-      if (!recipient) { delivery.index++; approachRecipient(actor); }
-      else {
-        delivery.hold += dt;
-        if (delivery.hold >= 1.1) {
-          delivery.handed++;
-          stage.dataset.deskHandoffCount = String(Number(stage.dataset.deskHandoffCount || 0) + 1);
-          stage.dataset.lastDeskHandoff = JSON.stringify({ id: delivery.id, from: actor.id, to: recipient.id, room: recipient.room, desk: [recipient.target.x, recipient.target.z] });
-          if (actor.member.isRoot) { stage.dataset.rootHandoffCount = String(Number(stage.dataset.rootHandoffCount) + 1); stage.dataset.lastRootHandoff = delivery.id; }
-          delivery.index++;
-          if (delivery.index < delivery.targets.length) approachRecipient(actor); else returnFromDelivery(actor);
-        }
+      delivery.hold += dt;
+      if (delivery.hold >= 1.1) {
+        delivery.handed++;
+        stage.dataset.deskHandoffCount = String(Number(stage.dataset.deskHandoffCount || 0) + 1);
+        stage.dataset.lastDeskHandoff = JSON.stringify({ id: delivery.id, from: actor.id, to: recipient.id, room: recipient.room, desk: [recipient.target.x, recipient.target.z], position: [recipient.group.position.x, recipient.group.position.z], senderPosition: [actor.group.position.x, actor.group.position.z] });
+        if (actor.member.isRoot) { stage.dataset.rootHandoffCount = String(Number(stage.dataset.rootHandoffCount) + 1); stage.dataset.lastRootHandoff = delivery.id; }
+        delivery.index++;
+        approachRecipient(actor);
       }
     } else if (delivery.phase === 'return' && !delivery.route.length) {
       delivery.phase = 'settling'; actor.route = [];
@@ -668,7 +667,7 @@ function startOffice() {
         if (actor.room === null || reduced) { actor.group.position.copy(target); actor.route = []; }
         else {
           const direct = actor.member.isRoot && !actor.delivery ? controlTransitionRoute(officePlan, actor.group.position, target) : null;
-          actor.route = direct ? direct.map(point => new THREE.Vector3(point.x, .09, point.z)) : deliveryRoute(actor, target, station.scale, false, station.kind);
+          actor.route = direct ? direct.map(point => new THREE.Vector3(point.x, .09, point.z)) : routeToStation(actor, target, station.kind);
         }
         actor.target.copy(target);
       }
@@ -711,14 +710,14 @@ function startOffice() {
       p.needsUpdate = true;
     }
   }
-  function animateActor(actor, dt) {
-    cancelLegacyCoffee(actor); if (!actor.lifecycle) updateDelivery(actor, dt);
+  function animateActor(actor, dt, sender) {
     actor.sleepBlend ??= 0;
     if (actor.member.isRoot) updateTelevision();
     const delivery = actor.delivery;
     const delivering = !!actor.lifecycle || !!delivery && delivery.phase !== 'settling';
     const route = delivery ? delivery.route : actor.route;
-    const moving = route.length > 0;
+    const moving = route.length > 0 && !sender;
+    const exchanging = delivering || !!sender;
     const besideExecutiveDesk = actor.member.isRoot && insideCoordination(actor.group.position)
       && Math.abs(actor.group.position.z - rootDesk.target.z) < .12
       && actor.group.position.x < rootDesk.target.x + 2;
@@ -732,8 +731,9 @@ function startOffice() {
       if (distance < dt * 2.6 + .025) { actor.group.position.copy(waypoint); route.shift(); }
       else { actor.group.position.addScaledVector(delta, dt * 2.6 / distance); actor.group.rotation.y = Math.atan2(-delta.x, -delta.z); }
     } else {
-      const recipient = delivery?.phase === 'handoff' ? actors.get(delivery.recipient) : null;
-      const facing = recipient ? Math.atan2(actor.group.position.x - recipient.target.x, actor.group.position.z - recipient.target.z) : 0;
+      const partner = delivery?.phase === 'handoff' ? actors.get(delivery.recipient) : sender;
+      const position = partner?.group.position;
+      const facing = position ? Math.atan2(actor.group.position.x - position.x, actor.group.position.z - position.z) : 0;
       actor.group.rotation.y = reduced || paused ? facing : THREE.MathUtils.lerp(actor.group.rotation.y, facing, Math.min(1, dt * 8));
     }
     actor.body.position.y = 0; actor.body.rotation.set(0, 0, 0); actor.head.rotation.set(0, 0, 0);
@@ -741,8 +741,8 @@ function startOffice() {
     actor.legs.forEach(l => l.rotation.set(0, 0, 0)); actor.knees.forEach(l => l.rotation.set(0, 0, 0));
     const tvRest = rootIdle(actor.member) && actor.slotKind === 'tv';
     const relaxing = tvRest;
-    const sleeping = !moving && !delivering && !actor.coffee && actor.slotKind === 'desk' && isDormant(actor.member);
-    const sitting = !moving && !delivering && !sleeping && actor.slotKind !== 'queue' && (['working', 'waiting'].includes(status) || relaxing);
+    const sleeping = !moving && !exchanging && !actor.coffee && actor.slotKind === 'desk' && isDormant(actor.member);
+    const sitting = !moving && !exchanging && !sleeping && actor.slotKind !== 'queue' && (['working', 'waiting'].includes(status) || relaxing);
     const drinking = false;
     actor.cup.visible = drinking;
     actor.seated = reduced || paused ? Number(sitting) : THREE.MathUtils.damp(actor.seated, Number(sitting), 12, dt);
@@ -796,7 +796,7 @@ function startOffice() {
       actor.elbows[0].rotation.x = handing ? .55 : 1.15;
       actor.document.rotation.x = -actor.arms[0].rotation.x - actor.elbows[0].rotation.x;
     }
-    if (reduced || paused || actor.isSleeping || (status === 'stopped' && !delivering)) return;
+    if (reduced || paused || actor.isSleeping || (status === 'stopped' && !exchanging)) return;
     if (moving) {
       // A short stand-up transition completes before the walking pose takes over.
       const stride = 1 - seat;
@@ -804,9 +804,9 @@ function startOffice() {
       if (!delivering) actor.arms[0].rotation.x -= Math.sin(t * 9) * .22 * stride;
       actor.arms[1].rotation.x += Math.sin(t * 9) * .22 * stride;
       actor.body.position.y += Math.abs(Math.sin(t * 9)) * .025 * stride;
-    } else if (status === 'working' && !delivering && actor.slotKind !== 'queue') {
+    } else if (status === 'working' && !exchanging && actor.slotKind !== 'queue') {
       actor.elbows[0].rotation.x += Math.sin(t * 12) * .035; actor.elbows[1].rotation.x += Math.sin(t * 12 + Math.PI) * .035;
-    } else if (status === 'error' && !delivering) {
+    } else if (status === 'error' && !exchanging) {
       actor.arms[0].rotation.z = .22; actor.arms[1].rotation.z = -.22; actor.head.rotation.z = Math.sin(t * 1.8) * .08;
     }
   }
@@ -1010,7 +1010,7 @@ function startOffice() {
     controls.update(); updateEdges(); updateEmploymentDisplay();
     const transfer = document.getElementById('officeTransfer');
     const inTransit = [...actors.values()].filter(a => a.delivery && a.delivery.phase !== 'settling').length;
-    const transferText = inTransit ? `${inTransit} 位成员正在工位间交接` : '';
+    const transferText = inTransit ? `${inTransit} 位成员正在交接内容` : '';
     if (transfer && transfer.textContent !== transferText) transfer.textContent = transferText;
     renderer.render(scene, camera); updateLabels(); needsFrame = false;
     stage.dataset.renderCount = String(++renderCount);
@@ -1028,9 +1028,17 @@ function startOffice() {
       // Slow renderers still advance real-time arrivals and handoffs. Small
       // movement steps preserve aisle turns and pose transitions between frames.
       const steps = Math.max(1, Math.ceil(dt / .07)), step = dt / steps;
+      const receivers = new Map();
       for (let i = 0; i < steps; i++) {
         elapsed += step;
-        for (const actor of [...actors.values(), ...departingActors.values()]) animateActor(actor, step);
+        receivers.clear();
+        for (const actor of actors.values()) {
+          cancelLegacyCoffee(actor);
+          if (!actor.lifecycle) updateDelivery(actor, step);
+          if (actor.delivery?.phase === 'handoff') receivers.set(actor.delivery.recipient, actor);
+        }
+        for (const actor of actors.values()) animateActor(actor, step, receivers.get(actor.id));
+        for (const actor of departingActors.values()) animateActor(actor, step);
         advanceEmployment();
       }
     }
@@ -1130,7 +1138,7 @@ function startOffice() {
   window.addEventListener('swarm-focus', event => { if (event.detail?.id != null) selectMember(String(event.detail.id), true); });
   window.addEventListener('swarm-view', event => { active = !!event.detail?.active && officeIsVisible(); if (active) { resize(); resume(); } else stop(); });
   document.addEventListener('visibilitychange', () => { active = officeIsVisible(); if (active) { resize(); resume(); } else stop(); });
-  const reduceChange = event => { reduced = event.matches; if (reduced) for (const actor of actors.values()) { actor.coffee = null; actor.coffeeRequest = null; actor.isDrinkingCoffee = false; actor.cup.visible = false; actor.group.position.copy(actor.target); actor.route = []; animateActor(actor, 0); } if (reduced) finishReducedEmployment(); updateAnimationState(); needsFrame = true; };
+  const reduceChange = event => { reduced = event.matches; if (reduced) for (const actor of actors.values()) { actor.coffee = null; actor.coffeeRequest = null; actor.isDrinkingCoffee = false; actor.cup.visible = false; actor.group.position.copy(actor.target); actor.route = []; updateDelivery(actor, 0); animateActor(actor, 0); } if (reduced) finishReducedEmployment(); updateAnimationState(); needsFrame = true; };
   media.addEventListener('change', reduceChange);
   const hideTooltip = () => { taskTooltip.hidden = true; needsFrame = true; };
   window.addEventListener('scroll', hideTooltip, true);

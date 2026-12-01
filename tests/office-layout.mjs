@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 const source = await readFile(new URL('../assets/office-layout.js', import.meta.url), 'utf8');
-const { workflowStages, retainedStages, controlTransitionRoute, planOffice, workstationRoute, isEmployed, companyEntrance, arrivalRoute, departureRoute } = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
+const { workflowStages, retainedStages, controlTransitionRoute, planOffice, workstationRoute, handoffRoute, isEmployed, companyEntrance, arrivalRoute, departureRoute } = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
 const member = (id, stageId) => ({ id, stageId });
 const stages = count => Array.from({ length: count }, (_, i) => ({ id: `stage-${i}`, title: `环节${i}`, members: Array.from({ length: i * 3 + 1 }, (_, j) => member(`${i}-${j}`, `stage-${i}`)) }));
 for (const count of [0, 1, 2, 3, 7, 12]) {
@@ -100,6 +100,23 @@ for(const a of seatsToCheck) for(const b of seatsToCheck) {
 }
 for(const seat of seatsToCheck.filter(x=>x.kind==='desk')) assertWalk(companyEntrance(geometry),arrivalRoute(geometry,seat));
 console.log('Geometry checks passed: control work/rest, all tables/walls/TV, all desk transfers, arrival, cancellation midpoint departure and return.');
+
+const row = geometry.rooms[2].seats[0].z + 1.1;
+const hallwaySender = {x:-3,z:row}, hallwayRecipient = {x:3,z:row};
+assert.deepEqual(handoffRoute(geometry,hallwaySender,hallwayRecipient),[{x:1.85,z:row}]);
+assert.deepEqual(handoffRoute(geometry,{x:0,z:row},{x:0,z:row+3}),[{x:0,z:row+1.85}]);
+assert.deepEqual(handoffRoute(geometry,{x:.6,z:row},{x:1.5,z:row}),[]);
+const movingRoot = {x:(executive.x + rest.x)/2,z:executive.z};
+assert.equal(handoffRoute(geometry,executive,movingRoot).length,1);
+for (const origin of [hallwaySender, hallwayRecipient, movingRoot, ...seatsToCheck]) {
+  for (const recipient of [hallwaySender, hallwayRecipient, movingRoot, ...seatsToCheck]) {
+    const route = handoffRoute(geometry,origin,recipient);
+    assertWalk(origin,route);
+    const end = route.at(-1) || origin;
+    assert.ok(Math.hypot(end.x-recipient.x,end.z-recipient.z)<=1.15+1e-6);
+  }
+}
+console.log('Live handoff routes passed: direct encounters in the aisle, hallway and control strip, with safe passing distance.');
 
 // A room and its physical desks outlive their occupants; declarations are separate.
 const stockBoard = { stages: [{id:'stock',title:'保留房间'}], members:[member('old','stock')] };
