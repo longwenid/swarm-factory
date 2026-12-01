@@ -6,7 +6,7 @@ A host-agnostic skill for coordinating subagents on work that benefits from clea
 
 Inspired by the Gemini Swarm workflow. The rules depend only on a few capabilities (spawn, wait, message, clean context, shared files), so each host maps its own tools to them; with none of them the skill falls back to a single-session mode.
 
-**Current release · 1.7.7 · 2026-12-01.** Token usage appears above every dashboard tab. Day and night themes also change the office lighting. Wall signs have clearer lettering at oblique angles. [Release notes](docs/releases/v1.7.7.md) · [Changelog](CHANGELOG.md)
+**Current release · 1.7.8 · 2026-12-01.** Handoff animations follow the recipient's current position, so agents can meet in the hallway to exchange files. [Release notes](docs/releases/v1.7.8.md) · [Changelog](CHANGELOG.md)
 
 ## Install and use
 
