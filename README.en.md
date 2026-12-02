@@ -2,24 +2,24 @@
 
 English · [简体中文](README.md)
 
-A host-agnostic skill for coordinating subagents on work that benefits from clear ownership and independent review. Any LLM agent host can use it: Codex, Antigravity, Claude Code or your own framework. Use it to split a feature across modules, investigate several questions in parallel, or have a separate reviewer check a deliverable. **Swarm HQ** is the companion local dashboard.
+A **host-agnostic, unified** orchestration skill for coordinating subagents with clear ownership, isolated workspaces, and independent verification. Its core workflow depends only on five portable capabilities (spawn, wait, message, isolated context, shared files) over a single event feed (`events.jsonl`) and control plane (`swarm_ctl.py`), working across Antigravity, Claude Code, Codex, ZCode, and custom agent frameworks. **Swarm HQ** is the companion local 3D pixel-art dashboard.
 
-Inspired by the Gemini Swarm workflow. The rules depend only on a few capabilities (spawn, wait, message, clean context, shared files), so each host maps its own tools to them; with none of them the skill falls back to a single-session mode.
-
-**Current release · 1.8.0 · 2026-12-02.** Aligned `/swarm` workspace isolation, unified control plane, live model switching and stall monitoring, plus core bus, event, usage and gate fixes. [Release notes](docs/releases/v1.8.0.md) · [Changelog](CHANGELOG.md)
+**Current release · 2.0.0 · 2026-12-02.** Unified host-agnostic orchestration architecture: `/swarm`-aligned workspace isolation (`inherit`/`share`/`branch`), control-plane plan wave bridging (`from-plan`), live model switching (`model`), verifier anti-fork guard, SSOT doc layering, and bilingual architecture flowcharts. [Release notes](docs/releases/v2.0.0.md) · [Changelog](CHANGELOG.md)
 
 ## Install and use
 
-You need **Python 3.10+** and Git. Collaboration needs the host's subagent tools, or the single-session fallback. The dashboard reads Codex session logs or a host-neutral event feed and uses bundled Three.js. Its 3D view requires a WebGL-capable browser.
+You need **Python 3.10+** and Git. Collaboration uses your host's subagent capabilities, or falls back to single-session mode. The dashboard reads the unified `events.jsonl` feed (and optionally Codex logs or ZCode usage via compatibility adapters), rendered locally with bundled Three.js (WebGL browser required).
 
-Clone the repository outside the skill discovery directories. The installer creates a snapshot from the release allowlist and points the local `swarm` skill to it. Run the installer again after updating the source.
+Clone the repository outside skill discovery directories and run the local installer (builds a checked allowlist snapshot; use `--skill-name swarm-factory` to avoid colliding with a native `/swarm` name):
 
 ```sh
 git clone 'https://github.com/<owner>/<repo>.git' /path/to/skills/swarm-factory
 python3 /path/to/skills/swarm-factory/tools/package_release.py --install-local
+# Or install under a separate skill name:
+python3 /path/to/skills/swarm-factory/tools/package_release.py --install-local --skill-name swarm-factory
 ```
 
-Invoke the skill with your host's skill mechanism (in Codex, `$swarm`). Other hosts: point the coordinator at `SKILL.md` and map the tools with the [host adapters](references/host-adapters.md).
+Invoke the skill via your host's skill trigger (e.g. `/swarm` or `$swarm`), or point your coordinator at `SKILL.md` and map capabilities via [host adapters](references/host-adapters.md):
 
 ```text
 $swarm Implement this feature, split independent work, and review the deliverables before handoff.
@@ -27,59 +27,80 @@ $swarm Investigate these questions and save a report with supporting evidence.
 $swarm Open the dashboard.
 ```
 
-## Supported hosts
+## Unified capabilities and host integration
 
-| Capability | Codex | Antigravity | Claude Code | Other |
-| --- | --- | --- | --- | --- |
-| Spawn and wait | `spawn_agent`, `wait_agent` | `invoke_subagent` | Task tool | framework subagents |
-| Progress for the dashboard | session logs | event feed | event feed | event feed |
+| Capability | Portable semantics | Host tool / adapter examples |
+| :--- | :--- | :--- |
+| Spawn & isolation (`spawn` / `workspace`) | Launch clean or forked members with `inherit`/`share`/`branch` isolation | `invoke_subagent`, Task tool, `swarm`, `spawn_agent` |
+| Wait (`wait`) | Long event wait; trigger `monitor` only on sustained stalls | Native event wait, host callbacks, `wait_agent` |
+| Control messages & bus (`post` / `bus`) | `@mention` state wakes or SHA-256 verified artifact handoff bus | `swarm_ctl.py post`, `swarm_bus.py` |
+| Event & usage telemetry (`events`) | Emit member, status, message, and usage rows via `scripts/swarm_events.py` | Unified `events.jsonl` (Codex/ZCode in [compatibility appendix](references/host-adapters.md#可选宿主兼容附录)) |
 
-The examples are illustrative; use whatever tools your host provides. Non-Codex hosts report progress with `scripts/swarm_events.py`, and the board reads it with `--source events`. [Host adapters](references/host-adapters.md) · [Event protocol](references/event-protocol.md) · [Single-session mode](references/solo-mode.md)
+See [Host adapters](references/host-adapters.md) · [Event protocol](references/event-protocol.md) · [Single-session mode](references/solo-mode.md).
+
+## Architecture flow
+
+```mermaid
+flowchart TD
+    HOST["User / Any LLM Host (Antigravity / Claude Code / Codex / ZCode / Native swarm)"] --> COORD["Coordinator /root (SKILL.md triage and wave orchestration)"]
+
+    COORD -->|"Mode A: Dynamic"| CTL["Unified Control Plane swarm_ctl.py (title / add / post / model / monitor)"]
+    COORD -->|"Mode B: Gated Plan"| PLAN["Plan Gate swarm_plan.py (init / check / prepare)"]
+    PLAN -->|"from-plan wave bridge"| CTL
+
+    CTL --> WS["Workspace Isolation swarm_workspace.py (inherit / share worktree / branch clone)"]
+    WS --> WORKER["Worker (scoped writes + work/swarm/packet.md shared packet)"]
+    WORKER -->|"Code artifacts and reports/"| VERIFY["Independent Verifier (never forked from author)"]
+    CTL <-->|"control post wake / swarm_bus.py SHA-256 bus"| WORKER
+
+    VERIFY -->|"Reject and revise"| WORKER
+    VERIFY -->|"Approved"| LAND["Land changes swarm_workspace.py land"]
+    LAND --> CLEAN["kill after land + swarm_plan.py verify final handoff"]
+
+    CTL -->|"member / status / message / usage"| EV["Unified Event Feed work/swarm/events.jsonl (swarm_events.py)"]
+    WORKER --> EV
+    EV -->|"Optional host adapters for logs/usage"| BOARD["Dashboard Server swarm_board.py (--source events / stop)"]
+    BOARD --> HQ["Swarm HQ 3D Pixel Dashboard (127.0.0.1)"]
+```
 
 ## How collaboration works
 
-1. **Plan the split.** Before the first dispatch, the main chat clarifies the goal and acceptance criteria, cuts tasks by deliverable, orders them into dependency waves, declares every stage up front and checks the plan with `scripts/swarm_plan.py`. [Task planning guide](references/task-planning.md)
-2. **Assign work.** The main chat chooses workers based on dependencies and file ownership and arranges independent review around the agreed acceptance criteria.
-3. **Hand off evidence.** Workers save complete deliverables and reports to files. The main chat waits for native events and handles decisions, blockers and completion using short updates and file paths.
-4. **Review the current version.** Independent reviewers read the actual materials. After a revision, the original reviewer rechecks the affected scope and binds their approval to the current version.
+Two complementary entry paths share the exact same control plane and dashboard feed:
 
-The detailed workflow covers teammate reuse, event waits, safe handoffs and usage accounting. Optional batch scripts can freeze inputs, bind reviews to a version and seal deliverables. [Skill instructions](SKILL.md) · [Batch commands](references/batch-scripts.md#固定批次脚本)
+1. **Dynamic or gated planning.** For multi-wave gated deliverables, author and check `work/swarm/plan.json` with `scripts/swarm_plan.py` ([Plan schema & gates](references/plan-schema.md)). For agile collaboration, add members and isolated workspaces dynamically via `scripts/swarm_ctl.py` ([Runtime primitives](references/swarm-runtime.md)).
+2. **Isolated execution.** Workers implement and test inside their assigned workspace (`inherit`, `share` worktree, or `branch` clone) and save full reports to files.
+3. **File & event handoff.** The coordinator waits for concise updates and evidence paths; on prolonged stalls or offline bus queues, run `swarm_ctl.py monitor` or `swarm_bus.py backlog` once to identify the single unstick target.
+4. **Independent review & `land` cleanup.** An independent `verifier` (never `fork`ed from the author session) checks the current version; once approved, run `swarm_workspace.py land` before `kill` and final verification.
+
+See [Skill instructions](SKILL.md) · [Task planning methodology](references/task-planning.md) · [Batch commands](references/batch-scripts.md#固定批次脚本).
 
 ## Swarm HQ dashboard
 
-Swarm HQ shows activity, members, relationships and the shared message board for a selected session and its subagents. The control room comes first in the pixel factory, followed by one workshop per workflow stage. Workstations stay available for reuse when a member leaves.
+Swarm HQ places the control room first and maps each workflow stage to a pixel workshop, displaying the member tree, runtime state, `@mention` board, token accounting, and workstation reuse:
 
-From the project directory, run `python3 <skill-dir>/scripts/swarm_board.py start --plan work/swarm/plan.json` to get the dashboard URL and member registration result. If the plan is still being drafted, omit `--plan` to get the URL, then run the same command with the plan when it is ready. The coordinator shares the link before dispatch and includes it in the final reply. [Dashboard guide](references/dashboard.md)
+```sh
+# Start the dashboard from the target workspace (unified event feed by default)
+python3 <skill-dir>/scripts/swarm_board.py start --source events --thread-id "<ROOT_ID>" [--plan work/swarm/plan.json]
+# Stop the running workspace dashboard service
+python3 <skill-dir>/scripts/swarm_board.py stop
+```
+
+Share the returned `url` as a clickable link before dispatch and keep it in the final reply. See [Dashboard guide](references/dashboard.md).
 
 ![Factory dashboard in day mode with the team roster, control room and three pixel-art workshops](docs/images/factory-overview.jpg)
 
-### Start the dashboard manually
-
-To monitor the skill repository itself, run these commands from its root.
+### Manual debug startup
 
 ```sh
 python3 factory.py check
-python3 factory.py serve --thread-id 'REAL_ROOT_CHAT_ID' --port 54267
+python3 factory.py serve --source events --thread-id 'REAL_ROOT_CHAT_ID' --port 54267
 ```
 
-For another project, pass its workspace explicitly.
-
-```sh
-python3 /path/to/skills/swarm-factory/scripts/swarm_board.py serve \
-  --workspace /path/to/your/project --thread-id 'REAL_ROOT_CHAT_ID' --port 0 \
-  --runtime-file /path/to/your/project/work/swarm/dashboard-runtime.json
-```
-
-Use the actual main chat ID and open the URL printed by the service. The default address for `factory.py serve` is [the local dashboard](http://127.0.0.1:54267/). With `--port 0`, the service selects a free port. If you omit `--thread-id`, verify the chat selected from local configuration or discovered for the workspace. Use `--since` with an ISO timestamp for a specific time window. Keep the service session running and use Ctrl+C in that session to stop it.
-
-### Data and delivery states
-
-- **Local data.** The service binds to `127.0.0.1`. Native records are read-only and stay local. Shared-board files live under the workspace's `work/swarm/` directory, while room and workstation inventory is cached in the browser.
-- **Delivery states.** `queued` means the handoff was saved, `dispatched` means the native dispatch call succeeded, and `received` means the member read and acknowledged it. An online Codex host bridge forwards mentions to the coordinator. Offline mentions stay queued. [Shared board and host bridge](references/shared-board.md)
+To inspect another project, pass `--workspace <project> --source events --thread-id '<ID>' --port 0 --runtime-file <project>/work/swarm/dashboard-runtime.json`. All data stays local on `127.0.0.1` under `work/swarm/` with UI room layouts cached in browser storage.
 
 ## Development and release
 
-Run the core checks from the repository root. The layout check also requires Node.js. On Windows use `python` in place of `python3`.
+Run core checks from the repository root (layout check requires Node.js; use `python` on Windows):
 
 ```sh
 python3 factory.py --version
@@ -89,6 +110,4 @@ python3 -m unittest discover -s tests -p 'test_*.py'
 node tests/office-layout.mjs
 ```
 
-The checks cover packaging, batch consistency, stage assignment and office geometry. The publishing guide covers optional browser checks, packaging and release steps. [Publishing guide](PUBLISHING.md)
-
-This project is distributed under the **Apache License 2.0** (see [LICENSE](LICENSE)). The bundled **Three.js 0.187.0** is distributed under its MIT license. [Third-party notices](THIRD_PARTY_NOTICES.md)
+Packaging, checks, and optional browser smoke tests are covered in the [Publishing guide](PUBLISHING.md). Distributed under **Apache License 2.0** ([LICENSE](LICENSE)); bundled **Three.js 0.187.0** is MIT-licensed ([Third-party notices](THIRD_PARTY_NOTICES.md)).

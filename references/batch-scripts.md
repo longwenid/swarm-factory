@@ -12,6 +12,8 @@
 - 批次记录写入显式的工作区相对 `run-dir`。单独使用 `capture` 时，用 `--output` 指定本轮证据文件。
 - 稳定合同由责任成员复用，root 可直接运行固定命令，不为每批重新派模型开发或审计统计流程。
 
+> 本模块（`swarm_batch.py prepare/check/seal`）为**可选高合规封存插件**：默认协同只需使用统一控制面 `swarm_ctl.py` 与 `swarm_plan.py`；仅当任务需要冻结输入散列、绑定不可变审稿回执并封存整批字节时启用。
+
 ```sh
 python3 <skill-dir>/scripts/swarm_batch.py prepare --workspace <project> --run-dir work/<batch> --spec work/<batch>/spec.json
 python3 <skill-dir>/scripts/swarm_batch.py check --workspace <project> --run-dir work/<batch>

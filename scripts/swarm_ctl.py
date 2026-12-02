@@ -11,6 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import swarm_events  # noqa: E402
+import swarm_plan  # noqa: E402
 import swarm_workspace  # noqa: E402
 from swarm_batch import exclusive_file_lock  # noqa: E402
 from swarm_bus import Bus, STUCK_NOTICE_STATES  # noqa: E402
@@ -175,6 +176,81 @@ def cmd_models(args):
                 'defaultModel': state.get('defaultModel', '')}
 
 
+def _register_member(
+    ws_root, run_dir, board_file, ev_file, state,
+    *, m_name, m_brief, role, stage, model, fork, ws_mode, base,
+    caller, parent_id, parent_path, source_path, created_workspaces,
+):
+    """Allocate workspace, write brief, record state, and emit board/event entries."""
+    ws_info = swarm_workspace.create_workspace(
+        ws_root, state['runId'], m_name, mode=ws_mode, base=base, source_path=source_path
+    )
+    created_workspaces.append(m_name)
+    member_path = f'{parent_path}/{m_name}'
+    brief_file = run_dir / 'briefs' / f'{m_name}.md'
+    brief_file.parent.mkdir(parents=True, exist_ok=True)
+    brief_lines = [
+        f'# {m_name}',
+        '',
+        f'- 目标：{state.get("goal") or state.get("title")}',
+        f'- 角色：{role}',
+        f'- 父节点：{parent_id} ({parent_path})',
+        f'- 工作区模式：{ws_mode}',
+        f'- 工作区路径：{ws_info["path"]}',
+    ]
+    if model:
+        brief_lines.append(f'- 模型：{model}')
+    if fork:
+        brief_lines.append(f'- 上下文分叉：{fork}')
+    brief_lines += ['', '## 任务分配', '', m_brief, '']
+    brief_file.write_text('\n'.join(brief_lines), encoding='utf-8', newline='\n')
+    stamp = now()
+    record = {
+        'name': m_name,
+        'path': member_path,
+        'parent': parent_id,
+        'addedBy': caller,
+        'role': role,
+        'stage': stage or '',
+        'model': model,
+        'modelHistory': [model] if model else [],
+        'status': 'working',
+        'workspaceMode': ws_mode,
+        'workspacePath': ws_info['path'],
+        'branch': ws_info.get('branch'),
+        'fork': fork or '',
+        'brief': m_brief[:500],
+        'briefFile': str(brief_file),
+        'createdAt': stamp,
+        'lastActiveAt': stamp,
+    }
+    state['members'][m_name] = record
+    _append_board(board_file, {
+        'at': stamp, 'kind': 'brief', 'from': caller, 'to': [m_name],
+        'text': f'@{m_name} {m_brief}', 'briefFile': str(brief_file),
+    })
+    _emit_event(
+        ev_file, state['threadId'], state['runId'], 'member', m_name,
+        parent=parent_id, name=m_name, path=member_path, role=role,
+        model=model, brief=m_brief[:500],
+        workspaceMode=ws_mode, workspacePath=ws_info['path'], fork=fork or '',
+    )
+    _emit_event(ev_file, state['threadId'], state['runId'], 'status', m_name,
+                status='working', task=m_brief[:150])
+    _emit_event(ev_file, state['threadId'], state['runId'], 'message', parent_id,
+                to=[m_name], kind='assignment', text=f'@{m_name} {m_brief[:4500]}')
+    return {
+        'name': m_name,
+        'path': member_path,
+        'parent': parent_id,
+        'model': model,
+        'workspaceMode': ws_mode,
+        'workspacePath': ws_info['path'],
+        'briefFile': str(brief_file),
+        'fork': fork or None,
+    }
+
+
 def cmd_add(args):
     if args.n is not None and args.tasks:
         raise ValueError('specify either --n or --tasks, not both')
@@ -200,6 +276,8 @@ def cmd_add(args):
         if args.fork and args.fork != 'coordinator':
             if args.fork not in state['members']:
                 raise ValueError(f'fork source {args.fork} does not exist')
+            if args.role == 'verifier' and state['members'][args.fork].get('role') == 'worker':
+                raise ValueError('verifier cannot fork from a worker session')
 
         if args.tasks:
             items = [(f'{args.name}-{i}', f'{args.brief.strip()}\n\n分片目标：{slice_target}')
@@ -220,73 +298,13 @@ def cmd_add(args):
         added = []
         try:
             for m_name, m_brief in items:
-                ws_info = swarm_workspace.create_workspace(
-                    ws_root, state['runId'], m_name, mode=args.workspace_mode, base=args.base, source_path=source_path
-                )
-                created_workspaces.append(m_name)
-                member_path = f'{parent_path}/{m_name}'
-                brief_file = run_dir / 'briefs' / f'{m_name}.md'
-                brief_file.parent.mkdir(parents=True, exist_ok=True)
-                brief_lines = [
-                    f'# {m_name}',
-                    '',
-                    f'- 目标：{state.get("goal") or state.get("title")}',
-                    f'- 角色：{args.role}',
-                    f'- 父节点：{parent_id} ({parent_path})',
-                    f'- 工作区模式：{args.workspace_mode}',
-                    f'- 工作区路径：{ws_info["path"]}',
-                ]
-                if resolved_model:
-                    brief_lines.append(f'- 模型：{resolved_model}')
-                if args.fork:
-                    brief_lines.append(f'- 上下文分叉：{args.fork}')
-                brief_lines += ['', '## 任务分配', '', m_brief, '']
-                brief_file.write_text('\n'.join(brief_lines), encoding='utf-8', newline='\n')
-                stamp = now()
-                record = {
-                    'name': m_name,
-                    'path': member_path,
-                    'parent': parent_id,
-                    'addedBy': caller,
-                    'role': args.role,
-                    'stage': args.stage or '',
-                    'model': resolved_model,
-                    'modelHistory': [resolved_model] if resolved_model else [],
-                    'status': 'working',
-                    'workspaceMode': args.workspace_mode,
-                    'workspacePath': ws_info['path'],
-                    'branch': ws_info.get('branch'),
-                    'fork': args.fork or '',
-                    'brief': m_brief[:500],
-                    'briefFile': str(brief_file),
-                    'createdAt': stamp,
-                    'lastActiveAt': stamp,
-                }
-                state['members'][m_name] = record
-                _append_board(board_file, {
-                    'at': stamp, 'kind': 'brief', 'from': caller, 'to': [m_name],
-                    'text': f'@{m_name} {m_brief}', 'briefFile': str(brief_file),
-                })
-                _emit_event(
-                    ev_file, state['threadId'], state['runId'], 'member', m_name,
-                    parent=parent_id, name=m_name, path=member_path, role=args.role,
-                    model=resolved_model, brief=m_brief[:500],
-                    workspaceMode=args.workspace_mode, workspacePath=ws_info['path'], fork=args.fork or '',
-                )
-                _emit_event(ev_file, state['threadId'], state['runId'], 'status', m_name,
-                            status='working', task=m_brief[:150])
-                _emit_event(ev_file, state['threadId'], state['runId'], 'message', parent_id,
-                            to=[m_name], kind='assignment', text=f'@{m_name} {m_brief[:4500]}')
-                added.append({
-                    'name': m_name,
-                    'path': member_path,
-                    'parent': parent_id,
-                    'model': resolved_model,
-                    'workspaceMode': args.workspace_mode,
-                    'workspacePath': ws_info['path'],
-                    'briefFile': str(brief_file),
-                    'fork': args.fork or None,
-                })
+                added.append(_register_member(
+                    ws_root, run_dir, board_file, ev_file, state,
+                    m_name=m_name, m_brief=m_brief, role=args.role, stage=args.stage,
+                    model=resolved_model, fork=args.fork, ws_mode=args.workspace_mode, base=args.base,
+                    caller=caller, parent_id=parent_id, parent_path=parent_path, source_path=source_path,
+                    created_workspaces=created_workspaces,
+                ))
         except BaseException:
             for m_name in reversed(created_workspaces):
                 try:
@@ -298,6 +316,128 @@ def cmd_add(args):
         state['updatedAt'] = now()
         _atomic_write(state_file, state)
         return {'ok': True, 'runId': state['runId'], 'added': added}
+
+
+def cmd_from_plan(args):
+    """Bridge one wave from a gated plan.json into the unified runtime control plane."""
+    ws_root, _, run_dir, state_file, board_file, ev_file = _run_paths(args.workspace, args.run_id, args.events_file)
+    raw_plan = Path(args.plan)
+    plan_file = raw_plan if raw_plan.is_absolute() else (ws_root / raw_plan)
+    if not plan_file.is_file() and not raw_plan.is_absolute() and raw_plan.is_file():
+        plan_file = raw_plan.resolve()
+    plan = swarm_plan.load(plan_file)
+    errors, warnings, layers = swarm_plan.validate(plan, solo=args.solo, workspace=ws_root, plan_path=plan_file)
+    if errors:
+        raise ValueError(f'plan validation failed: {"; ".join(errors)}')
+    if args.wave < 1 or args.wave > len(layers):
+        raise ValueError(f'--wave {args.wave} out of range (1..{len(layers)})')
+
+    run_dir.mkdir(parents=True, exist_ok=True)
+    with exclusive_file_lock(run_dir / '.lock'):
+        state = _load_state(state_file, args.run_id, args.thread_id, ev_file)
+        if plan.get('goal') and not state.get('goal'):
+            state['goal'] = str(plan['goal']).strip()
+            if state.get('title', 'Swarm') == 'Swarm':
+                state['title'] = state['goal'][:40]
+        _ensure_root_event(state, ev_file)
+
+        wave_ids = layers[args.wave - 1]
+        tasks_by_id = {t['id']: t for t in plan['tasks']}
+        wave_tasks = sorted(
+            (tasks_by_id[tid] for tid in wave_ids),
+            key=lambda t: (len(swarm_plan.owner_path(t['owner']).split('/')), wave_ids.index(t['id'])),
+        )
+        created_workspaces = []
+        added = []
+        reused = []
+        coordinator_tasks = []
+        try:
+            for task in wave_tasks:
+                tid = task['id']
+                opath = swarm_plan.owner_path(task['owner'])
+                brief = swarm_plan.brief_text(plan, tid, plan_path=plan_file, workspace=ws_root)
+                if opath == '/root':
+                    coordinator_tasks.append({'taskId': tid, 'brief': brief})
+                    continue
+                parts = [p for p in opath.strip('/').split('/') if p]
+                m_name = parts[-1]
+                swarm_workspace.validate_member_name(m_name)
+                caller = 'coordinator' if len(parts) <= 2 else parts[-2]
+                role = 'verifier' if task.get('role') == 'reviewer' else 'worker'
+                ws_mode = swarm_plan.task_workspace(task)
+                resolved_model = swarm_plan.task_model(plan, task) or state.get('defaultModel') or state.get('coordinatorModel') or ''
+                fork_from = task.get('fork', '')
+                if fork_from and fork_from != 'coordinator':
+                    if fork_from not in state['members']:
+                        raise ValueError(f'fork source {fork_from} for task {tid} does not exist')
+                    if role == 'verifier' and state['members'][fork_from].get('role') == 'worker':
+                        raise ValueError(f'verifier task {tid} cannot fork from worker {fork_from}')
+
+                existing = state['members'].get(m_name)
+                if existing:
+                    if existing['status'] == 'killed':
+                        raise ValueError(f'member {m_name} for task {tid} is killed and cannot be reused')
+                    if existing['path'] != opath:
+                        raise ValueError(f'member {m_name} path conflict: {existing["path"]} != {opath}')
+                    stamp = now()
+                    existing['status'] = 'working'
+                    existing['stage'] = task.get('stage', existing.get('stage', ''))
+                    existing['lastActiveAt'] = stamp
+                    _append_board(board_file, {
+                        'at': stamp, 'kind': 'post', 'from': caller, 'to': [m_name],
+                        'text': f'@{m_name} [{tid}] {brief}',
+                    })
+                    _emit_event(ev_file, state['threadId'], state['runId'], 'status', m_name,
+                                status='working', task=brief[:150])
+                    _emit_event(ev_file, state['threadId'], state['runId'], 'message',
+                                state['threadId'] if caller == 'coordinator' else caller,
+                                to=[m_name], kind='assignment', text=f'@{m_name} {brief[:4500]}')
+                    reused.append({'taskId': tid, 'name': m_name, 'path': existing['path'], 'role': role})
+                    continue
+
+                if caller != 'coordinator':
+                    parent_rec = state['members'].get(caller)
+                    if not parent_rec or parent_rec['status'] == 'killed':
+                        raise ValueError(f'parent {caller} for task {tid} is not an active member')
+                    parent_id = caller
+                    parent_path = parent_rec['path']
+                    source_path = parent_rec['workspacePath']
+                else:
+                    parent_id = state['threadId']
+                    parent_path = '/root'
+                    source_path = str(ws_root)
+
+                info = _register_member(
+                    ws_root, run_dir, board_file, ev_file, state,
+                    m_name=m_name, m_brief=brief, role=role, stage=task.get('stage', ''),
+                    model=resolved_model, fork=fork_from, ws_mode=ws_mode, base=args.base,
+                    caller=caller, parent_id=parent_id, parent_path=parent_path, source_path=source_path,
+                    created_workspaces=created_workspaces,
+                )
+                info['taskId'] = tid
+                info['role'] = role
+                added.append(info)
+        except BaseException:
+            for m_name in reversed(created_workspaces):
+                try:
+                    swarm_workspace.cleanup_workspace(ws_root, state['runId'], m_name, force=True)
+                except (OSError, ValueError):
+                    pass
+                state['members'].pop(m_name, None)
+            raise
+
+        state['updatedAt'] = now()
+        _atomic_write(state_file, state)
+        return {
+            'ok': True,
+            'runId': state['runId'],
+            'wave': args.wave,
+            'totalWaves': len(layers),
+            'warnings': warnings,
+            'added': added,
+            'reused': reused,
+            'coordinatorTasks': coordinator_tasks,
+        }
 
 
 def cmd_status(args):
@@ -649,11 +789,18 @@ def main(argv=None):
     mon.add_argument('--stall-seconds', type=int, default=300)
     mon.add_argument('--bus-thread-id')
 
+    fp = sub.add_parser('from-plan')
+    fp.add_argument('plan', nargs='?', default='work/swarm/plan.json')
+    fp.add_argument('--wave', type=int, default=1)
+    fp.add_argument('--solo', action='store_true')
+    fp.add_argument('--base', default='HEAD')
+
     args = parser.parse_args(argv)
     handlers = {
         'title': cmd_title,
         'models': cmd_models,
         'add': cmd_add,
+        'from-plan': cmd_from_plan,
         'status': cmd_status,
         'set-status': cmd_set_status,
         'post': cmd_post,

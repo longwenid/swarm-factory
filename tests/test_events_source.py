@@ -247,6 +247,12 @@ class ScopedEventTests(unittest.TestCase):
         self.assertEqual(by_id['bob']['path'], '/root/custom-bob')
         self.assertEqual(by_id['bob']['parentId'], 'host-root')
 
+        emit(events2, '--root-id', 'host-root', 'member', '--id', 'watchdog', '--name', 'Monitor', '--role', 'monitor')
+        state2 = self.state(board_module.EventBoard(events2, 'host-root', None, None))
+        by_id2 = {m['id']: m for m in state2['members']}
+        self.assertEqual(by_id2['watchdog']['parentId'], 'host-root')
+        self.assertEqual(by_id2['watchdog']['role'], 'monitor')
+
 
 if __name__ == '__main__':
     unittest.main()

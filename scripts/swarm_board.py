@@ -897,7 +897,7 @@ class EventBoard(Board):
         if not parent and ident != self.thread_id:
             if root:
                 parent = root
-            elif row.get('role') in ('worker', 'verifier') and not self.foreign_root:
+            elif row.get('role') in ('worker', 'verifier', 'monitor') and not self.foreign_root:
                 parent = self.thread_id
         key = (run, ident, parent or None)
         if key not in self.declarations:

@@ -1,49 +1,38 @@
 # 共享板与协作参考索引
 
-默认使用宿主的原生子 agent 工具派发，并通过原生完成回报交付。需要传递文件包、跨成员路由或共享记录时，再使用共享板。共享板与只读会话日志分别保存；加密的原生消息及推理内容保持原样，已在途的共享板事件继续按各自状态处理。
-
-任务拆分见[任务拆分指南](task-planning.md)；看板与房间见[看板指南](dashboard.md)。
+本文件是 L1–L4 参考文档的统一目录索引与交接方式路由网关；所有具体协议与状态定义均以单一事实源（SSOT）文档为准，不在本页重复定义。
 
 ## 分层目录
 
-| 层 | 文件 | 内容 |
-| --- | --- | --- |
-| 适配 | [host-adapters.md](host-adapters.md) | 能力模型、常见宿主映射、接入新宿主 |
-| 适配 | [event-protocol.md](event-protocol.md) | 宿主无关的事件流格式与写入脚本 |
-| 降级 | [solo-mode.md](solo-mode.md) | 无原生子 agent 工具时的单会话顺序模式与自检说明 |
-| 交接 | [bus-handoff.md](bus-handoff.md) | 发布与读取交接文件、投递状态、原生派发、认领与释放 |
-| 协作约定 | [long-tasks.md](long-tasks.md) | 长材料、多阶段任务、低上下文交接与短报 |
-| 协作约定 | [lifecycle.md](lifecycle.md) | 成员复用、职责闭合、复核覆盖、验收范围与工具变更 |
-| 协作约定 | [reading-scope.md](reading-scope.md) | 原件清单、完整检索索引与各角色的读取职责 |
-| 批次工具 | [batch-scripts.md](batch-scripts.md) | `swarm_batch.py` 的冻结准备、规格、`context-route` |
-| 批次工具 | [batch-review.md](batch-review.md) | 断点、独立复核绑定、封存回执、用量统计 |
-| 接续 | [natural-batches.md](natural-batches.md) | 自然批次、交接文件与复核、用量评估边界 |
-| 接续 | [nested-handoff.md](nested-handoff.md) | 嵌套负责人换批、用户暂停后冷接续 |
-| 宿主 | [host-bridge.md](host-bridge.md) | 在线宿主唤醒桥：启动、队列、重试、停止 |
+| 层级 | 文档 | 职责（SSOT 范围） |
+| :--- | :--- | :--- |
+| L0 门面 | [SKILL.md](../SKILL.md) · [README.md](../README.md) | 统一宿主无关编排主流程、模式 A/B 选择与长等待纪律 |
+| L1 契约 | [host-adapters.md](host-adapters.md) | 通用能力抽象、宿主映射、ZCode 档案与 Codex/ZCode 可选兼容附录 |
+| L1 契约 | [event-protocol.md](event-protocol.md) | `events.jsonl` 标准格式、角色枚举对照、4 态控制 vs 6 态遥测 |
+| L1 契约 | [solo-mode.md](solo-mode.md) | 无子 agent 能力时的单会话 `--solo` 降级规范 |
+| L1 契约 | [host-bridge.md](host-bridge.md) | 可选外置宿主唤醒桥插件、120s 发送超时自愈与队列治理 |
+| L2 规划 | [task-planning.md](task-planning.md) | 拆分方法论、七步流程、环节模板与反模式 |
+| L2 规划 | [plan-schema.md](plan-schema.md) | `plan.json` 字段契约、`check` 门禁、`prepare`/`from-plan`/`verify` |
+| L2 运行 | [swarm-runtime.md](swarm-runtime.md) | 统一控制面 `swarm_ctl.py`、`share`/`branch` 隔离、`model` 热切与 `monitor` |
+| L2 交接 | [bus-handoff.md](bus-handoff.md) | SHA-256 交接总线 `swarm_bus.py`、投递状态机与租约释放 |
+| L3 治理 | [lifecycle.md](lifecycle.md) | 成员复用原则、验收范围边界、工具变更重审与子代残留回收 |
+| L3 读取 | [reading-scope.md](reading-scope.md) | `reads` 清单、局部精读模式 (`focused`) 与命中检索边界 |
+| L3 长程 | [long-tasks.md](long-tasks.md) | 长材料分阶段深读、防上下文膨胀与 5 行低上下文交接约定 |
+| L3 批次 | [natural-batches.md](natural-batches.md) · [nested-handoff.md](nested-handoff.md) | 自然批次续用、嵌套负责人换批与用量评估边界 |
+| L3 脚本 | [batch-scripts.md](batch-scripts.md) · [batch-review.md](batch-review.md) | 固定批次准备、日志 `capture`、断点重审、可选只读封存与用量统计 |
+| L4 看板 | [dashboard.md](dashboard.md) | Swarm HQ 看板启停命令、交互面板与排障指南 |
+| L4 看板 | [hq-office.md](hq-office.md) · [hq-stages.md](hq-stages.md) | 像素车间舞台、软解雇 (`dismissed`) vs 强杀 (`killed`)、阶段归属诊断 |
 
 ## 选哪种交接方式
 
-默认用最轻的一种，轻的不够用时才升级。
-
-| 场景 | 用什么 | 为什么 |
-| --- | --- | --- |
-| 父子之间派任务、收结果 | 原生派发与完成回报 + 任务包 | 不建任何总线事件，最省 |
-| 需要传文件包、跨成员路由、留共享记录 | 共享板 `post`（[交接](bus-handoff.md)） | 带散列、投递状态和看板画面 |
-| 需要在一个冻结版本上独立签核 | 固定批次脚本（[批次脚本](batch-scripts.md)） | 版本绑定、封存和回执 |
-| 用户要求提及自动唤醒 | 宿主唤醒桥（[宿主桥](host-bridge.md)） | 需宿主工具，桥不在线则只排队 |
-
-不叠加：原生派发已送达的内容，不再补发共享板消息。
+| 场景 | 推荐机制 | 核心原因 |
+| :--- | :--- | :--- |
+| 运行时 `@提及` 唤醒 `waiting`/`stopped` 成员、轻量协调通知 | `swarm_ctl.py post`（控制消息板） | 直接推动控制面状态迁移并写事件流，零哈希校验开销 |
+| 需持久化、带 SHA-256 校验、跨节点/离线桥投递的交接件 | `swarm_bus.py post`（文件交接总线） | 强保证内容不篡改、`sending` 租约可追踪、支持 `backlog` 排障（[bus-handoff.md](bus-handoff.md)） |
+| 全体成员共享的项目规范、边界约束与公共背景 | `work/swarm/packet.md` | 避免重复在每条简报复制背景导致上下文膨胀 |
+| 执行产物、长测试日志与结构化复核报告 | 落盘到工作区源码或 `work/swarm/reports/` + 5 行回执 | 聊天窗口与事件流只传路径、结论与关键证据位置 |
+| `share` / `branch` 隔离分支写出的代码交付 | `swarm_workspace.py land` | 必须在 `kill` 前将隔离改动干净合入主工作区 |
 
 ## 投递状态
 
-用 `delivery` 判断交接进展。发布成功只表示文件已写入。
-
-| 状态 | 含义 |
-| --- | --- |
-| `queued` | 已保存，等待派发。 |
-| `dispatched` | 原生派发工具已成功调用。 |
-| `received` | 目标成员已阅读并确认。 |
-| `error` | 已确认派发或接收失败。 |
-| `closed` / `replaced` | 退场后经负责人确认结清或指定新收件人。决定保留原投递记录，替换者独立确认。 |
-
-读取顺序建议：先读本索引，再按当前需要只打开对应的一份，不一次读完全部参考。
+共享文件交接总线（`swarm_bus.py`）的完整投递状态流（`queued` → `dispatched` → `received`，以及 `sending` 120s 超时自愈与 `stuck` 排查），统一以 [bus-handoff.md#投递状态](bus-handoff.md#投递状态) 为唯一事实源。

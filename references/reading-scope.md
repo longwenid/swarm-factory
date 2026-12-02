@@ -6,7 +6,7 @@
 
 有写入的执行任务在 `reads` 列出必读原件的路径。确实无需读文件时填 `[]`。默认采用全文模式。未声明 `readMode` 或显式使用 `"full"` 的计划中，`路径#L12` 和 `路径#L12-L40` 仅作定位提示。引用前回到原件核对上下文。普通文件在 `swarm_plan.py check` 时校验路径，依赖任务的产物在就绪后生成清单。
 
-父节点从项目目录运行 `python <skill-dir>/scripts/swarm_materials.py materials <plan.json> --task <id>`。回执给出文件数以及 `work/swarm/materials/<运行键>/<任务ID>.sources.json` 的路径。全文和聚焦清单的 `sources` 列出原件绝对路径与 `sha256`，`sourceVersion` 汇总这些原件的实际字节版本。文件同路径、同长度的改写也会改变版本。旧计划的定位提示保存在 `focus`。全文任务按清单读取原件，包括附录和结尾。长材料需要分页时，沿原件读完全部页。声明 `keywords` 的执行任务还会把首遍检索索引登记在清单的 `evidence` 字段。
+父节点从项目目录运行 `python3 <skill-dir>/scripts/swarm_materials.py materials <plan.json> --task <id>`。回执给出文件数以及 `work/swarm/materials/<运行键>/<任务ID>.sources.json` 的路径。全文和聚焦清单的 `sources` 列出原件绝对路径与 `sha256`，`sourceVersion` 汇总这些原件的实际字节版本。文件同路径、同长度的改写也会改变版本。旧计划的定位提示保存在 `focus`。全文任务按清单读取原件，包括附录和结尾。长材料需要分页时，沿原件读完全部页。声明 `keywords` 的执行任务还会把首遍检索索引登记在清单的 `evidence` 字段。
 
 材料目录、检索日志与默认报告共用一个运行键，由计划的规范路径和 JSON 内容生成。相同计划可接续使用原目录。另存计划、修改计划或更换顶层 `runId` 后生成新目录；`init` 会生成新的 `runId`。新计划从本次简报或回执读取清单路径，原有清单保留供历史派发使用。简报中的命令带 `--expect-run` 校验，计划发生变化后需重新派发当前版本的简报。
 
@@ -22,7 +22,7 @@
 
 ## 清单外取证
 
-`python <skill-dir>/scripts/swarm_materials.py extract <plan.json> --task <id> --patterns-file <关键词文件>` 检索 `--files` 指定的源文件或目录，默认检索计划的 `sourceRoots` 与本任务显式 `reads` 的并集。目录能发现 Kotlin、Java、Swift、Go、Rust、C/C++ 等源码文本，其他 UTF-8 文本可显式列入 `reads` 或 `--files`。目录发现会在构建目录、包缓存及生成的材料目录入口停止。回执的 `skipped` 给出数量，完整索引登记跳过的后缀分布、二进制或非 UTF-8 文件及跳过的目录。每次查询把所有命中的文件与行号写入本次材料目录中的 `<任务ID>.extract-<序号>.json`。索引的 `scannedFiles` 列全体已检索文本的路径和 SHA-256，`sources` 列命中行及同一版本的 SHA-256。比对 `sourceVersion` 可识别零命中文件的内容变更。成员按索引读相关原件并引用路径与行号。命中次数和索引路径随调用写入 `<任务ID>.scope.log`，`swarm_plan.py verify` 可汇总。
+`python3 <skill-dir>/scripts/swarm_materials.py extract <plan.json> --task <id> --patterns-file <关键词文件>` 检索 `--files` 指定的源文件或目录，默认检索计划的 `sourceRoots` 与本任务显式 `reads` 的并集。目录能发现 Kotlin、Java、Swift、Go、Rust、C/C++ 等源码文本，其他 UTF-8 文本可显式列入 `reads` 或 `--files`。目录发现会在构建目录、包缓存及生成的材料目录入口停止。回执的 `skipped` 给出数量，完整索引登记跳过的后缀分布、二进制或非 UTF-8 文件及跳过的目录。每次查询把所有命中的文件与行号写入本次材料目录中的 `<任务ID>.extract-<序号>.json`。索引的 `scannedFiles` 列全体已检索文本的路径和 SHA-256，`sources` 列命中行及同一版本的 SHA-256。比对 `sourceVersion` 可识别零命中文件的内容变更。成员按索引读相关原件并引用路径与行号。命中次数和索引路径随调用写入 `<任务ID>.scope.log`，`swarm_plan.py verify` 可汇总。
 
 旧命令的 `--max-hits`、`--max-chars`、`--context` 和 `--allow-large` 可随原命令传入，检索仍生成完整索引。旧计划里的 `read_budget_chars` 也不影响材料交付。
 

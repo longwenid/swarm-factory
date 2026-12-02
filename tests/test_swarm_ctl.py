@@ -134,6 +134,63 @@ class SwarmCtlTests(unittest.TestCase):
         mon3 = self.ctl('monitor', '--stall-seconds', '300')
         self.assertEqual(mon3['busReady'], 1)
 
+    def test_from_plan_imports_waves_and_reuses_live_members(self):
+        plan_path = self.ws / 'work' / 'swarm' / 'plan.json'
+        plan_path.parent.mkdir(parents=True, exist_ok=True)
+        (self.ws / 'work' / 'swarm' / 'packet.md').write_text('# packet\n', encoding='utf-8')
+        plan = {
+            'goal': 'Unified Plan Bridge',
+            'stages': [{'id': 'build', 'title': '开发'}, {'id': 'verify', 'title': '验收'}],
+            'models': {'executor': 'model-dev', 'reviewer': 'model-rev'},
+            'tasks': [
+                {
+                    'id': 'impl',
+                    'stage': 'build',
+                    'owner': '/root/alice',
+                    'role': 'executor',
+                    'workspace': 'share',
+                    'writes': ['app.py'],
+                    'reads': ['README.md'],
+                    'acceptance': ['tests pass'],
+                    'brief': 'Implement app feature',
+                },
+                {
+                    'id': 'check',
+                    'stage': 'verify',
+                    'owner': '/root/bob',
+                    'role': 'reviewer',
+                    'depends_on': ['impl'],
+                    'reviews': ['impl'],
+                    'reads': ['app.py'],
+                    'acceptance': ['no regressions'],
+                    'brief': 'Review app feature',
+                },
+            ],
+        }
+        plan_path.write_text(json.dumps(plan), encoding='utf-8')
+
+        w1 = self.ctl('from-plan', 'work/swarm/plan.json', '--wave', '1')
+        self.assertEqual(w1['totalWaves'], 2)
+        self.assertEqual([a['name'] for a in w1['added']], ['alice'])
+        self.assertEqual(w1['added'][0]['model'], 'model-dev')
+        self.assertEqual(w1['added'][0]['workspaceMode'], 'share')
+        self.assertEqual(w1['added'][0]['role'], 'worker')
+
+        w2 = self.ctl('from-plan', 'work/swarm/plan.json', '--wave', '2')
+        self.assertEqual([a['name'] for a in w2['added']], ['bob'])
+        self.assertEqual(w2['added'][0]['model'], 'model-rev')
+        self.assertEqual(w2['added'][0]['workspaceMode'], 'inherit')
+        self.assertEqual(w2['added'][0]['role'], 'verifier')
+
+        # Re-importing wave 1 reuses existing alice instead of failing.
+        self.ctl('set-status', '--name', 'alice', '--status', 'waiting')
+        w1_again = self.ctl('from-plan', 'work/swarm/plan.json', '--wave', '1')
+        self.assertEqual(w1_again['added'], [])
+        self.assertEqual([r['name'] for r in w1_again['reused']], ['alice'])
+
+        # Verifier cannot fork from an author worker session.
+        self.ctl('add', '--name', 'bad_rev', '--role', 'verifier', '--fork', 'alice', '--brief', 'Try fork', ok=False)
+
 
 if __name__ == '__main__':
     unittest.main()

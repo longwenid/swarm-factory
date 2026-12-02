@@ -1,5 +1,9 @@
 # 版本记录 / Changelog
 
+## 2.0.0 · 2026-12-02
+
+全面收敛为宿主无关的统一编排架构：新增 `swarm_ctl.py from-plan` 计划波次桥接、复核者禁分叉守卫、`monitor` 自动挂载与全量 SSOT 文档分层解耦，并在双语 README 中补充架构流程图。[发布说明](docs/releases/v2.0.0.md)
+
 ## 1.8.0 · 2026-12-02
 
 对齐原生 `/swarm` 工作区隔离（`inherit`/`share`/`branch`）、统一控制面（`swarm_ctl.py`、`model` 保活热切、`monitor` 停滞巡检），并修复事件锁、总线卡死、`ZCodeUsage` 与计划门禁漏洞。[发布说明](docs/releases/v1.8.0.md)
