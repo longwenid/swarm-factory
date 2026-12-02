@@ -89,8 +89,11 @@ class ReleasePackageTests(unittest.TestCase):
         entry.parent.mkdir(parents=True)
         entry.symlink_to(self.root, target_is_directory=True)
         store = base / 'managed'
+        source_skill = (self.root / 'SKILL.md').read_bytes()
         result = release.install_local(self.root, entry, store)
         self.assertEqual(entry.resolve(), Path(result['snapshot']))
+        self.assertEqual(result['skillName'], 'swarm')
+        self.assertIn('\nname: "swarm"\n', (entry / 'SKILL.md').read_text(encoding='utf-8'))
         self.assertEqual(list(entry.rglob('SKILL.md')), [entry / 'SKILL.md'])
         self.assertEqual(release.install_local(self.root, entry, store), result)
         self.assertTrue(old.is_file())
@@ -101,11 +104,26 @@ class ReleasePackageTests(unittest.TestCase):
         custom_entry = base / 'agents/skills/swarm-factory'
         custom_res = release.install_local(self.root, custom_entry, store)
         self.assertEqual(custom_entry.resolve(), Path(custom_res['snapshot']))
+        self.assertEqual(custom_res['skillName'], 'swarm-factory')
+        self.assertNotEqual(custom_res['snapshot'], result['snapshot'])
+        custom_skill_text = (custom_entry / 'SKILL.md').read_text(encoding='utf-8')
+        self.assertIn('\nname: "swarm-factory"\n', custom_skill_text)
+        self.assertEqual((self.root / 'SKILL.md').read_bytes(), source_skill)
+        self.assertEqual(release.install_local(self.root, custom_entry, store), custom_res)
+        with self.assertRaises(ValueError):
+            release.install_local(self.root, custom_entry, store, skill_name='../bad')
         import subprocess, sys
         help_out = subprocess.check_output(
             [sys.executable, str(PROJECT / 'tools/package_release.py'), '--help'], encoding='utf-8'
         )
         self.assertIn('--skill-name', help_out)
+
+    def test_skill_name_rewrite_preserves_crlf_and_quotes_yaml_scalars(self):
+        original = b'---\r\nname: swarm\r\n---\r\nname: example\r\n'
+        for alias in ('true', '123'):
+            with self.subTest(alias=alias):
+                expected = original.replace(b'name: swarm', f'name: "{alias}"'.encode(), 1)
+                self.assertEqual(release._rewrite_skill_name(original, alias), expected)
 
     def test_owner_can_replace_license_candidate(self):
         candidate = self.root / 'LICENSE.example'

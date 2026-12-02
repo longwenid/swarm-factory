@@ -165,9 +165,34 @@ def build_release(root=ROOT, output_dir=None, source=False):
             'bytes': output.stat().st_size, 'sha256': digest}
 
 
-def install_local(root, destination, store):
+def _validate_skill_name(skill_name):
+    if not isinstance(skill_name, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}', skill_name):
+        raise ValueError('skill-name must match [A-Za-z0-9][A-Za-z0-9_-]{0,63}')
+    return skill_name
+
+
+def _rewrite_skill_name(skill_bytes, skill_name):
+    text = skill_bytes.decode('utf-8')
+    match = re.match(r'\A---\r?\n(.*?)^---(?:\r?\n|\Z)', text, re.MULTILINE | re.DOTALL)
+    if not match:
+        raise ValueError('SKILL.md frontmatter is missing')
+    updated_body, count = re.subn(
+        r'^name:[^\r\n]*',
+        'name: ' + json.dumps(skill_name),
+        match.group(1),
+        count=1,
+        flags=re.MULTILINE,
+    )
+    if count != 1:
+        raise ValueError('SKILL.md frontmatter is missing name')
+    return (text[:match.start(1)] + updated_body + text[match.end(1):]).encode('utf-8')
+
+
+def install_local(root, destination, store, skill_name=None):
     root, destination, store = Path(root).resolve(), Path(destination), Path(store).resolve()
+    resolved_name = _validate_skill_name(skill_name if skill_name is not None else destination.name)
     version, _, _, payload = release_payload(root)
+    payload['SKILL.md'] = _rewrite_skill_name(payload['SKILL.md'], resolved_name)
     hashes = {name: hashlib.sha256(data).hexdigest() for name, data in sorted(payload.items())}
     fingerprint = hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()
     snapshot = store / (version + '-' + fingerprint[:20])
@@ -201,7 +226,7 @@ def install_local(root, destination, store):
         link = Path(temp) / 'entry'
         link.symlink_to(snapshot, target_is_directory=True)
         os.replace(link, destination)
-    return {'installed': str(destination), 'snapshot': str(snapshot), 'version': version}
+    return {'installed': str(destination), 'snapshot': str(snapshot), 'version': version, 'skillName': resolved_name}
 
 
 def main():
@@ -209,13 +234,13 @@ def main():
     parser.add_argument('--source', action='store_true', help='Export a GitHub-ready source handoff without Git history or local data')
     parser.add_argument('--check', action='store_true', help='Validate the complete source scope without publishing files')
     parser.add_argument('--install-local', action='store_true', help='Install a checked single-entry skill snapshot')
-    parser.add_argument('--skill-name', default='swarm', help='Target skill directory name under ~/.agents/skills (e.g. swarm-factory)')
+    parser.add_argument('--skill-name', default='swarm', help='Target skill directory under ~/.agents/skills and SKILL.md name (e.g. swarm-factory)')
     args = parser.parse_args()
     if args.install_local:
-        if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}', args.skill_name):
-            raise ValueError('skill-name must match [A-Za-z0-9][A-Za-z0-9_-]{0,63}')
-        print(json.dumps(install_local(ROOT, Path.home() / '.agents/skills' / args.skill_name,
-                                       Path.home() / '.local/share/swarm-factory/installs'), ensure_ascii=False))
+        skill_name = _validate_skill_name(args.skill_name)
+        print(json.dumps(install_local(ROOT, Path.home() / '.agents/skills' / skill_name,
+                                       Path.home() / '.local/share/swarm-factory/installs',
+                                       skill_name=skill_name), ensure_ascii=False))
     elif args.check:
         version, _, _, payload = release_payload()
         print(json.dumps({'version': version, 'files': len(payload), 'ready': True}))
