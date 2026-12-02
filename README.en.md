@@ -6,7 +6,7 @@ A host-agnostic skill for coordinating subagents on work that benefits from clea
 
 Inspired by the Gemini Swarm workflow. The rules depend only on a few capabilities (spawn, wait, message, clean context, shared files), so each host maps its own tools to them; with none of them the skill falls back to a single-session mode.
 
-**Current release · 1.7.9 · 2026-12-02.** The dashboard and 3D workshops have a pixel-art print factory theme, with recent activity on desktop and an expandable team roster on mobile. [Release notes](docs/releases/v1.7.9.md) · [Changelog](CHANGELOG.md)
+**Current release · 1.8.0 · 2026-12-02.** Aligned `/swarm` workspace isolation, unified control plane, live model switching and stall monitoring, plus core bus, event, usage and gate fixes. [Release notes](docs/releases/v1.8.0.md) · [Changelog](CHANGELOG.md)
 
 ## Install and use
 

@@ -116,3 +116,9 @@
 !/docs/releases/v1.7.7.md
 !/docs/releases/v1.7.8.md
 !/docs/releases/v1.7.9.md
+!/docs/releases/v1.8.0.md
+!/scripts/swarm_workspace.py
+!/scripts/swarm_ctl.py
+!/references/swarm-runtime.md
+!/tests/test_swarm_workspace.py
+!/tests/test_swarm_ctl.py

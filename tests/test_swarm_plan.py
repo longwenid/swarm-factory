@@ -529,6 +529,58 @@ class DispatchCliTests(unittest.TestCase):
         self.plan['tasks'][3]['reads'] = ['evidence/shared.md']
         self.assertTrue(self.cli()['ok'])
 
+    def test_rw_hazard_workspace_escape_type_checks_subtree_review_and_helper_verify(self):
+        # String acceptance or string reads are rejected at gate check.
+        bad = good()
+        bad['tasks'][1]['acceptance'] = 'single string'
+        self.assertTrue(any('acceptance' in e for e in plan.validate(bad, workspace=self.root)[0]))
+        bad2 = good()
+        bad2['tasks'][0]['reads'] = 'docs/spec.md'
+        self.assertTrue(any('reads must be a list' in e for e in plan.validate(bad2, workspace=self.root)[0]))
+
+        # Writes or report escaping workspace are rejected.
+        esc = good()
+        esc['tasks'][1]['writes'] = ['../outside']
+        self.assertTrue(any('escapes workspace' in e for e in plan.validate(esc, workspace=self.root)[0]))
+        esc2 = good()
+        esc2['tasks'][1]['report'] = '../outside.md'
+        self.assertTrue(any('escapes workspace' in e for e in plan.validate(esc2, workspace=self.root)[0]))
+
+        # Parallel read-write and review-write conflicts in inherit mode are rejected, but allowed when isolated.
+        rw = good()
+        (self.root / 'src/api').mkdir(parents=True)
+        (self.root / 'src/api/spec.py').write_text('x = 1\n', encoding='utf-8')
+        rw['tasks'][2]['reads'] = ['src/api/spec.py']
+        self.assertTrue(any('reads files written by' in e for e in plan.validate(rw, workspace=self.root)[0]))
+        rw['tasks'][1]['workspace'] = 'share'
+        rw['tasks'][2]['workspace'] = 'share'
+        self.assertEqual(plan.validate(rw, workspace=self.root)[0], [])
+
+        # Author subtree cannot review author's task.
+        sub = good()
+        sub['tasks'][3]['owner'] = '/root/alice/checker'
+        self.assertTrue(any('independent' in e for e in plan.validate(sub, workspace=self.root)[0]))
+
+        # Dynamic helper under a planned member is allowed as a note in verify(), and --workspace works cross-dir.
+        (self.root / 'plan.json').write_text(json.dumps(good()), encoding='utf-8')
+        state = self.root / 'state.json'
+        state.write_text(json.dumps({'members': [
+            {'id': 'r', 'isRoot': True},
+            {'id': 'arch', 'name': 'architect', 'path': '/root/architect', 'stageId': 'design'},
+            {'id': 'a1', 'name': 'alice', 'path': '/root/alice', 'stageId': 'build'},
+            {'id': 'h1', 'name': 'helper', 'path': '/root/alice/helper', 'parentId': 'a1', 'stageId': 'build'},
+            {'id': 'b1', 'name': 'bob', 'path': '/root/bob', 'stageId': 'build'},
+            {'id': 'r1', 'name': 'rita', 'path': '/root/rita', 'stageId': 'verify'},
+        ]}), encoding='utf-8')
+        proc = subprocess.run(
+            [sys.executable, plan.__file__, 'verify', str(self.root / 'plan.json'),
+             '--workspace', str(self.root), '--state', str(state)],
+            cwd=plan.SKILL_DIR, capture_output=True, encoding='utf-8',
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        verified = json.loads(proc.stdout)
+        self.assertTrue(any('scoped helper' in n for n in verified['notes']))
+
 
 if __name__ == '__main__':
     unittest.main()

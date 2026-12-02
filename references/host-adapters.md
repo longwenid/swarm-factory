@@ -22,14 +22,17 @@ Swarm 的规则只依赖几项**能力**，不依赖某个具体产品或模型�
 
 下表是示例，以宿主实际提供的工具为准；规则文档里出现的 `spawn_agent`、`followup_task`、`wait_agent`、`send_message`、`fork_turns` 是 Codex 的叫法，按本表换成对应工具即可。
 
-| 能力 | Codex | Antigravity | Claude Code | 其他 |
+| 能力 | Codex | Antigravity（原生 / 非原生） | Claude Code | 其他 |
 | --- | --- | --- | --- | --- |
-| `spawn` | `spawn_agent` | `invoke_subagent` | Task 工具（子 agent） | 框架自带的子 agent 或函数调用 |
-| `message` | `followup_task` / `send_message` | `send_message` | 对同一子 agent 续派，或新建 | 视框架而定 |
-| `wait` | `wait_agent` | 子 agent 完成时自动通知，无需轮询 | Task 调用同步返回 | 回调或轮询产物文件 |
-| `clean-context` | `fork_turns="none"` | 新子 agent 默认独立上下文 | 新子 agent 默认独立上下文 | 新建会话即可 |
+| `spawn` | `spawn_agent` | 原生 `swarm` (`add`) / `invoke_subagent` + `swarm_ctl.py add` | Task 工具（子 agent） | 框架自带的子 agent 或函数调用 |
+| `message` | `followup_task` / `send_message` | 原生 `@mention` 唤醒 / `send_message` + `swarm_ctl.py post` | 对同一子 agent 续派，或新建 | 视框架而定 |
+| `wait` | `wait_agent` | 原生事件唤醒 / 子 agent 完成通知 + `swarm_ctl.py monitor` | Task 调用同步返回 | 回调或轮询产物文件 |
+| `clean-context` | `fork_turns="none"` | 原生默认新上下文（支持 `fork`） / 新子 agent 默认独立上下文 | 新子 agent 默认独立上下文 | 新建会话即可 |
+| `workspace` / `model` | `swarm_workspace.py` | 原生 `workspace`/`model` / `swarm_workspace.py` + `swarm_ctl.py model` | `swarm_workspace.py` | `swarm_workspace.py` |
 | `profile` | 以宿主文档为准 | 以宿主文档为准 | `.claude/agents/*.md` | ZCode：`.zcode/agents/*.md` |
-| 进度数据 | 会话日志（`--source codex`） | 事件流（`--source events`） | 事件流 | 事件流 |
+| 进度数据 | 会话日志（`--source codex`） | 原生看板 / 事件流（`--source events`） | 事件流 | 事件流 |
+
+> 提示：在已有原生 `/swarm` 命令的宿主（如 Antigravity）中安装本技能时，可用 `python3 tools/package_release.py --install-local --skill-name swarm-factory` 避免与原生 `/swarm` 名称冲突；统一运行原语见[运行原语与工作区隔离](swarm-runtime.md)。
 
 ## 成员档案
 

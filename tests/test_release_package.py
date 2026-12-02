@@ -98,6 +98,14 @@ class ReleasePackageTests(unittest.TestCase):
         unrelated.mkdir()
         with self.assertRaises(ValueError):
             release.install_local(self.root, unrelated, store)
+        custom_entry = base / 'agents/skills/swarm-factory'
+        custom_res = release.install_local(self.root, custom_entry, store)
+        self.assertEqual(custom_entry.resolve(), Path(custom_res['snapshot']))
+        import subprocess, sys
+        help_out = subprocess.check_output(
+            [sys.executable, str(PROJECT / 'tools/package_release.py'), '--help'], encoding='utf-8'
+        )
+        self.assertIn('--skill-name', help_out)
 
     def test_owner_can_replace_license_candidate(self):
         candidate = self.root / 'LICENSE.example'

@@ -18,7 +18,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-STATUSES = ('working', 'waiting', 'completed', 'stopped', 'error')
+STATUSES = ('working', 'waiting', 'completed', 'stopped', 'killed', 'error')
 USAGE_SOURCES = ('provider', 'estimate')
 KINDS = ('message', 'assignment', 'result', 'tool', 'status')
 MAX_TEXT = 5000
@@ -28,10 +28,14 @@ def build(args):
     row = {'ts': datetime.now(timezone.utc).isoformat(), 'type': args.command, 'id': args.id}
     row.update(event_scope(args))
     if args.command == 'member':
-        for key in ('parent', 'name', 'nickname', 'role', 'model', 'effort', 'brief'):
+        for key in ('parent', 'name', 'nickname', 'role', 'model', 'effort', 'brief', 'path', 'fork'):
             value = getattr(args, key)
             if value:
                 row[key] = value
+        if args.workspace_mode:
+            row['workspaceMode'] = args.workspace_mode
+        if args.workspace_path:
+            row['workspacePath'] = args.workspace_path
     elif args.command == 'status':
         row['status'] = args.status
         if args.task:
@@ -56,11 +60,15 @@ def build(args):
 
 
 def append(path, row):
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from swarm_batch import exclusive_file_lock
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     line = json.dumps(row, ensure_ascii=False, separators=(',', ':')) + '\n'
-    with path.open('a', encoding='utf-8', newline='\n') as stream:
-        stream.write(line)
+    with exclusive_file_lock(path.with_name(path.name + '.lock')):
+        with path.open('a', encoding='utf-8', newline='\n') as stream:
+            stream.write(line)
+            stream.flush()
     return path
 
 
@@ -105,8 +113,10 @@ def main(argv=None):
     sub = parser.add_subparsers(dest='command', required=True)
     member = sub.add_parser('member')
     member.add_argument('--id', required=True)
-    for key in ('parent', 'name', 'nickname', 'role', 'model', 'effort', 'brief'):
+    for key in ('parent', 'name', 'nickname', 'role', 'model', 'effort', 'brief', 'path', 'fork'):
         member.add_argument('--' + key)
+    member.add_argument('--workspace-mode', choices=('inherit', 'share', 'branch'))
+    member.add_argument('--workspace-path')
     status = sub.add_parser('status')
     status.add_argument('--id', required=True)
     status.add_argument('--status', required=True, choices=STATUSES)

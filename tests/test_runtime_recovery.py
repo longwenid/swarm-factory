@@ -588,3 +588,67 @@ class RuntimeTests(unittest.TestCase):
         a.refresh()
         b.refresh()
         self.assertEqual([a.state['totals']['dismissed'], b.state['totals']['dismissed']], [0, 1])
+
+    def test_duplicate_roster_paths_and_stuck_sending_recovery_and_corrupt_event_isolation(self):
+        dup_roster = [
+            {'id': 'r', 'path': '/root', 'parentId': None},
+            {'id': 'w1', 'path': '/root/reviewer', 'name': 'reviewer', 'parentId': 'r'},
+            {'id': 'w2', 'path': '/root/reviewer', 'name': 'reviewer', 'parentId': 'r'},
+        ]
+        self.bus.update_roster(dup_roster)
+        ev = self.bus.publish('human', 'to w1', ['w1'], [], dup_roster)
+        self.assertEqual(ev['to'], ['w1'])
+        with self.assertRaises(ValueError):
+            self.bus.publish('human', 'ambiguous', ['/root/reviewer'], [], dup_roster)
+
+        # Sending stuck beyond 120s with offline bridge recovers automatically and is exposed by backlog --notice stuck.
+        self.bridge('dead', 'reserve', '--jobs', json.dumps([dict(eventId=ev['id'], targetId='w1')]))
+        notices_file = self.bus.root / 'notifications.json'
+        notices = json.loads(notices_file.read_text(encoding='utf-8'))
+        notices[ev['id'] + ':w1']['at'] = '2000-01-01T00:00:00Z'
+        notices_file.write_text(json.dumps(notices), encoding='utf-8')
+        bridge_file = self.bus.root / 'bridge.json'
+        lease = json.loads(bridge_file.read_text(encoding='utf-8'))
+        lease['at'] = '2000-01-01T00:00:00Z'
+        bridge_file.write_text(json.dumps(lease), encoding='utf-8')
+
+        stuck = self.bus_cli('backlog', '--notice', 'stuck')
+        self.assertEqual(stuck['stuck'], 1)
+        self.assertEqual(stuck['pending'][0]['notice'], 'stale_sending')
+        reclaimed = self.bridge('fresh', 'reserve', '--jobs', json.dumps([dict(eventId=ev['id'], targetId='w1')]))
+        self.assertEqual(len(reclaimed['pending']), 1)
+
+        # Corrupt line in journal or missing manifest does not crash pending_wakes.
+        with self.bus.journal.open('a', encoding='utf-8') as stream:
+            stream.write(json.dumps({'id': 'not-a-uuid', 'kind': 'submission', 'to': ['w1']}) + '\n')
+        (self.bus.root / 'artifacts' / ev['id'] / 'manifest.json').unlink()
+        self.assertEqual(self.bus.pending_wakes(), [])
+
+    def test_high_frequency_tools_preserve_submissions_and_stop_command_and_python310_z_timestamp(self):
+        rows = [self.row(i % 60, 'response_item', {
+            'type': 'function_call', 'name': 'exec_command', 'arguments': '{}', 'call_id': f'c{i}'
+        }) for i in range(600)]
+        self.session('r', None, 0, rows=rows, cwd=str(self.workspace), agent_path='/root')
+        self.session('worker', 'r', 1, rows=[self.row(2, 'event_msg', {'type': 'task_started'})], cwd=str(self.workspace))
+        board = Board(self.sessions, 'r', '2026-11-28T00:00:00Z', self.workspace)
+        board.bus.publish('human', 'important submission', ['worker'], [], self.roster)
+        board.refresh()
+        self.assertTrue(any(p['kind'] == 'submission' for p in board.state['posts']))
+        self.assertTrue(any(m['kind'] == 'submission' for m in board.conversation_page('worker')['messages']))
+
+        # dashboard_receipt accepts Z-suffixed window timestamps on Python 3.10+.
+        start = subprocess.run(
+            [sys.executable, str(ROOT / 'scripts/swarm_board.py'), 'start', '--workspace', str(self.workspace),
+             '--sessions-dir', str(self.sessions), '--thread-id', 'r'],
+            capture_output=True, text=True, timeout=15,
+        )
+        self.assertEqual(start.returncode, 0, start.stderr)
+        stop = subprocess.run(
+            [sys.executable, str(ROOT / 'scripts/swarm_board.py'), 'stop', '--workspace', str(self.workspace), '--all'],
+            capture_output=True, text=True, timeout=15,
+        )
+        self.assertEqual(stop.returncode, 0, stop.stderr)
+        stopped = json.loads(stop.stdout)['stopped']
+        self.assertEqual(len(stopped), 1)
+        runtime_files = list((self.workspace / 'work/swarm/board-bus').glob('*/dashboards/*/runtime.json'))
+        self.assertEqual(runtime_files, [])

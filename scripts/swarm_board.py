@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import re
+import signal
 import sqlite3
 import subprocess
 import sys
@@ -23,8 +24,10 @@ ASSET = Path(__file__).resolve().parents[1] / 'assets' / 'board.html'
 UI_VERSION = re.compile(rb'<meta\s+name="application-version"\s+content="([0-9]+\.[0-9]+\.[0-9]+)"')
 COUNTERS = ('input_tokens', 'cached_input_tokens', 'output_tokens', 'total_tokens')
 ZCODE_DB = Path.home() / '.zcode' / 'cli' / 'db' / 'db.sqlite'
-# `swarm_plan.py brief` puts "任务 <task id>（<role>）：" first, and ZCode titles a subagent by its first input.
-TASK_TITLE = re.compile(r'^\s*任务\s+(.+?)\s*[（(]')
+# `swarm_plan.py brief` puts "任务 <task id>（<role>）：" first (or after "工作目录：..."), and ZCode titles a subagent by its first input.
+TASK_TITLE = re.compile(r'(?:^|\n)\s*任务\s+([^\s（(]+)\s*[（(]')
+BRIEF_REF = re.compile(r'\b(brief-[0-9a-f]{24}\.md)\b')
+TASK_FLAG = re.compile(r'--task\s+([^\s\'"]+)')
 
 
 def sibling(name):
@@ -135,7 +138,11 @@ def assign_stages(members, annotations):
         brief = note.get('brief') if isinstance(note, dict) else note
         if isinstance(brief, str):
             member['brief'] = brief[:500]
-        member['employment'] = 'dismissed' if not member['isRoot'] and isinstance(note, dict) and note.get('employment') == 'dismissed' else 'employed'
+        member['employment'] = (
+            'dismissed'
+            if not member['isRoot'] and (member.get('lifecycle') == 'killed' or (isinstance(note, dict) and note.get('employment') == 'dismissed'))
+            else 'employed'
+        )
         if member['isRoot']:
             continue
         task_id = note.get('taskId') if isinstance(note, dict) else None
@@ -348,7 +355,7 @@ class Board:
         self.sessions_dir, self.thread_id, self.workspace = Path(sessions_dir), thread_id, workspace
         self.since = timestamp(since) if since else 0
         self.explicit_since = since
-        self.known, self.sessions = {}, {}
+        self.known, self.sessions, self.dir_mtimes = {}, {}, {}
         self.condition, self.closed = threading.Condition(), threading.Event()
         self.refresh_lock = threading.RLock()
         self.bus = make_bus(workspace, thread_id) if workspace else None
@@ -394,12 +401,15 @@ class Board:
                     row = self.resolve_post(item, aliases)
                     if ident == member_id or member_id in row['to']:
                         rows.append(row)
-            for item in self.state.get('posts', []):
-                if item['kind'] != 'submission' or timestamp(item['at']) < self.since:
+            shared_items = self.bus.events(limit=200) if self.bus else [
+                item for item in self.state.get('posts', []) if item.get('kind') == 'submission'
+            ]
+            for item in shared_items:
+                if item.get('kind') != 'submission' or timestamp(item['at']) < self.since:
                     continue
                 recipients = list(dict.fromkeys([*item['to'], *item.get('delivery', {})]))
                 if item['from'] == member_id or member_id in recipients:
-                    row = {k: item[k] for k in ('id','at','from','kind','text')}
+                    row = {k: item[k] for k in ('id', 'at', 'from', 'kind', 'text')}
                     rows.append({**row, 'to': recipients})
             rows.sort(key=lambda row: (timestamp(row['at']), row['id']), reverse=True)
             start = next((n + 1 for n, row in enumerate(rows) if row['id'] == before), len(rows)) if before else 0
@@ -408,11 +418,21 @@ class Board:
                     'next': page[-1]['id'] if page and start + len(page) < len(rows) else None}
 
     def discover(self):
-        for path in self.sessions_dir.glob('*/*/*/*.jsonl'):
-            if path not in self.known:
-                meta = metadata(path)
-                if meta:
-                    self.known[path] = meta
+        for folder in self.sessions_dir.glob('*/*/*'):
+            if not folder.is_dir():
+                continue
+            try:
+                mtime = (folder.stat().st_mtime_ns, len(os.listdir(folder)))
+            except OSError:
+                continue
+            if self.dir_mtimes.get(folder) == mtime:
+                continue
+            self.dir_mtimes[folder] = mtime
+            for path in folder.glob('*.jsonl'):
+                if path not in self.known:
+                    meta = metadata(path)
+                    if meta:
+                        self.known[path] = meta
         by_id = {meta['id']: meta for meta in self.known.values()}
         root = by_id.get(self.thread_id)
         if not root:
@@ -520,6 +540,10 @@ class Board:
         shared_events = self.bus.events(limit=200) if self.bus else []
         posts.extend({**item, 'text': public_text(item['text'])} for item in shared_events)
         posts.sort(key=lambda post: (timestamp(post['at']), post['id']))
+        if len(posts) > 500:
+            non_tools = [post for post in posts if post.get('kind') != 'tool'][-350:]
+            tools = [post for post in posts if post.get('kind') == 'tool'][-(500 - len(non_tools)):]
+            posts = sorted(non_tools + tools, key=lambda post: (timestamp(post['at']), post['id']))
         edges = {}
         for post in posts:
             for target in post['to']:
@@ -591,7 +615,7 @@ class Board:
 
 
 STATUS_TEXT = {'working': '正在处理任务', 'waiting': '等待中', 'completed': '当前任务已完成',
-               'stopped': '执行已中止', 'error': '运行记录报告错误'}
+               'stopped': '执行已中止', 'killed': '成员已终止', 'error': '运行记录报告错误'}
 POST_KINDS = {'message', 'assignment', 'result', 'tool', 'status'}
 
 
@@ -599,17 +623,82 @@ def same_directory(path):
     return os.path.normcase(os.path.abspath(str(path)))
 
 
-def plan_owners(workspace):
+def normalize_owner_path(owner):
+    name = str(owner or '').strip()
+    if not name:
+        return ''
+    if name == 'root':
+        return '/root'
+    rooted = name if name.startswith('/') else '/root/' + name
+    return '/' + '/'.join(part for part in rooted.split('/') if part and part != '.')
+
+
+def plan_owners(workspace, plan_path=None):
     """task id -> owner from the coordinator's plan, so a member with several tasks gets all of their usage."""
-    try:
-        plan = json.loads((Path(workspace) / 'work' / 'swarm' / 'plan.json').read_text(encoding='utf-8'))
-    except (OSError, ValueError, TypeError):
+    if not workspace:
         return {}
-    tasks = plan.get('tasks') if isinstance(plan, dict) else None
-    if not isinstance(tasks, list):
-        return {}
-    return {str(task['id']).lower(): str(task['owner']) for task in tasks
-            if isinstance(task, dict) and isinstance(task.get('id'), str) and isinstance(task.get('owner'), str)}
+    candidates = []
+    if plan_path:
+        candidates.append(Path(plan_path))
+    else:
+        bus_dir = Path(workspace) / 'work' / 'swarm' / 'board-bus'
+        if bus_dir.is_dir():
+            regs = sorted(bus_dir.glob('*/dashboards/*/registration.json'),
+                          key=lambda p: p.stat().st_mtime, reverse=True)
+            for reg in regs:
+                try:
+                    recorded = json.loads(reg.read_text(encoding='utf-8')).get('planPath')
+                except (OSError, ValueError, TypeError):
+                    recorded = None
+                if recorded:
+                    candidates.append(Path(recorded))
+                    break
+    candidates.append(Path(workspace) / 'work' / 'swarm' / 'plan.json')
+    for candidate in candidates:
+        try:
+            plan = json.loads(candidate.read_text(encoding='utf-8'))
+        except (OSError, ValueError, TypeError):
+            continue
+        tasks = plan.get('tasks') if isinstance(plan, dict) else None
+        if isinstance(tasks, list):
+            return {str(task['id']).lower(): str(task['owner']) for task in tasks
+                    if isinstance(task, dict) and isinstance(task.get('id'), str) and isinstance(task.get('owner'), str)}
+    return {}
+
+
+def brief_task_index(workspace):
+    """Map generated brief-<hash>.md filenames to their task IDs."""
+    index = {}
+    if not workspace:
+        return index
+    materials_dir = Path(workspace) / 'work' / 'swarm' / 'materials'
+    if not materials_dir.is_dir():
+        return index
+    for brief in materials_dir.glob('*/coordinator/brief-*.md'):
+        try:
+            with brief.open(encoding='utf-8') as stream:
+                head = ''.join(stream.readline() for _ in range(4))
+        except OSError:
+            continue
+        match = TASK_TITLE.search(head)
+        if match:
+            index[brief.name] = match[1].lower()
+    return index
+
+
+def extract_zcode_task_key(title, brief_map=None):
+    text = str(title or '')
+    match = TASK_TITLE.search(text)
+    if match:
+        return match[1].lower()
+    if brief_map:
+        brief_match = BRIEF_REF.search(text)
+        if brief_match and brief_match[1] in brief_map:
+            return brief_map[brief_match[1]]
+    flag_match = TASK_FLAG.search(text)
+    if flag_match:
+        return flag_match[1].lower()
+    return ''
 
 
 class ZCodeUsage:
@@ -761,7 +850,7 @@ class EventBoard(Board):
         if not parent:
             path = '/root'
         else:
-            path = str(row.get('path') or ((parent_session.meta['path'] if parent_session else '/root') + '/' + name))[:200]
+            path = str(row.get('path') or ((parent_session.meta['path'] if parent_session else '/root') + '/' + ident))[:200]
         meta = {'id': ident, 'parent': parent or None, 'path': path, 'nickname': str(row.get('nickname') or '')[:40],
                 'cwd': str(self.workspace or ''), 'at': at, 'file': self.events_file}
         session = EventSession(meta, self.since)
@@ -808,8 +897,8 @@ class EventBoard(Board):
         if not parent and ident != self.thread_id:
             if root:
                 parent = root
-            elif row.get('role') in ('worker', 'verifier'):
-                parent = 'root'
+            elif row.get('role') in ('worker', 'verifier') and not self.foreign_root:
+                parent = self.thread_id
         key = (run, ident, parent or None)
         if key not in self.declarations:
             self.declarations[key] = row
@@ -939,14 +1028,20 @@ class EventBoard(Board):
         session.window_activity |= in_window
         member = session.member
         if kind == 'member':
-            for key, limit in (('name', 60), ('nickname', 40), ('role', 20), ('model', 80), ('effort', 20)):
+            for key, limit in (('name', 60), ('nickname', 40), ('role', 20), ('model', 80), ('effort', 20),
+                               ('workspaceMode', 20), ('workspacePath', 500), ('fork', 80)):
                 if isinstance(row.get(key), str) and row[key]:
                     member[key] = row[key][:limit]
             if isinstance(row.get('brief'), str):
                 member['brief'] = row['brief'][:500]
         elif kind == 'status' and row.get('status') in STATUS_TEXT:
-            member['status'] = row['status']
-            member['currentTask'] = str(row.get('task') or STATUS_TEXT[row['status']])[:150]
+            raw_status = row['status']
+            if raw_status == 'killed':
+                member['status'] = 'stopped'
+                member['lifecycle'] = 'killed'
+            else:
+                member['status'] = raw_status
+            member['currentTask'] = str(row.get('task') or STATUS_TEXT[raw_status])[:150]
             member['lastActiveAt'] = at
             session.post({'timestamp': at}, 'status', member['currentTask'])
         elif kind == 'message':
@@ -978,16 +1073,22 @@ class EventBoard(Board):
             return {**(cached or {'source': 'zcode', 'counts': {}}), 'notes': self.notes + [lagged]}
         aliases = {}
         for ident, session in self.sessions.items():
-            for alias in (ident, session.member['name'], session.member['nickname'], session.meta['path'].rsplit('/', 1)[-1]):
+            for alias in (ident, session.member['name'], session.member['nickname'],
+                          session.meta['path'], session.meta['path'].rsplit('/', 1)[-1]):
                 if alias:
                     aliases.setdefault(str(alias).lower(), ident)
-        owners = plan_owners(self.workspace)
+        plan_path = None
+        if self.bus and self.bus.dashboard_dir != self.bus.root:
+            reg = self.bus._read_object(self.bus.dashboard_dir / 'registration.json')
+            plan_path = reg.get('planPath')
+        owners = plan_owners(self.workspace, plan_path=plan_path)
+        briefs = brief_task_index(self.workspace)
         parent_of = {row[0]: row[1] for row in rows}
         owner_of = {usage.session_id: self.thread_id}
         for session_id, parent, title, *_ in rows:
-            name = TASK_TITLE.match(str(title or ''))
-            key = name[1].lower() if name else ''
-            member = aliases.get(key) or aliases.get(owners.get(key, '').lower())
+            key = extract_zcode_task_key(title, briefs)
+            raw_owner = owners.get(key, '')
+            member = aliases.get(key) or aliases.get(raw_owner.lower()) or aliases.get(normalize_owner_path(raw_owner).lower())
             if member:
                 owner_of[session_id] = member
         declared = set(owner_of)
@@ -1204,7 +1305,7 @@ def dashboard_receipt(runtime_file, thread_id, since=None, ui_version=None, scop
         raise ValueError('看板运行记录缺少时间范围')
     if since is not None:
         expected = datetime.fromisoformat(since.replace('Z', '+00:00')).timestamp()
-        if datetime.fromisoformat(window).timestamp() != expected:
+        if datetime.fromisoformat(window.replace('Z', '+00:00')).timestamp() != expected:
             raise ValueError('看板运行记录与目标时间范围不匹配')
 
     connection = HTTPConnection('127.0.0.1', port, timeout=3)
@@ -1343,7 +1444,7 @@ def registration_plan(bus, plan_path, solo=False):
     errors, _, _ = planning.validate(plan, solo=solo, workspace=bus.workspace, plan_path=path)
     if errors:
         raise ValueError(f'计划校验失败（{len(errors)} 项）：{errors[0][:400]}')
-    return planning.run_key(plan, path, bus.workspace), planning.members_file(plan, bus.thread_id)
+    return planning.run_key(plan, path, bus.workspace), planning.members_file(plan, bus.thread_id), str(path.resolve())
 
 
 def dashboard_config(bus, plan_record):
@@ -1356,11 +1457,14 @@ def dashboard_config(bus, plan_record):
     if not isinstance(stored, dict):
         raise ValueError('成员登记基线格式无效')
     if plan_record:
-        key, template = plan_record
-        if stored.get('planKey') != key or not current:
+        key, template = plan_record[0], plan_record[1]
+        plan_path = plan_record[2] if len(plan_record) > 2 else None
+        if stored.get('planKey') != key or not current or (plan_path and stored.get('planPath') != plan_path):
             current = merge_annotations(stored.get('template', {}) if current else {}, current, template)
             bus._atomic(file, current)
             stored = {'planKey': key, 'plannedOwners': len(template['members']), 'template': template}
+            if plan_path:
+                stored['planPath'] = plan_path
             bus._atomic(marker, stored)
     status = ({'status': 'registered', 'plannedOwners': stored['plannedOwners']}
               if stored and current else {'status': 'pending'})
@@ -1420,8 +1524,11 @@ def start_dashboard(args):
                     if child.poll() is not None:
                         raise ValueError(f'看板服务启动失败，退出码 {child.returncode}，详见 {log}')
                     if runtime.exists():
-                        receipt = dashboard_receipt(runtime, thread, since, version, scope)
-                        break
+                        try:
+                            receipt = dashboard_receipt(runtime, thread, since, version, scope)
+                            break
+                        except (OSError, ValueError, HTTPException, KeyError, TypeError):
+                            pass
                     if time.monotonic() >= deadline:
                         raise ValueError(f'看板服务启动超时，详见 {log}')
                     time.sleep(.05)
@@ -1479,9 +1586,63 @@ def start_dashboard(args):
         return {'url': receipt['url'], 'registration': registration}
 
 
+def _pid_alive(pid):
+    try:
+        os.kill(pid, 0)
+        return True
+    except ProcessLookupError:
+        return False
+    except OSError:
+        return False
+
+
+def stop_dashboard(args):
+    workspace = Path(args.workspace).resolve(strict=True)
+    bus_root = workspace / 'work' / 'swarm' / 'board-bus'
+    stopped, skipped = [], []
+    if not bus_root.is_dir():
+        return {'stopped': stopped, 'skipped': skipped}
+    target_thread = None if args.all else (args.thread_id or os.environ.get('CODEX_THREAD_ID'))
+    for runtime in sorted(bus_root.glob('*/dashboards/*/runtime.json')):
+        try:
+            data = json.loads(runtime.read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            skipped.append({'runtime': str(runtime), 'reason': 'unreadable'})
+            continue
+        if not isinstance(data, dict):
+            skipped.append({'runtime': str(runtime), 'reason': 'invalid'})
+            continue
+        thread_id = data.get('threadId')
+        if target_thread and thread_id != target_thread:
+            continue
+        pid = data.get('pid')
+        if type(pid) is not int or pid <= 0:
+            skipped.append({'runtime': str(runtime), 'threadId': thread_id, 'reason': 'no_pid'})
+            continue
+        if not _pid_alive(pid):
+            runtime.unlink(missing_ok=True)
+            skipped.append({'runtime': str(runtime), 'threadId': thread_id, 'pid': pid, 'reason': 'stale_runtime'})
+            continue
+        try:
+            os.kill(pid, signal.SIGTERM)
+        except ProcessLookupError:
+            runtime.unlink(missing_ok=True)
+            skipped.append({'runtime': str(runtime), 'threadId': thread_id, 'pid': pid, 'reason': 'stale_runtime'})
+            continue
+        deadline = time.monotonic() + 3.0
+        while _pid_alive(pid) and time.monotonic() < deadline:
+            time.sleep(0.05)
+        if _pid_alive(pid):
+            skipped.append({'runtime': str(runtime), 'threadId': thread_id, 'pid': pid, 'reason': 'still_alive'})
+        else:
+            runtime.unlink(missing_ok=True)
+            stopped.append({'runtime': str(runtime), 'threadId': thread_id, 'pid': pid, 'url': data.get('url')})
+    return {'stopped': stopped, 'skipped': skipped}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['serve', 'ready', 'start'])
+    parser.add_argument('command', choices=['serve', 'ready', 'start', 'stop'])
     parser.add_argument('--workspace', default=str(Path.cwd()))
     parser.add_argument('--source', choices=['codex', 'events'], default='codex',
                         help='codex: read Codex session logs; events: read the host-neutral events.jsonl')
@@ -1500,11 +1661,20 @@ def main():
     parser.add_argument('--ui-version', help='Expected page version when checking ready')
     parser.add_argument('--plan', help='start: validate and register a plan in this dashboard window')
     parser.add_argument('--solo', action='store_true', help='start: validate the plan for a host with no native subagents')
+    parser.add_argument('--all', action='store_true', help='stop: stop all managed dashboards in this workspace')
     parser.add_argument('--managed-scope', help=argparse.SUPPRESS)
     args = parser.parse_args()
     if not args.sessions_dir:
         home = Path(os.environ.get('CODEX_HOME') or Path.home() / '.codex') if args.command == 'start' else Path.home() / '.codex'
         args.sessions_dir = str(home / 'sessions')
+    if args.command == 'stop':
+        try:
+            result = stop_dashboard(args)
+        except (ValueError, OSError) as exc:
+            print(json.dumps({'error': str(exc)}, ensure_ascii=False), file=sys.stderr)
+            return 1
+        print(json.dumps(result, ensure_ascii=False, separators=(',', ':')))
+        return 0
     if args.command == 'start':
         try:
             result = start_dashboard(args)

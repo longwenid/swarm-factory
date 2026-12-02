@@ -35,7 +35,7 @@ python3 "<skill-dir>/scripts/swarm_board.py" serve --workspace "<项目路径>" 
 python3 "<skill-dir>/scripts/swarm_board.py" ready --runtime-file "<运行记录路径>" --thread-id "<真实主会话ID>"
 ```
 
-`serve` 在前台运行，按 Ctrl+C 关闭该服务。事件来源可在 `serve` 中指定 `--source events`。固定时间范围时给这两个命令传入同一 `--since`。`ready` 校验会话、时间范围、精简状态和页面，返回链接、成员数、环节数和页面的 `uiVersion`。核实特定界面版本可加 `--ui-version <版本>`。
+`serve` 在前台运行，按 Ctrl+C 关闭该服务。由 `start` 派生的后台服务可用 `python3 "<skill-dir>/scripts/swarm_board.py" stop --workspace "<项目路径>" [--thread-id <ID> | --all]` 停止并清理运行记录。事件来源可在 `serve` 中指定 `--source events`。固定时间范围时给这两个命令传入同一 `--since`。`ready` 校验会话、时间范围、精简状态和页面，返回链接、成员数、环节数和页面的 `uiVersion`。核实特定界面版本可加 `--ui-version <版本>`。
 
 ## 数据与交互
 

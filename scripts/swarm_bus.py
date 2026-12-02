@@ -29,9 +29,11 @@ MAX_JOURNAL_READ = 8 * 1024 * 1024
 MAX_RECENT = 2000
 STATES = {'queued', 'dispatched', 'received', 'error'}
 MAX_NATIVE_LEASE = 120
+SENDING_TIMEOUT_SECONDS = 120
 BRIDGE_COALESCE_SECONDS = 6
 BRIDGE_NOTICE_RESULTS = ('accepted', 'unknown', 'error')
 MAX_NOTICE_ATTEMPTS = 3
+STUCK_NOTICE_STATES = frozenset({'sending', 'stale_sending', 'unknown', 'exhausted', 'backoff'})
 MENTION = re.compile(r'(?<![\w@])@([\w/][\w./:-]*)', re.UNICODE)
 SENSITIVE = re.compile(r'(^\.env(?:\.|$)|^id_(?:rsa|dsa|ecdsa|ed25519)(?:\.|$)|(?:credential|secret|password|token)|\.(?:pem|key|p12|pfx|keystore)$)', re.I)
 NOFOLLOW = getattr(os, 'O_NOFOLLOW', 0)  # symlink-open guard; absent on Windows
@@ -53,12 +55,32 @@ def _timestamp(value):
         return 0
 
 
-def _notice_is_eligible(notice):
+def _notice_status(notice, bridge_lease=None, now_ts=None):
     if notice is None:
-        return True
-    attempts = notice.get('attempts', 1)
-    return (notice.get('status') == 'error' and 0 < attempts < MAX_NOTICE_ATTEMPTS
-            and time.time() >= _timestamp(notice.get('at')) + 2 ** attempts)
+        return 'ready'
+    tick = time.time() if now_ts is None else now_ts
+    status = notice.get('status')
+    if status == 'error':
+        attempts = notice.get('attempts', 1)
+        if 0 < attempts < MAX_NOTICE_ATTEMPTS:
+            return 'ready' if tick >= _timestamp(notice.get('at')) + 2 ** attempts else 'backoff'
+        return 'exhausted'
+    if status == 'sending':
+        bridge_live = (
+            isinstance(bridge_lease, dict)
+            and bridge_lease.get('status') == 'online'
+            and 0 <= tick - _timestamp(bridge_lease.get('at')) < 15
+        )
+        if (not bridge_live or bridge_lease.get('owner') != notice.get('owner')) and (
+            tick - _timestamp(notice.get('at')) >= SENDING_TIMEOUT_SECONDS
+        ):
+            return 'stale_sending'
+        return 'sending'
+    return status or 'ready'
+
+
+def _notice_is_eligible(notice, bridge_lease=None, now_ts=None):
+    return _notice_status(notice, bridge_lease, now_ts) in ('ready', 'stale_sending')
 
 
 def string(value, label, maximum=512, empty=False):
@@ -80,13 +102,13 @@ def event_id(value):
 def roster_index(roster):
     if not isinstance(roster, list) or not roster or len(roster) > 1000:
         raise ValueError('roster must be a nonempty list of current chat members')
-    members, aliases, paths = {}, {}, set()
+    members, aliases = {}, {}
     for item in roster:
         if not isinstance(item, dict):
             raise ValueError('invalid roster member')
         ident = string(item.get('id'), 'member id')
         path = string(item.get('path'), 'member path')
-        if ident == 'human' or ident in members or path in paths or not path.startswith('/'):
+        if ident == 'human' or ident in members or not path.startswith('/'):
             raise ValueError('duplicate or invalid roster member')
         member = {'id': ident, 'path': path}
         for key in ('name', 'nickname'):
@@ -96,7 +118,6 @@ def roster_index(roster):
             string(parent, 'parent id')
         member['parentId'] = parent
         members[ident] = member
-        paths.add(path)
         for alias in {ident, path, path.rsplit('/', 1)[-1], member['name'], member['nickname']} - {''}:
             aliases.setdefault(alias, set()).add(ident)
     return members, aliases
@@ -499,10 +520,12 @@ class Bus:
                     continue
             rows = rows[-MAX_RECENT:]
             if after:
-                for index, row in enumerate(rows):
-                    if row['id'] == after:
-                        rows = rows[index + 1:]
-                        break
+                matched = next((index for index, row in enumerate(rows) if row['id'] == after), None)
+                if matched is None:
+                    if rows:
+                        raise ValueError('unknown events cursor')
+                else:
+                    rows = rows[matched + 1:]
             # Cursor reads advance oldest first, while initial reads show the latest page.
             selected = rows[:limit] if after else rows[-limit:]
             return [self._overlay(row) for row in selected]
@@ -647,10 +670,19 @@ class Bus:
     def backlog(self, limit, notice_filter=None):
         if not 1 <= limit <= 20:
             raise ValueError('backlog limit must be between 1 and 20')
-        states = {notice_filter} if notice_filter else {'ready', 'deferred'}
-        jobs = self.pending_wakes(include_claimed=False, include_text=False, notice_states=states, limit=limit)
+        if notice_filter is None:
+            states = {'ready', 'deferred'}
+        elif notice_filter == 'stuck':
+            states = STUCK_NOTICE_STATES
+        elif notice_filter == 'all':
+            states = 'all'
+        else:
+            states = {notice_filter}
+        with self._lock():
+            jobs = self._pending_wakes_locked(include_claimed=False, include_text=False, notice_states=states, limit=limit)
+            stuck = self._pending_wakes_locked(include_claimed=False, include_text=False, notice_states=STUCK_NOTICE_STATES)
         fields = ('eventId', 'targetId', 'submissionPath', 'route', 'notice')
-        return {'pending': [{key: job[key] for key in fields} for job in jobs]}
+        return {'pending': [{key: job[key] for key in fields} for job in jobs], 'stuck': len(stuck)}
 
     @contextmanager
     def _pending_index(self):
@@ -694,19 +726,35 @@ class Bus:
                 except (ValueError, UnicodeError):
                     continue
                 if isinstance(event, dict) and event.get('kind') == 'submission':
+                    try:
+                        eid = event_id(event.get('id'))
+                    except ValueError:
+                        continue
                     if event.get('to'):
-                        db.execute('INSERT OR IGNORE INTO pending VALUES (?)', (event_id(event['id']),))
+                        db.execute('INSERT OR IGNORE INTO pending VALUES (?)', (eid,))
                     if isinstance(event.get('clientId'), str) and isinstance(event.get('from'), str):
                         db.execute('INSERT OR IGNORE INTO published_clients VALUES (?, ?, ?)',
-                                   (event['from'], event['clientId'], event_id(event['id'])))
+                                   (event['from'], event['clientId'], eid))
             if not row or committed != row[0]:
                 db.execute('INSERT OR REPLACE INTO cursor VALUES (2, ?)', (committed,))
 
     def pending_wakes(self, include_claimed=True, *, include_text=True, event_ids=None, notice_states=None, limit=None):
+        with self._lock():
+            return self._pending_wakes_locked(
+                include_claimed=include_claimed,
+                include_text=include_text,
+                event_ids=event_ids,
+                notice_states=notice_states,
+                limit=limit,
+            )
+
+    def _pending_wakes_locked(self, include_claimed=True, *, include_text=True, event_ids=None, notice_states=None, limit=None):
         pending = []
-        with self._lock(), self._pending_index() as db:
+        with self._pending_index() as db:
             members = None
             notices = self._read_object(self._notices_file) if notice_states is not None else {}
+            lease = self._read_object(self._bridge_file) if notice_states is not None else {}
+            tick = time.time()
             if self._roster_file.exists():
                 # Routing uses stable IDs even if a later batch reused a stage or nickname.
                 members = {m['id']: m for m in self._read_json(self._roster_file)}
@@ -718,7 +766,10 @@ class Bus:
                 records = db.execute('SELECT event FROM pending WHERE event IN ('
                                      + ','.join('?' for _ in ids) + ') ORDER BY rowid', ids)
             for (ident,) in records.fetchall():
-                row = self._load(ident)
+                try:
+                    row = self._load(ident)
+                except (OSError, ValueError):
+                    continue
                 queued = [target for target, state in row['delivery'].items() if state['status'] == 'queued']
                 if not queued:
                     db.execute('DELETE FROM pending WHERE event = ?', (ident,))
@@ -726,8 +777,8 @@ class Bus:
                     if include_claimed or not self.native_claim_active(row, target):
                         if notice_states is not None:
                             notice = notices.get(ident + ':' + target)
-                            notice_status = 'ready' if _notice_is_eligible(notice) else notice.get('status')
-                            if notice_status not in notice_states:
+                            notice_status = _notice_status(notice, lease, tick)
+                            if notice_states != 'all' and notice_status not in notice_states:
                                 continue
                         assignment = row['delivery'][target].get('assignment', {})
                         route = (dispatch_route(members, self.thread_id, target) if members is not None
@@ -764,38 +815,47 @@ class Bus:
                     and (previous.get('owner') != owner or previous.get('threadId') != self.thread_id)
                     and 0 <= time.time() - _timestamp(previous.get('at')) < 12):
                 return None
-            self._atomic(self._bridge_file, dict(
+            lease = dict(
                 status='online', at=now(), threadId=self.thread_id, owner=owner,
                 mode='host-cell', coalesceSeconds=BRIDGE_COALESCE_SECONDS,
-                lifecycle='valid only while host cell and tool context remain active'))
+                lifecycle='valid only while host cell and tool context remain active')
+            self._atomic(self._bridge_file, lease)
             notices = self._read_object(self._notices_file)
-        event_ids = {ident for ident, _ in wanted} if wanted is not None else None
-        return self._notifiable_wakes(notices, wanted=wanted, event_ids=event_ids)
+            event_ids = {ident for ident, _ in wanted} if wanted is not None else None
+            return self._notifiable_wakes_locked(notices, lease, wanted=wanted, event_ids=event_ids)
 
     def recheck_bridge_wakes(self, wanted):
         """Recheck the accumulated batch against current delivery and notice records."""
-        return self._notifiable_wakes(self._read_object(self._notices_file), wanted=wanted)
+        with self._lock():
+            return self._notifiable_wakes_locked(
+                self._read_object(self._notices_file),
+                self._read_object(self._bridge_file),
+                wanted=wanted,
+            )
 
-    def _notifiable_wakes(self, notices, *, wanted=None, event_ids=None):
+    def _notifiable_wakes_locked(self, notices, lease, *, wanted=None, event_ids=None):
+        tick = time.time()
         return [
-            job for job in self.pending_wakes(include_claimed=False, include_text=False, event_ids=event_ids)
+            job for job in self._pending_wakes_locked(include_claimed=False, include_text=False, event_ids=event_ids)
             if (wanted is None or (job['eventId'], job['targetId']) in wanted)
-            and _notice_is_eligible(notices.get(job['eventId'] + ':' + job['targetId']))
+            and _notice_is_eligible(notices.get(job['eventId'] + ':' + job['targetId']), lease, tick)
         ]
 
     def reserve_bridge_wakes(self, owner, pending):
         """Reserve still-queued wakes, or return None if the owner changed."""
         with self._lock():
-            if self._read_object(self._bridge_file).get('owner') != owner:
+            lease = self._read_object(self._bridge_file)
+            if lease.get('owner') != owner:
                 return None
             notices = self._read_object(self._notices_file)
+            tick = time.time()
             reserved = []
             for job in pending:
                 ident, target = job['eventId'], job['targetId']
                 key = ident + ':' + target
                 previous = notices.get(key)
                 row = self._load(ident)
-                if (_notice_is_eligible(previous) and row['delivery'][target]['status'] == 'queued'
+                if (_notice_is_eligible(previous, lease, tick) and row['delivery'][target]['status'] == 'queued'
                         and not self.native_claim_active(row, target)):
                     attempts = previous.get('attempts', 1) if previous else 0
                     notices[key] = dict(status='sending', owner=owner, at=now(), attempts=attempts + 1)
@@ -964,7 +1024,7 @@ def main(argv=None):
             reconcile.add_argument('--stopped-receipt', help='Workspace JSON receipt binding an original native stop to this event')
     backlog = commands.add_parser('backlog', help='Inspect a compact page of ready or explicitly deferred work')
     backlog.add_argument('--limit', type=int, default=8)
-    backlog.add_argument('--notice', choices=('ready', 'deferred'))
+    backlog.add_argument('--notice', choices=('ready', 'deferred', 'stuck', 'all'))
     inbox = commands.add_parser('inbox')
     inbox.add_argument('--member')
     page = inbox.add_mutually_exclusive_group()
@@ -1008,7 +1068,8 @@ def main(argv=None):
                 member = next(iter(matches))
             result = bus.inbox(member, args.event, args.after, args.before, args.limit, args.full)
         else:
-            if args.target not in members:
+            roster_members = roster_index(bus._read_json(bus._roster_file))[0] if bus._roster_file.exists() else members
+            if args.target not in roster_members:
                 raise ValueError('target is not a current member')
             result = bus.ack(args.event, args.target, args.status, args.error)
         print(json.dumps(result, ensure_ascii=False, separators=(',', ':')))

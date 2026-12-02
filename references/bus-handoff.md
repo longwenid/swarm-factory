@@ -89,6 +89,6 @@ retire --event <id> --target <old-id> --owner <root-or-parent> --reason <why> --
 
 ### 限量对账与延期
 
-当恢复会话、并发名额释放，或无唤醒桥且等待依赖共享板时，可运行 `backlog --limit 8` 查询可处理目标的事件、路由和路径。可加 `--notice deferred` 只查明确延期项。命令只读，单次上限 20 项。
+当恢复会话、并发名额释放，或无唤醒桥且等待依赖共享板时，可运行 `backlog --limit 8` 查询可处理目标的事件、路由和路径。回执同时返回当前 `stuck` 计数；可加 `--notice deferred` 查明确延期项，或加 `--notice stuck` / `--notice all` 排查过期 `sending`、`unknown`、`backoff` 与达到上限的 `exhausted` 通知。命令只读，单次上限 20 项。处于 `sending` 且原桥离线超过 120 秒的记录会自动标记 `stale_sending` 恢复派发资格。
 
 已通知主控、但确认尚未调用原生派发时，用 `defer --event <id> --target <target> --owner <root-or-parent> --reason <why> --confirm-no-inflight` 记录延期。名额释放后用 `resume-deferred --event <id> --target <target> --owner <root-or-parent> --confirm-no-inflight` 恢复通知资格，桥在线时会重新检查。离线时由真实父节点按当前回执处理。已收到或已派发的目标不能再恢复。结果不明确的宿主调用仍按[通知恢复流程](host-bridge.md#重试通知)核实。

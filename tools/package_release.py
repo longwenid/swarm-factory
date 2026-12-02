@@ -16,7 +16,7 @@ RELEASE_FILES = (
     'docs/releases/v1.1.0.md', 'docs/releases/v1.2.0.md', 'docs/releases/v1.3.0.md', 'docs/releases/v1.3.1.md', 'docs/releases/v1.4.0.md', 'docs/releases/v1.4.1.md', 'docs/releases/v1.4.2.md', 'docs/releases/v1.4.3.md', 'docs/releases/v1.4.4.md', 'docs/releases/v1.4.5.md', 'docs/releases/v1.4.6.md', 'references/solo-mode.md', 'docs/releases/v1.5.0.md', 'docs/releases/v1.5.1.md', 'docs/releases/v1.5.2.md', 'references/host-adapters.md',
     'docs/releases/v1.5.3.md', 'docs/releases/v1.6.0.md', 'docs/releases/v1.6.1.md',
     'docs/releases/v1.7.0.md', 'docs/releases/v1.7.1.md', 'docs/releases/v1.7.2.md', 'docs/releases/v1.7.3.md', 'docs/releases/v1.7.4.md', 'docs/releases/v1.7.5.md', 'docs/releases/v1.7.6.md', 'docs/releases/v1.7.7.md',
-    'docs/releases/v1.7.8.md', 'docs/releases/v1.7.9.md',
+    'docs/releases/v1.7.8.md', 'docs/releases/v1.7.9.md', 'docs/releases/v1.8.0.md',
     'references/event-protocol.md', 'scripts/swarm_events.py', 'tests/test_events_source.py', 'tests/test_delta_push.py', 'tests/hq-delta.cjs', 'tests/test_zcode_usage.py', 'docs/changelog-archive.md', '.ferryignore',
     'tests/browser-support.cjs', 'tests/hq-browser.cjs', 'tests/hq-employment.cjs',
     'tests/hq-grid.cjs', 'tests/hq-grid-exit.cjs', 'tests/hq-control-route.cjs', 'tests/hq-scene-interaction.cjs',
@@ -38,6 +38,8 @@ RELEASE_FILES = (
     'references/hq-stages.md', 'tests/test_docs.py', 'references/reading-scope.md',
     'agents/zcode/swarm-executor.md', 'agents/zcode/swarm-reviewer.md',
     'scripts/swarm_materials.py', 'tests/test_swarm_materials.py',
+    'scripts/swarm_workspace.py', 'scripts/swarm_ctl.py', 'references/swarm-runtime.md',
+    'tests/test_swarm_workspace.py', 'tests/test_swarm_ctl.py',
 )
 
 
@@ -202,9 +204,12 @@ def main():
     parser.add_argument('--source', action='store_true', help='Export a GitHub-ready source handoff without Git history or local data')
     parser.add_argument('--check', action='store_true', help='Validate the complete source scope without publishing files')
     parser.add_argument('--install-local', action='store_true', help='Install a checked single-entry skill snapshot')
+    parser.add_argument('--skill-name', default='swarm', help='Target skill directory name under ~/.agents/skills (e.g. swarm-factory)')
     args = parser.parse_args()
     if args.install_local:
-        print(json.dumps(install_local(ROOT, Path.home() / '.agents/skills/swarm',
+        if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}', args.skill_name):
+            raise ValueError('skill-name must match [A-Za-z0-9][A-Za-z0-9_-]{0,63}')
+        print(json.dumps(install_local(ROOT, Path.home() / '.agents/skills' / args.skill_name,
                                        Path.home() / '.local/share/swarm-factory/installs'), ensure_ascii=False))
     elif args.check:
         version, _, _, payload = release_payload()

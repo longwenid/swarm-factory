@@ -27,6 +27,7 @@ from pathlib import Path
 from uuid import uuid4
 
 ROLES = ('executor', 'reviewer')
+WORKSPACE_MODES = ('inherit', 'share', 'branch')
 SKILL_DIR = Path(__file__).resolve().parents[1]
 MATERIALS_DIR = 'work/swarm/materials'
 DEFAULT_PLAN = 'work/swarm/plan.json'
@@ -114,6 +115,20 @@ def task_profile(plan, task):
     return task.get('profile') or (plan.get('profiles') or {}).get(task.get('role', 'executor'))
 
 
+def task_model(plan, task):
+    return task.get('model') or (plan.get('models') or {}).get(task.get('role', 'executor'))
+
+
+def task_workspace(task):
+    return task.get('workspace', 'inherit')
+
+
+def same_or_descendant(reviewer_path, contributor_path):
+    return reviewer_path == contributor_path or (
+        contributor_path != '/root' and reviewer_path.startswith(contributor_path + '/')
+    )
+
+
 def read_mode(task):
     mode = task.get('readMode', 'full')
     if mode not in ('full', 'focused') or (mode == 'focused' and task.get('role', 'executor') != 'executor'):
@@ -179,6 +194,10 @@ def validate(plan, solo=False, workspace=None, plan_path=DEFAULT_PLAN):
     profiles = plan.get('profiles') or {}
     if not isinstance(profiles, dict):
         errors.append('profiles must map role names to member profile names')
+    models = plan.get('models') or {}
+    if not isinstance(models, dict) or any(
+            not isinstance(k, str) or not isinstance(v, str) or not v.strip() for k, v in models.items()):
+        errors.append('models must map role names to non-empty model names')
     stages = plan.get('stages') or []
     stage_ids = []
     for stage in stages:
@@ -228,6 +247,15 @@ def validate(plan, solo=False, workspace=None, plan_path=DEFAULT_PLAN):
         if 'writes' in task and (not isinstance(task['writes'], list) or
                                  any(not isinstance(w, str) or not w.strip() for w in task['writes'])):
             errors.append(f'{label}: writes must be a list of paths')
+        ws_mode = task.get('workspace', 'inherit')
+        if ws_mode not in WORKSPACE_MODES:
+            errors.append(f'{label}: workspace must be one of {WORKSPACE_MODES}')
+        elif ws_mode != 'inherit' and (role == 'reviewer' or task.get('read_only')):
+            warnings.append(f'{label}: read-only/reviewer tasks normally use workspace "inherit"')
+        if 'model' in task and (not isinstance(task['model'], str) or not task['model'].strip() or len(task['model'].splitlines()) != 1):
+            errors.append(f'{label}: model must be a single-line non-empty string')
+        if 'fork' in task and (not isinstance(task['fork'], str) or not task['fork'].strip() or len(task['fork'].splitlines()) != 1):
+            errors.append(f'{label}: fork must be a single-line member name or "coordinator"')
         if 'roleLabel' in task:
             role_label = task['roleLabel']
             role_label = role_label.strip() if isinstance(role_label, str) else ''
@@ -235,35 +263,50 @@ def validate(plan, solo=False, workspace=None, plan_path=DEFAULT_PLAN):
                 errors.append(f'{label}: roleLabel must be a single line of 1–40 characters')
         if task.get('stage') not in stage_ids:
             errors.append(f'{label}: stage {task.get("stage")!r} is not declared')
-        if not task.get('acceptance'):
-            errors.append(f'{label}: acceptance criteria are required')
+        acceptance = task.get('acceptance')
+        if not isinstance(acceptance, list) or not acceptance or any(
+                not isinstance(item, str) or not item.strip() for item in acceptance):
+            errors.append(f'{label}: acceptance criteria are required (non-empty list of strings)')
         if not str(task.get('brief', '')).strip():
             errors.append(f'{label}: brief is required (<=500 chars shown on the board)')
         elif len(str(task['brief'])) > 500:
             warnings.append(f'{label}: brief exceeds 500 chars and will be truncated on the board')
-        for dep in task.get('depends_on', []):
-            if dep not in tasks:
-                errors.append(f'{label}: unknown dependency {dep}')
+        if 'depends_on' in task and (not isinstance(task['depends_on'], list) or
+                                     any(not isinstance(dep, str) or not dep.strip() for dep in task['depends_on'])):
+            errors.append(f'{label}: depends_on must be a list of task ids')
+        else:
+            for dep in task.get('depends_on', []):
+                if dep not in tasks:
+                    errors.append(f'{label}: unknown dependency {dep}')
+        if 'keywords' in task and (not isinstance(task['keywords'], list) or
+                                   any(not isinstance(kw, str) for kw in task['keywords'])):
+            errors.append(f'{label}: keywords must be a list of strings')
+        if 'reads' in task and (not isinstance(task['reads'], list) or
+                                any(not isinstance(item, str) or not item.strip() for item in task['reads'])):
+            errors.append(f'{label}: reads must be a list')
         if role == 'executor' and not task.get('writes') and not task.get('read_only'):
             errors.append(f'{label}: executor must declare writes, or set read_only: true')
         if role == 'reviewer':
             if task.get('writes'):
                 errors.append(f'{label}: reviewers do not write product files')
-            if not task.get('reviews'):
+            reviews = task.get('reviews')
+            if not isinstance(reviews, list) or not reviews or any(
+                    not isinstance(target, str) or not target.strip() for target in reviews):
                 errors.append(f'{label}: reviewer must list reviews: [task ids]')
-            for target in task.get('reviews', []):
-                if target not in tasks:
-                    errors.append(f'{label}: reviews unknown task {target}')
-                elif target not in task.get('depends_on', []):
-                    errors.append(f'{label}: must depend_on reviewed task {target}')
+            else:
+                for target in reviews:
+                    if target not in tasks:
+                        errors.append(f'{label}: reviews unknown task {target}')
+                    elif isinstance(task.get('depends_on'), list) and target not in task.get('depends_on', []):
+                        errors.append(f'{label}: must depend_on reviewed task {target}')
+                    elif 'depends_on' not in task:
+                        errors.append(f'{label}: must depend_on reviewed task {target}')
         # Reading scope gate: members never read the skill docs, so the scope has to be data the
         # coordinator declares before dispatch. Reviewers are exempt: they read the whole affected scope.
         if role == 'executor' and task.get('writes'):
             if 'reads' not in task:
                 errors.append(f'{label}: executors that write must declare reads (list of file paths; use [] when no files are needed)')
-            elif not isinstance(task['reads'], list):
-                errors.append(f'{label}: reads must be a list')
-            elif not task['reads']:
+            elif isinstance(task['reads'], list) and not task['reads']:
                 warnings.append(f'{label}: reads is empty; confirm the task needs no source material')
         profile = task_profile(plan, task) if isinstance(profiles, dict) else None
         if profile and profile_file(profile, workspace) is None:
@@ -276,17 +319,25 @@ def validate(plan, solo=False, workspace=None, plan_path=DEFAULT_PLAN):
         return errors, warnings, layers
     below = ancestors(tasks)
     key = run_key(plan, plan_path, workspace)
+    ws_root = Path(workspace or '.').resolve()
     products = {tid: [workspace_path(w, workspace) for w in task.get('writes', [])] for tid, task in tasks.items()}
     reports = {tid: workspace_path(report_name(task, key), workspace) for tid, task in tasks.items()}
+    for tid, scopes in products.items():
+        for scope in scopes:
+            if not scope.is_relative_to(ws_root):
+                errors.append(f'task {tid}: writes path escapes workspace: {scope}')
     protected = {workspace_path(plan_path, workspace), workspace_path(plan.get('packet', 'work/swarm/packet.md'), workspace),
                  workspace_path(MATERIALS_DIR, workspace)}
     for tid, path in reports.items():
+        if not path.is_relative_to(ws_root):
+            errors.append(f'task {tid}: report {path} escapes workspace')
         if path.is_dir() or any(overlap(path, item) for item in protected):
             errors.append(f'task {tid}: report {path} conflicts with a directory or plan control file')
         for writer, scopes in products.items():
             if any(overlap(scope, path) for scope in scopes):
                 errors.append(f'task {tid}: report {path} overlaps product writes of {writer}')
     # Validate file paths and any navigation hints. Check upstream products once they are produced.
+    read_paths = {tid: [] for tid in tasks}
     for tid, task in tasks.items():
         reads = task.get('reads')
         if not isinstance(reads, list):
@@ -300,6 +351,7 @@ def validate(plan, solo=False, workspace=None, plan_path=DEFAULT_PLAN):
                 continue
             path, start, end = parsed
             target = workspace_path(path, workspace)
+            read_paths[tid].append(target)
             if any(target.is_relative_to(w) for w in upstream_writes) or any(target == reports[anc] for anc in upstream):
                 continue
             if not target.exists():
@@ -312,9 +364,9 @@ def validate(plan, solo=False, workspace=None, plan_path=DEFAULT_PLAN):
                     errors.append(f'task {tid}: reads range L{start}-L{end} exceeds {path} ({total} lines)')
     # Independence: a reviewer may not own, or sit downstream of, anything it reviews.
     for tid, other in review_contributors(tasks, below):
-        if owner_path(tasks[other]['owner']) == owner_path(tasks[tid]['owner']):
+        if same_or_descendant(owner_path(tasks[tid]['owner']), owner_path(tasks[other]['owner'])):
             soft.append(f'task {tid}: reviewer {tasks[tid]["owner"]} is not independent of {other}')
-    # Parallel write safety: tasks with no ordering between them must not overlap.
+    # Parallel write and read-write safety: tasks with no ordering between them must not collide.
     ids = sorted(tasks)
     for i, a in enumerate(ids):
         for b in ids[i + 1:]:
@@ -322,10 +374,27 @@ def validate(plan, solo=False, workspace=None, plan_path=DEFAULT_PLAN):
                 errors.append(f'tasks {a} and {b}: report paths overlap: {reports[a]} / {reports[b]}')
             if a in below[b] or b in below[a]:
                 continue
+            wa, wb = task_workspace(tasks[a]), task_workspace(tasks[b])
             for pa in products[a]:
                 for pb in products[b]:
                     if overlap(pa, pb):
-                        soft.append(f'tasks {a} and {b} may run in parallel but both write {pa} / {pb}; order them or split the scope')
+                        if wa == 'inherit' and wb == 'inherit':
+                            soft.append(f'tasks {a} and {b} may run in parallel but both write {pa} / {pb}; order them or split the scope')
+                        else:
+                            warnings.append(f'tasks {a} and {b} write overlapping {pa} / {pb} in isolated workspaces; resolve conflicts when landing')
+            if wa == 'inherit' and wb == 'inherit':
+                if any(overlap(ra, pb) for ra in read_paths[a] for pb in products[b]):
+                    soft.append(f'tasks {a} and {b} may run in parallel while {a} reads files written by {b}; order them or isolate workspace')
+                if any(overlap(rb, pa) for rb in read_paths[b] for pa in products[a]):
+                    soft.append(f'tasks {a} and {b} may run in parallel while {b} reads files written by {a}; order them or isolate workspace')
+            if tasks[a].get('role') == 'reviewer' and wb == 'inherit':
+                reviewed_writes = [pt for t in tasks[a].get('reviews', []) for pt in products.get(t, [])]
+                if any(overlap(pt, pb) for pt in reviewed_writes for pb in products[b]):
+                    soft.append(f'tasks {a} and {b} may run in parallel while {a} reviews scope written by {b}; order them or isolate workspace')
+            if tasks[b].get('role') == 'reviewer' and wa == 'inherit':
+                reviewed_writes = [pt for t in tasks[b].get('reviews', []) for pt in products.get(t, [])]
+                if any(overlap(pt, pa) for pt in reviewed_writes for pa in products[a]):
+                    soft.append(f'tasks {a} and {b} may run in parallel while {b} reviews scope written by {a}; order them or isolate workspace')
     # Coverage: every writing executor has an independent reviewer downstream.
     reviewed = {t for task in tasks.values() if task.get('role') == 'reviewer' for t in task.get('reviews', [])}
     for tid, task in tasks.items():
@@ -362,13 +431,13 @@ def members_file(plan, thread_id):
     return {'threadId': thread_id, 'stages': stages, 'members': members}
 
 
-def brief_text(plan, task_id, plan_path=DEFAULT_PLAN, prepared_index=None):
+def brief_text(plan, task_id, plan_path=DEFAULT_PLAN, prepared_index=None, workspace=None):
     """Compact dispatch brief: shared background and the member rules stay in the packet file,
     referenced by path; members read the original sources for their own responsibilities."""
     tasks = {t['id']: t for t in plan['tasks']}
     task = tasks[task_id]
     packet = plan.get('packet', 'work/swarm/packet.md')
-    key = run_key(plan, plan_path)
+    key = run_key(plan, plan_path, workspace)
     report = report_name(task, key)
     role = task.get('role', 'executor')
     lines = [f"任务 {task_id}（{role}）：{task['brief']}",
@@ -376,15 +445,24 @@ def brief_text(plan, task_id, plan_path=DEFAULT_PLAN, prepared_index=None):
     profile = task_profile(plan, task)
     if profile:
         lines.append(f'档案：subagent_type={profile}')
+    model = task_model(plan, task)
+    if model:
+        lines.append(f'模型：{model}')
+    ws_mode = task_workspace(task)
+    if ws_mode != 'inherit':
+        lines.append(f'工作区模式：{ws_mode}')
+    if task.get('fork'):
+        lines.append(f'上下文分叉：{task["fork"]}')
     format_command = subprocess.list2cmdline if os.name == 'nt' else shlex.join
     material_tool = [sys.executable, str(SKILL_DIR / 'scripts/swarm_materials.py')]
     task_args = [os.fspath(plan_path), '--task', task_id, '--expect-run', key]
     if task.get('reads') or (role != 'reviewer' and task.get('keywords')):
         index = prepared_index or material_index_name(task_id, key)
         if task.get('readMode') == 'focused':
-            if not Path(index).is_file():
+            index_path = workspace_path(index, workspace) if workspace else Path(index)
+            if not index_path.is_file():
                 raise ValueError(f'prepare focused materials for {task_id} before dispatch: {index}')
-            source_version = load(index).get('sourceVersion')
+            source_version = load(index_path).get('sourceVersion')
             if not source_version:
                 raise ValueError(f'regenerate focused materials for {task_id}: missing source version in {index}')
             command = format_command([*material_tool, 'read', *task_args, '--expect-sources', source_version])
@@ -408,10 +486,10 @@ def brief_text(plan, task_id, plan_path=DEFAULT_PLAN, prepared_index=None):
     return '\n'.join(lines)
 
 
-def scope_summary(plan, plan_path=DEFAULT_PLAN):
+def scope_summary(plan, plan_path=DEFAULT_PLAN, workspace=None):
     """Report search calls and indexed hits from the task's scope log."""
     out = []
-    directory = Path(MATERIALS_DIR) / run_key(plan, plan_path)
+    directory = workspace_path(MATERIALS_DIR, workspace) / run_key(plan, plan_path, workspace)
     for task in plan.get('tasks', []):
         log = directory / f"{task.get('id')}.scope.log"
         if log.is_file():
@@ -427,9 +505,10 @@ def scope_summary(plan, plan_path=DEFAULT_PLAN):
     return out
 
 
-def verify(plan, state, plan_path=DEFAULT_PLAN, solo=False):
+def verify(plan, state, plan_path=DEFAULT_PLAN, solo=False, workspace=None):
     """Compare the plan with real members from /api/state; read-only."""
     members = state.get('members', [])
+    by_id = {m['id']: m for m in members if isinstance(m, dict) and 'id' in m}
 
     problems, notes, member_tasks, assigned = [], [], {}, {}
     for task in plan['tasks']:
@@ -447,14 +526,26 @@ def verify(plan, state, plan_path=DEFAULT_PLAN, solo=False):
     tasks = {task['id']: task for task in plan['tasks']}
     for reviewer, contributor in review_contributors(tasks, ancestors(tasks)):
         actual = assigned.get(reviewer)
-        if actual is not None and actual == assigned.get(contributor):
-            (notes if solo else problems).append(f'task {reviewer}: reviewer {actual} is not independent of {contributor}')
+        contrib = assigned.get(contributor)
+        if actual is not None and contrib is not None:
+            actual_path = owner_path(by_id[actual].get('path') or ('/root' if by_id[actual].get('isRoot') else actual))
+            contrib_path = owner_path(by_id[contrib].get('path') or ('/root' if by_id[contrib].get('isRoot') else contrib))
+            if actual == contrib or same_or_descendant(actual_path, contrib_path):
+                (notes if solo else problems).append(f'task {reviewer}: reviewer {actual} is not independent of {contributor}')
+    planned_member_ids = {m_id for m_id in member_tasks if not by_id.get(m_id, {}).get('isRoot')}
+    planned_member_paths = {owner_path(by_id[m_id]['path']) for m_id in planned_member_ids if by_id.get(m_id, {}).get('path')}
     for member in members:
         jobs = member_tasks.get(member['id'], [])
         label = member.get('name') or member['id']
         if not jobs:
             if not member.get('isRoot') and member.get('employment') != 'dismissed':
-                problems.append(f"member {label} is not in the plan")
+                m_path = owner_path(member['path']) if member.get('path') else ''
+                is_helper = (member.get('parentId') in planned_member_ids
+                             or any(m_path.startswith(p + '/') for p in planned_member_paths if p != '/root'))
+                if is_helper:
+                    notes.append(f"member {label} is a scoped helper under planned member")
+                else:
+                    problems.append(f"member {label} is not in the plan")
             continue
         if member.get('employment') == 'dismissed':
             problems.append(f"member {label} is dismissed")
@@ -469,7 +560,7 @@ def verify(plan, state, plan_path=DEFAULT_PLAN, solo=False):
             continue  # The coordinator has a permanent control room outside the workflow stages.
         if member.get('stageId') not in stages:
             problems.append(f"member {label} is in stage {member.get('stageId')!r}; assigned stages: {', '.join(stages)}")
-    return problems, notes + scope_summary(plan, plan_path)
+    return problems, notes + scope_summary(plan, plan_path, workspace=workspace)
 
 
 SKELETON_STAGES = [('design', '方案'), ('build', '实现'), ('verify', '独立复核')]
@@ -557,8 +648,13 @@ def init_files(goal, stage_specs, out, packet_out, force=False):
 
 def load_state(source):
     if source.startswith(('http://', 'https://')):
+        from urllib.parse import urlsplit, urlunsplit
         from urllib.request import urlopen
-        with urlopen(source.rstrip('/') + '/api/state?brief=1', timeout=5) as handle:  # nosec - local board only
+        parts = urlsplit(source)
+        path = parts.path if parts.path and parts.path != '/' else '/api/state'
+        query = parts.query or ('brief=1' if path.endswith('/api/state') else '')
+        target = urlunsplit((parts.scheme, parts.netloc, path, query, ''))
+        with urlopen(target, timeout=5) as handle:  # nosec - local board only
             return json.load(handle)
     return load(source)
 
@@ -627,34 +723,45 @@ def resolve_route(file, state):
 
 def prepare_group(plan, args, gate, directory):
     from swarm_materials import materials
+    workspace = getattr(args, 'workspace', '.') or '.'
+    ws_root = Path(workspace).resolve()
     layers = gate['waves']
     if not 1 <= args.wave <= len(layers) or not 1 <= args.limit <= 8:
         raise ValueError(f'wave must be 1–{len(layers)} and limit must be 1–8')
     group = layers[args.wave - 1]
     if not 0 <= args.offset < len(group):
         raise ValueError(f'offset must be 0–{len(group) - 1} for wave {args.wave}')
-    packet = Path(plan.get('packet', 'work/swarm/packet.md'))
+    packet = workspace_path(plan.get('packet', 'work/swarm/packet.md'), workspace)
     if not packet.is_file():
         raise ValueError(f'create the shared task packet before dispatch: {packet}')
     tasks = {t['id']: t for t in plan['tasks']}
     roster = evidence_file(directory, 'members', members_file(plan, args.thread_id))
     check = evidence_file(directory, 'check', gate)
+    plan_file = workspace_path(args.plan, workspace)
     ready = []
     for tid in group[args.offset:args.offset + args.limit]:
         task = tasks[tid]
         index = None
         if task.get('reads') or (task.get('role') != 'reviewer' and task.get('keywords')):
-            result = materials(plan, tid, '.', Path(args.plan).resolve())
+            result = materials(plan, tid, str(ws_root), plan_file)
             current = load(result['output'])
             if current.get('sourceVersion') != result['sourceVersion'] or current.get('evidence') != result.get('evidence', {}).get('output'):
                 raise ValueError(f'task {tid}: materials changed during preparation; check the sources and retry')
             index = directory / evidence_file(directory, 'sources', current)
-        body = f'工作目录：{Path.cwd()}\n\n' + brief_text(plan, tid, Path(args.plan).resolve(), prepared_index=index)
+        body = f'工作目录：{ws_root}\n\n' + brief_text(plan, tid, plan_file, prepared_index=index, workspace=workspace)
         entry = {'task': tid, 'owner': owner_path(task['owner']), 'role': task.get('role', 'executor'),
                  'brief': evidence_file(directory, 'brief', body)}
         profile = task_profile(plan, task)
         if profile:
             entry['profile'] = profile
+        model = task_model(plan, task)
+        if model:
+            entry['model'] = model
+        ws_mode = task_workspace(task)
+        if ws_mode != 'inherit':
+            entry['workspace'] = ws_mode
+        if task.get('fork'):
+            entry['fork'] = task['fork']
         ready.append(route_receipt(directory, entry, task['owner'], args.thread_id))
     following = args.offset + len(ready)
     return {'ok': True, 'wave': args.wave, 'waves': len(layers), 'tasksInWave': len(group),
@@ -667,6 +774,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument('--solo', action='store_true', help='single-session mode: independence problems become warnings')
+    common.add_argument('--workspace', default='.', help='project workspace root')
     sub = parser.add_subparsers(dest='command', required=True)
     init = sub.add_parser('init', help='write a plan.json skeleton and a task packet template')
     init.add_argument('--goal', required=True)
@@ -720,11 +828,12 @@ def main(argv=None):
         print(json.dumps({'ok': True, 'plan': args.out, 'packet': args.packet_out, 'tasks': [t['id'] for t in plan['tasks']],
                           'next': 'edit owners/writes/reads/acceptance, then run: swarm_plan.py check ' + args.out}, ensure_ascii=False, indent=2))
         return 0
-    plan = load(args.plan)
-    errors, warnings, layers = validate(plan, solo=args.solo, plan_path=args.plan)
+    plan_path = workspace_path(args.plan, args.workspace)
+    plan = load(plan_path)
+    errors, warnings, layers = validate(plan, solo=args.solo, workspace=args.workspace, plan_path=plan_path)
     compact = args.command == 'prepare' or (args.command == 'verify' and args.receipt)
     if compact:
-        directory = (Path(MATERIALS_DIR) / run_key(plan, args.plan) / 'coordinator').resolve()
+        directory = workspace_path(MATERIALS_DIR, args.workspace) / run_key(plan, plan_path, args.workspace) / 'coordinator'
     if errors:
         result = {'ok': False, 'errors': errors, 'warnings': warnings}
         if compact:
@@ -732,7 +841,7 @@ def main(argv=None):
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 1
     if args.command != 'brief':
-        packet = Path(plan.get('packet', 'work/swarm/packet.md'))
+        packet = workspace_path(plan.get('packet', 'work/swarm/packet.md'), args.workspace)
         if packet.is_file() and MEMBER_RULES_HEADING not in packet.read_text(encoding='utf-8'):
             warnings.append(f'packet {packet.as_posix()} has no "{MEMBER_RULES_HEADING}" in its shared background; '
                             'members only read the brief and the packet, so the round and write rules never reach them')
@@ -754,17 +863,18 @@ def main(argv=None):
             print(json.dumps({'ok': False, 'errors': [f'unknown task {args.task}']}, ensure_ascii=False))
             return 1
         try:
-            print(brief_text(plan, args.task, args.plan))
+            print(brief_text(plan, args.task, plan_path, workspace=args.workspace))
         except (OSError, ValueError) as error:
             print(json.dumps({'ok': False, 'errors': [str(error)]}, ensure_ascii=False))
             return 1
         return 0
     if args.command == 'verify':
         try:
-            state = load_state(args.state)
+            state_arg = args.state if args.state.startswith(('http://', 'https://')) else str(workspace_path(args.state, args.workspace))
+            state = load_state(state_arg)
             if not isinstance(state, dict) or not isinstance(state.get('members'), list):
                 raise ValueError('board state must contain a members array')
-            problems, notes = verify(plan, state, args.plan, args.solo)
+            problems, notes = verify(plan, state, plan_path, args.solo, workspace=args.workspace)
         except (OSError, ValueError) as error:
             problems, notes = [str(error)], []
         result = {'ok': not problems, 'problems': problems, 'notes': notes}

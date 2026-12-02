@@ -266,6 +266,43 @@ class CommandLineBindingTests(unittest.TestCase):
         self.assertEqual(counters(by_id['alice']), (1500, 1300, 150, 2))
         self.assertFalse(any('暂时读不到' in note for note in board.state['warnings']))
 
+    def test_prepare_brief_format_custom_plan_and_rooted_owner_attribution(self):
+        custom_plan = self.ws / 'work/swarm/custom-plan.json'
+        custom_plan.write_text(json.dumps({'tasks': [
+            {'id': 'api', 'owner': '/root/alice'},
+            {'id': 'check', 'owner': '/root/rita'},
+        ]}), encoding='utf-8')
+        brief_dir = self.ws / 'work/swarm/materials/key1/coordinator'
+        brief_dir.mkdir(parents=True, exist_ok=True)
+        (brief_dir / 'brief-aaaaaaaaaaaaaaaaaaaaaaaa.md').write_text(
+            f'工作目录：{self.ws}\n\n任务 check（reviewer）：审查\n', encoding='utf-8'
+        )
+        bus_reg = self.ws / 'work/swarm/board-bus/root-00/dashboards/scope1/registration.json'
+        bus_reg.parent.mkdir(parents=True, exist_ok=True)
+        bus_reg.write_text(json.dumps({'planPath': str(custom_plan)}), encoding='utf-8')
+
+        conn = sqlite3.connect(self.db)
+        try:
+            with conn:
+                conn.execute('INSERT INTO session VALUES (?, ?, ?, ?, ?)',
+                             ('sub_prep', 'sess_main', str(self.ws), str(self.ws),
+                              f'工作目录：{self.ws}\n\n任务 api（executor）：impl'))
+                conn.execute('INSERT INTO session VALUES (?, ?, ?, ?, ?)',
+                             ('sub_brief_ref', 'sess_main', str(self.ws), str(self.ws),
+                              '请打开 brief-aaaaaaaaaaaaaaaaaaaaaaaa.md 执行'))
+                conn.execute('INSERT INTO model_usage VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+                             call('11', 'sub_prep', 1000, tokens=(100, 0, 10)))
+                conn.execute('INSERT INTO model_usage VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+                             call('12', 'sub_brief_ref', 1000, tokens=(200, 0, 20)))
+        finally:
+            conn.close()
+
+        board = self.serve(session_env='sess_main')
+        by_id = {m['id']: m for m in board.state['members']}
+        self.assertEqual(counters(by_id['alice']), (1600, 1300, 160, 3))
+        # custom-plan.json overrides default plan.json and maps brief-aaa... -> check -> /root/rita.
+        self.assertEqual(counters(by_id['rita']), (200, 0, 20, 1))
+
 
 class RoomTitleWeightTests(unittest.TestCase):
     def test_room_titles_are_not_bold(self):

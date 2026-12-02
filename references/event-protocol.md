@@ -22,12 +22,14 @@
 | 字段 | 说明 |
 | --- | --- |
 | `parent` | 父成员 ID；根成员无父，其他成员用明确的父 ID 登记；带 `rootId` 的直接成员可省略父 ID |
+| `path` | 可选稳定成员路径（默认按 `<父路径>/<id>` 生成，避免中文显示名破坏归属） |
 | `name`、`nickname` | 显示名与昵称 |
 | `role` | `coordinator`、`worker`、`verifier` |
 | `model`、`effort` | 模型与推理档位，仅作展示 |
+| `workspaceMode`、`workspacePath`、`fork` | 可选工作区模式（`inherit`/`share`/`branch`）、隔离路径与分叉来源 |
 | `brief` | 公开简报，最多 500 字 |
 
-**`status`**：`status` 为 `working`、`waiting`、`completed`、`stopped`、`error` 之一；可带 `task`（当前任务一句话，最多 150 字）。
+**`status`**：`status` 为 `working`、`waiting`、`completed`、`stopped`、`killed`、`error` 之一；可带 `task`（当前任务一句话，最多 150 字）。`killed` 会同步在看板将成员标为已停用/退场。
 
 **`message`**：成员发出的消息。`kind` 为 `message`、`assignment`、`result`、`tool`、`status`；`text` 最多 5000 字；`to` 是接收成员 ID 数组，用于画关系线。
 
@@ -48,7 +50,7 @@
 用 `scripts/swarm_events.py`，自动补时间并校验字段，不需要手写 JSON：
 
 ```sh
-python3 <skill-dir>/scripts/swarm_events.py --workspace <project> member --id alice --parent root --name alice --role worker
+python3 <skill-dir>/scripts/swarm_events.py --workspace <project> member --id alice --parent root --path /root/alice --name alice --role worker
 python3 <skill-dir>/scripts/swarm_events.py --workspace <project> status --id alice --status working --task "编写 src/api"
 python3 <skill-dir>/scripts/swarm_events.py --workspace <project> message --id alice --to root --kind result --text-file work/swarm/reports/api.md
 python3 <skill-dir>/scripts/swarm_events.py --workspace <project> usage --id alice --input 1200 --cached 800 --output 300 --turns 2

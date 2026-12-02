@@ -60,13 +60,13 @@
 }
 ```
 
-字段：`role` 为 `executor`（默认）或 `reviewer`；`writes` 为可写路径，复核者不写产物；`brief` 为看板显示的公开简报（≤500 字）；`acceptance` 必填。`reads` 为必读范围，元素是原件路径，有写入的执行任务必须带这个键（没有材料就写 `[]`）；可选 `keywords`（派发前首遍检索的关键词）、`profile`（该任务的成员档案名），计划顶层可用 `profiles: {"executor": …, "reviewer": …}` 按角色指定、用 `sourceRoots` 声明清单外检索的源目录。
+字段：`role` 为 `executor`（默认）或 `reviewer`；`writes` 为可写路径，复核者不写产物；`brief` 为看板显示的公开简报（≤500 字）；`acceptance` 必填字符串列表。`reads` 为必读范围，元素是原件路径，有写入的执行任务必须带这个键（没有材料就写 `[]`）；可选 `keywords`（派发前首遍检索的关键词）、`profile`（该任务的成员档案名）、`workspace`（`inherit` 默认 / `share` / `branch` 隔离工作区）、`model`（绑定模型）、`fork`（继承上下文来源），计划顶层可用 `profiles` / `models` 按角色指定、用 `sourceRoots` 声明清单外检索的源目录。
 
 `roleLabel` 为可选的公开职责名，单行 1–40 字。`start --plan` 将每位计划责任人首次分配的环节、简报和职责名登记到当前看板。
 
 ## 日常派发
 
-运行 `python3 <skill-dir>/scripts/swarm_plan.py prepare <计划> --thread-id <主聊天ID>` 校验全计划，为首波前 4 项准备材料和简报。`--limit 1..8` 按空闲名额选组大小；`--offset` 接同波 `nextOffset`，依赖完成后用 `--wave` 选下一波。
+运行 `python3 <skill-dir>/scripts/swarm_plan.py prepare <计划> --workspace <项目> --thread-id <主聊天ID>` 校验全计划，为首波前 4 项准备材料和简报。`--limit 1..8` 按空闲名额选组大小；`--offset` 接同波 `nextOffset`，依赖完成后用 `--wave` 选下一波。各子命令均支持 `--workspace` 跨目录操作。
 
 把回执中的 `directory/ready[].brief` 交给对应 `owner`，主控承接 `/root` 名下任务。目录内的 `gate` 保留全部波次和警告，`members` 保留该版本的计划名单，供排查分工差异时复查。
 
@@ -87,9 +87,10 @@ JSON 路由字段超过 160 字节时，`fieldsInFile` 列明移入 `routeFile` 
 
 - 缺目标、环节、任务 ID、责任人、简报或验收条件；任务指向未声明的环节或不存在的依赖。任务 ID 用单个文件名，避免路径分隔符。
 - 依赖成环。
-- 同波或无先后关系的两个任务写入范围重叠。
+- 同波或无先后关系的两个任务在 `inherit` 工作区写入范围重叠，或存在同波读-写 / 审阅-写入重叠；使用 `share` / `branch` 隔离并行写时降为警告并在合入时处理。
+- `writes` 或自定义 `report` 逃逸工作区根目录。
 - 执行者既没有 `writes` 也没标 `read_only`。
-- 复核者未依赖被审任务，或与被审任务及其上游同一身份。短名 `alice` 和完整路径 `/root/alice` 指向同一成员，嵌套成员使用如 `/root/dev/alice` 的完整路径。
+- 复核者未依赖被审任务，或与被审任务及其上游（含作者子代理路径）同一身份。短名 `alice` 和完整路径 `/root/alice` 指向同一成员，嵌套成员使用如 `/root/dev/alice` 的完整路径。
 - 有写入的执行任务没有任何独立复核者覆盖。
 - 两项任务的报告路径重叠，或报告路径落入产品写入范围、与计划等控制文件冲突。每个任务单独获准写自己的报告；默认路径为 `work/swarm/reports/<运行键>/<任务ID>.md`，自定义 `report` 时为每份证据选独立文件。
 - 有写入的执行任务未声明 `reads`、非上游产物的文件路径不存在，或旧计划的行段提示越界。
