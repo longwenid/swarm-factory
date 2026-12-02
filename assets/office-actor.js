@@ -2,7 +2,7 @@
 // DOM labels and behaviour stay in company.js; this module only creates meshes.
 export function buildActorModel({ THREE, box, colorByStatus, parent }, member, seed) {
   const role = member.isRoot || member.role === 'coordinator' ? 'coordinator' : member.role || 'worker';
-  const jacket = role === 'coordinator' ? 0x20c9a6 : role === 'verifier' ? 0xffb347 : [0x7a7cff, 0x45a8ff, 0xc17bff][seed % 3];
+  const jacket = role === 'coordinator' ? 0xc45d40 : role === 'verifier' ? 0xc2a0ad : [0x558b88, 0x60829a, 0x7c927c][seed % 3];
   const skin = [0xf0c8a0, 0xd9a277, 0xb67d5b, 0xe7b990, 0x8e624c][(seed >>> 3) % 5];
   const hair = [0x3c3732, 0x6b4b36, 0xc49b63, 0x283c42, 0x806153][(seed >>> 7) % 5];
   const group = new THREE.Group(); parent.add(group);
@@ -10,9 +10,10 @@ export function buildActorModel({ THREE, box, colorByStatus, parent }, member, s
   box(body, 0, .77, 0, .49, .57, .29, jacket);
   box(body, 0, .75, -.153, .065, .46, .022, 0xdde1cd);
   box(body, 0, .98, -.15, .26, .07, .04, 0xffffff);
-  if (role === 'coordinator') box(body, 0, .82, -.16, .07, .34, .02, 0xd23c4e);
+  box(body, 0, .7, -.162, .38, .34, .035, 0x374c5b);
+  for (const side of [-1, 1]) box(body, side * .14, .91, -.164, .065, .23, .036, 0x374c5b);
   box(body, 0, .5, 0, .51, .07, .31, 0x1a1f2b); box(body, 0, .5, -.16, .08, .06, .02, 0xd9c27a, false);
-  box(body, .13, .85, -.165, .12, .17, .015, 0xffffff, false); box(body, .13, .91, -.172, .1, .05, .01, role === 'verifier' ? 0xffb347 : 0x45b6ff, false);
+  box(body, .13, .85, -.165, .12, .17, .015, 0xffffff, false); box(body, .13, .91, -.172, .1, .05, .01, role === 'verifier' ? 0xc2a0ad : 0x45b6ff, false);
   box(body, 0, 1.08, 0, .14, .14, .16, skin);
   const head = new THREE.Group(); head.position.set(0, 1.32, 0); body.add(head);
   box(head, 0, 0, 0, .48, .47, .41, skin);
@@ -28,8 +29,8 @@ export function buildActorModel({ THREE, box, colorByStatus, parent }, member, s
   box(head, .115, .015, -.214, .058, .061, .021, 0x253437, false);
   box(head, 0, -.115, -.216, .12, .027, .02, 0xb66f60, false);
   if (role === 'coordinator') {
-    box(head, 0, .36, 0, .55, .12, .47, 0xe6ca7a);
-    box(head, 0, .32, -.28, .57, .065, .17, 0xe6ca7a);
+    box(head, 0, .36, 0, .55, .12, .47, 0xee9059);
+    box(head, 0, .32, -.28, .57, .065, .17, 0xee9059);
   } else if (role === 'verifier') {
     box(head, -.115, .015, -.232, .18, .14, .035, 0x394d52);
     box(head, .115, .015, -.232, .18, .14, .035, 0x394d52);
@@ -54,7 +55,7 @@ export function buildActorModel({ THREE, box, colorByStatus, parent }, member, s
     box(pivot, 0, -.13, 0, .19, .27, .23, 0x27324a);
     const knee = new THREE.Group(); knee.position.y = -.27; pivot.add(knee); knees.push(knee);
     shins.push(box(knee, 0, -.09, 0, .18, .2, .22, 0x27324a));
-    feet.push(box(knee, 0, -.2, -.045, .22, .12, .33, 0xf2f2f2)); return pivot;
+    feet.push(box(knee, 0, -.2, -.045, .22, .12, .33, 0x4c4e4b)); return pivot;
   });
   const cup = new THREE.Group(); cup.position.set(0, -.27, -.11); elbows[1].add(cup); cup.visible = false;
   const documentFolder = new THREE.Group(); documentFolder.position.set(0, -.25, -.13); elbows[0].add(documentFolder); documentFolder.visible = false;

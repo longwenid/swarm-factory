@@ -55,6 +55,11 @@ const fixture = revision => ({revision, members: [member('root', 'waiting'), mem
   assert.equal(await page.locator('#memberFilter option[value="alice"]').textContent(), '接口实现');
   assert.equal(await page.locator('#sharedTarget option[value="alice"]').textContent(), '@接口实现');
   assert.equal(await page.locator('#sharedTarget').inputValue(), 'alice');
+  const latestActivity = page.locator('#activityList button').first();
+  assert.match(await latestActivity.textContent(), /接口实现 · finished/);
+  await latestActivity.click();
+  assert.equal(await page.locator('#dialogBody').textContent(), 'finished');
+  await page.locator('#dialogClose').click();
   await page.evaluate(() => window.dispatchEvent(new CustomEvent('swarm-select-member', {detail: {id: 'alice'}})));
   assert.equal(await page.locator('#officeDetail h3').textContent(), '接口实现');
   assert.equal(await page.locator('#memberDrawer').isVisible(), true);

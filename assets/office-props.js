@@ -1,18 +1,17 @@
-// Voxel furniture and room dressing. Everything is built from the helpers passed in,
-// so the module owns no scene state of its own.
-export function createProps({ THREE, box, glow, cylinder, mat, mix, boxGeometry, staticGroup, textTextures, layoutMaterials }) {
-  function tiled(mesh, w, d, a, b) {
-    const c = document.createElement('canvas'); c.width = c.height = 16; const x = c.getContext('2d');
-    x.fillStyle = '#' + a.getHexString(); x.fillRect(0, 0, 16, 16); x.fillStyle = '#' + b.getHexString(); x.fillRect(0, 0, 8, 8); x.fillRect(8, 8, 8, 8);
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter;
-    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(Math.max(1, Math.round(w / 1.2)), Math.max(1, Math.round(d / 1.2)));
-    textTextures.push(t); const m = new THREE.MeshStandardMaterial({ map: t, roughness: .7 }); layoutMaterials.push(m); mesh.material = m; return mesh;
+// Cutaway print works. Static architecture is batched after the room plan is built.
+export function createProps({ THREE, box, glow, cylinder, boxGeometry, staticGroup, textTextures, layoutMaterials }) {
+  const steel = 0x314659, rail = 0x607780, paper = 0xffe8bc, orange = 0xe66d40;
+  function roller(group, x, y, z, radius, length, color) {
+    const axis = cylinder(group, x, y, z, radius, length, color);
+    axis.rotation.z = Math.PI / 2;
+    return axis;
   }
+
   function sign(room, palette) {
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
-    const font = size => `650 ${size}px "PingFang SC", "Microsoft YaHei", system-ui, sans-serif`;
-    const padding = 25, maxTextWidth = 760, pixelsPerUnit = 112;
+    const font = size => `500 ${size}px "PingFang SC", "Microsoft YaHei", system-ui, sans-serif`;
+    const padding = 25, maxTextWidth = 760, pixelsPerUnit = 144;
     ctx.font = font(104);
     const naturalWidth = ctx.measureText(room.title).width;
     const size = naturalWidth <= maxTextWidth ? 104 : Math.max(72, Math.floor(104 * maxTextWidth / naturalWidth));
@@ -29,17 +28,22 @@ export function createProps({ THREE, box, glow, cylinder, mat, mix, boxGeometry,
         break;
       }
     }
-    canvas.width = Math.ceil(Math.max(...lines.map(line => ctx.measureText(line).width))) + 2 * padding;
+    const indexWidth = 107;
+    canvas.width = indexWidth + Math.ceil(Math.max(...lines.map(line => ctx.measureText(line).width))) + 2 * padding;
     canvas.height = lines.length === 1 ? 144 : 176;
     ctx.fillStyle = palette.signFace;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#' + room.color.toString(16).padStart(6, '0');
+    ctx.fillRect(0, 0, indexWidth, canvas.height);
+    ctx.fillStyle = '#203347'; ctx.font = '600 55px monospace'; ctx.textAlign = 'center';
+    ctx.fillText(room.isControl ? 'HQ' : String(room.index).padStart(2, '0'), indexWidth / 2, canvas.height / 2 + 19);
     ctx.font = font(size);
     ctx.fillStyle = palette.signInk;
     ctx.textAlign = 'center';
     lines.forEach((line, i) => {
       const ink = ctx.measureText(line);
       const middle = (i + .5) * canvas.height / lines.length;
-      ctx.fillText(line, canvas.width / 2, middle + (ink.actualBoundingBoxAscent - ink.actualBoundingBoxDescent) / 2);
+      ctx.fillText(line, (canvas.width + indexWidth) / 2, middle + (ink.actualBoundingBoxAscent - ink.actualBoundingBoxDescent) / 2);
     });
 
     // Mipmaps and anisotropic filtering preserve fine strokes on a receding wall.
@@ -55,87 +59,204 @@ export function createProps({ THREE, box, glow, cylinder, mat, mix, boxGeometry,
     // BoxGeometry's +Z face carries the lettering. The other five faces are solid matte paint.
     const plaque = new THREE.Mesh(boxGeometry, [edge, edge, edge, edge, paint, edge]);
     plaque.scale.set(w, h, .19);
-    plaque.position.set(room.x, 1.55, room.back + .12);
+    plaque.position.set(room.x, 2.02, room.back + .65);
     plaque.rotation.x = -.22;
     plaque.castShadow = true;
     staticGroup.add(plaque);
   }
-  function plant(x, z) {
-    box(staticGroup, x, .3, z, .6, .6, .6, 0xc2704a);
-    box(staticGroup, x, .62, z, .66, .08, .66, 0x8f4e32);
-    box(staticGroup, x, .85, z, .65, .8, .6, 0x2f9e63);
-    box(staticGroup, x + .15, 1.2, z, .5, .55, .48, 0x58d58a);
-    box(staticGroup, x - .2, 1.35, z, .3, .4, .3, 0x8cf0a8);
-  }
-  function roomDetails(room, floorColor) {
-    const side = Math.sign(room.x) || 1, bz = room.back;
-    const rr = (n) => { let s = (room.index + 3) * 9301 + n * 49297; s = (s * 233280 + 1) % 233280; return s / 233280; };
-    const sx = room.x - side * 4.3, sz = bz + .5;
-    box(staticGroup, sx, .95, sz, 2.1, 1.9, .5, 0x4a3426);
-    for (let sh = 0; sh < 4; sh++) {
-      box(staticGroup, sx, .12 + sh * .52, sz - .02, 2.0, .06, .5, 0x6a4a34);
-      let bx = sx - .9; let n = 0;
-      while (bx < sx + .85) { const w = .1 + rr(sh * 20 + n) * .1, h = .28 + rr(sh * 20 + n + 7) * .14; box(staticGroup, bx + w / 2, .15 + sh * .52 + h / 2, sz - .02, w, h, .3, [0xe05a5a, 0x4fb8ff, 0xffd166, 0x7fe0a8, 0xb48cff, 0xf2f2f2][Math.floor(rr(sh * 20 + n + 3) * 6)], false); bx += w + .02; n++; }
+  function workshopShell(room, palette) {
+    const { x, z, back, w, d } = room, side = Math.sign(x);
+    const wall = (dx, y, dz, width, height, depth, color) =>
+      box(staticGroup, x + dx, y, back + dz, width, height, depth, color);
+    // A brick knee wall, continuous steel lintel and three north-light roof bays.
+    wall(0, .57, 0, w, 1.14, .35, palette.brick);
+    wall(0, 1.15, 0, w, .12, .42, paper);
+    for (let bay = 0; bay < 3; bay++) {
+      const width = w / 3, mid = (bay - 1) * width;
+      wall(mid, 1.84, -.04, width - .14, 1.34, .14, palette.glass);
+      for (const offset of [-.95,.95]) {
+        const reflection = wall(mid + offset, 1.86, .045, .15, .98, .022, palette.reflection);
+        reflection.rotation.z = -.24;
+      }
+      wall(mid, 1.83, .075, width, .08, .12, rail);
+      wall(mid, 1.82, .065, .09, 1.4, .12, steel);
+      wall(mid - width / 2 + .09, 1.38, .035, .17, 2.76, .36, steel);
+      // Sloping metal cap and glazed raised end give each bay its sawtooth silhouette.
+      const slope = wall(mid, 2.84, .08, width, .15, .92, steel);
+      slope.rotation.z = .17;
+      wall(mid + width / 2 - .1, 2.81, .04, .14, .65, .55, palette.glass);
     }
-    const cx = room.x + side * 3.5;
-    box(staticGroup, cx, .45, bz + .6, .6, .9, .5, 0xdfe8ef); glow(staticGroup, cx, 1.2, bz + .6, .42, .55, .4, 0x7fd8ff); box(staticGroup, cx, .62, bz + .34, .12, .1, .08, 0x2b3544, false);
-    const wx = room.x - side * 1.6;
-    box(staticGroup, wx, .55, bz + 1.1, 1.7, 1.1, .08, 0xf2f4f6);
-    for (let i = 0; i < 4; i++) glow(staticGroup, wx - .4 + (i % 2) * .5, .9 - i * .15, bz + 1.15, .5 + (i % 3) * .15, .04, .02, [0xff7fa6, 0x4fb8ff, 0x3fe0b4, 0xffb347][i]);
-    box(staticGroup, wx, .06, bz + 1.1, 1.8, .06, .5, 0x3a4048);
-    box(staticGroup, room.x + side * 5.1, .62, bz + .11, .5, .5, .04, 0x10161e); glow(staticGroup, room.x + side * 5.1, .62, bz + .13, .08, .08, .02, 0xffffff);
-    for (let row = 0; row < Math.ceil(room.seatCount / 3); row++) {
-      const rz = bz + 3.2 + row * 3.6;
-      box(staticGroup, room.x, .072, rz, room.w - 1.4, .012, 2.5, mix(room.color, floorColor, .72).getHex(), false);
+    wall(w / 2 - .08, 1.36, 0, .16, 2.72, .39, steel);
+    wall(0, 2.52, .10, w + .1, .15, .32, rail);
+    // Exposed conduit returns down the outer edge, away from the central aisle.
+    const outer = side * (w / 2 - .16);
+    wall(outer, .23, d / 2, .22, .46, d, palette.brick);
+    wall(outer, .51, d / 2, .28, .09, d, paper);
+    for (const fraction of [.13,.55,.95]) wall(outer, .36, d * fraction, .32, .7, .24, steel);
+    // Tile joints and the painted safety line are flush with the walkable surface.
+    for (let offset = 1.7; offset < d; offset += 1.8)
+      wall(0, .073, offset, w - .2, .012, .025, palette.joint);
+    for (let dx = -w / 2 + 1.9; dx < w / 2; dx += 1.9)
+      wall(dx, .074, d / 2, .025, .012, d, palette.joint);
+    wall(-side * (w / 2 - .28), .08, d / 2, .10, .014, d - .4, room.color);
+    // Apertures in the cast base make the platform readable from a low angle.
+    for (let dx = -4; dx <= 4; dx += 2) {
+      box(staticGroup, x + dx, -.52, z + d / 2 + .027, .98, .17, .06, steel, false);
+    }
+    sign(room, palette);
+  }
+
+  function boiler(room) {
+    const x = room.x - 4.55, z = room.back + .8;
+    box(staticGroup, x, .62, z, 1.45, 1.18, 1.22, steel);
+    box(staticGroup, x, 1.26, z, 1.55, .18, 1.28, rail);
+    cylinder(staticGroup, x, 2.7, z, .44, 2.85, orange);
+    for (const height of [2.2,3.42]) cylinder(staticGroup, x, height, z, .45, .38, paper);
+    cylinder(staticGroup, x, 4.22, z, .55, .24, steel);
+    cylinder(staticGroup, x, 4.35, z, .34, .035, 0x182638);
+    for (let i = 0; i < 3; i++) box(staticGroup, x, .42 + i * .2, z + .63, .93, .09, .05, rail);
+    const ductX = x + .99;
+    cylinder(staticGroup, ductX, 1.04, z, .14, 1.9, rail);
+    roller(staticGroup, x + .54, 1.93, z, .15, 1.15, rail);
+  }
+
+  function printingPress(room) {
+    const g = new THREE.Group();
+    g.position.set(room.x - 4.25, 0, room.back + .95);
+    staticGroup.add(g);
+    box(g, 0, .18, 0, 1.95, .32, 1.18, steel);
+    box(g, 0, .53, -.04, 1.68, .43, 1.03, room.color);
+    for (const x of [-.68,.68]) box(g, x, 1.05, -.04, .2, .95, .85, rail);
+    if (room.index % 2) {
+      roller(g, 0, 1.15, .06, .44, 1.25, paper);
+      roller(g, 0, 1.15, .06, .15, 1.98, steel);
+      box(g, 0, .79, .46, .90, .05, .52, paper);
+    } else {
+      box(g, 0, 1.6, -.1, 1.7, .31, .87, room.color);
+      box(g, 0, 1.19, -.05, 1.05, .28, .65, steel);
+      box(g, 0, .82, .22, 1.16, .12, .75, paper);
+      const wheel = cylinder(g, .81, 1.22, .5, .39, .17, orange);
+      wheel.rotation.x = Math.PI / 2;
+      box(g, .81, 1.22, .60, .12, .48, .08, paper);
     }
   }
+
+  function inkRack(room) {
+    const x = room.x + 4.65, z = room.back + .69;
+    box(staticGroup, x, .56, z, 1.32, 1.12, .70, steel);
+    for (const y of [.18,.68,1.18]) box(staticGroup, x, y, z + .12, 1.43, .1, .92, rail);
+    for (let i = 0; i < 3; i++) {
+      const px = x - .42 + i * .42;
+      cylinder(staticGroup, px, .93, z + .22, .16, .39, [orange,paper,room.color][i]);
+      cylinder(staticGroup, px, 1.15, z + .22, .18, .05, steel);
+    }
+  }
+
+  // Paper runs from the feed tray through the impression cylinder to the delivery pile.
+  // The front service strip is beyond every walking route, even as a room gains rows.
+  function proofingPress(room) {
+    const g = new THREE.Group(); g.position.set(room.x - 2.35, .07, room.back + room.d - .74);
+    staticGroup.add(g);
+    for (const x of [-1.62,1.65]) box(g, x, .21, 0, .39, .42, .87, steel);
+    box(g, 0, .53, 0, 4.1, .32, 1.0, 0x406d73);
+    box(g, 0, .71, 0, 3.95, .07, .88, rail);
+    for (const x of [-1.25,-.95,-.65,-.35,.65,.95,1.25]) {
+      const drum = cylinder(g, x, .77, 0, .108, .90, 0xa0a7a0);
+      drum.rotation.x = Math.PI / 2;
+    }
+    for (const z of [-.41,.41]) {
+      box(g, .18, 1.06, z, 1.05, .72, .16, 0x3b7e80);
+      box(g, .18, 1.48, z, 1.18, .14, .21, 0x568f8d);
+    }
+    const drum = cylinder(g, .18, 1.16, 0, .30, 1.24, orange);
+    drum.rotation.x = Math.PI / 2;
+    const wheel = cylinder(g, .18, 1.16, .68, .36, .12, steel);
+    wheel.rotation.x = Math.PI / 2;
+    box(g, .18, 1.16, .76, .38, .09, .12, paper);
+    box(g, 1.59, .82, 0, .64, .10, .73, paper);
+    for (const x of [-1.34,-.26,.80]) box(g, x, .51, .52, .75, .08, .045, 0x94b7a9);
+    const sheet = new THREE.Group();
+    box(sheet, 0, 0, 0, .66, .028, .69, paper, false);
+    [0x509899, 0xd67971, 0xd8ae5e].forEach((ink, i) =>
+      box(sheet, -.18 + i * .17, .019, 0, .12, .01, .40, ink, false));
+    sheet.position.set(g.position.x - 1.6, .98, g.position.z);
+    return sheet;
+  }
+
+  function paperStock(room) {
+    const g = new THREE.Group();
+    const side = Math.sign(room.x);
+    g.position.set(room.x + side * 4.08, .08, room.back + room.d - .70);
+    staticGroup.add(g);
+    for (const x of [-.68,0,.68]) box(g, x, .10, 0, .20, .20, .93, 0x906743);
+    box(g, 0, .24, 0, 1.72, .12, .98, 0xc59e68);
+    for (let i = 0; i < 3; i++) {
+      const y = .4 + .24 * i;
+      box(g, i % 2 * .04, y, 0, 1.47, .21, .83, i === 1 ? 0xe3cda6 : paper);
+      for (const x of [-.45,.45]) box(g, x, y, 0, .09, .22, .85, room.color);
+    }
+  }
+
+  function floorMark(room, palette) {
+    const canvas = document.createElement('canvas'); canvas.width = 160; canvas.height = 80;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = palette.floorInk;
+    ctx.fillRect(2, 10, 6, 60); ctx.fillRect(152, 10, 6, 60);
+    ctx.font = '600 65px monospace'; ctx.textAlign = 'center';
+    ctx.fillText(room.isControl ? 'HQ' : String(room.index).padStart(2, '0'), 80, 61);
+    const texture = new THREE.CanvasTexture(canvas); texture.colorSpace = THREE.SRGBColorSpace;
+    texture.anisotropy = 8; textTextures.push(texture);
+    const ink = new THREE.MeshBasicMaterial({ map: texture, transparent: true, opacity: .62, depthWrite: false });
+    layoutMaterials.push(ink);
+    const decal = new THREE.Mesh(boxGeometry, ink);
+    decal.position.set(room.x + (room.isControl ? 3.3 : -Math.sign(room.x) * 3.5), .086, room.back + room.d - .70);
+    decal.rotation.x = -Math.PI / 2; decal.scale.set(1.78, .89, .002);
+    staticGroup.add(decal);
+  }
+
   function desk(color) {
     const g = new THREE.Group();
-    box(g, 0, .75, 0, 1.5, .14, .83, 0xc99a68);
-    box(g, 0, .83, -.02, 1.44, .02, .77, 0xe0b583, false);
-    box(g, -.58, .37, 0, .09, .73, .6, 0x2b3544); box(g, .58, .37, 0, .09, .73, .6, 0x2b3544);
-    box(g, 0, 1.16, .18, .92, .66, .09, 0x10161e);
-    const screen = box(g, 0, 1.17, .121, .78, .49, .023, color, false); screen.material = mat(color, true);
-    box(g, 0, .9, .19, .07, .25, .07, 0x2b3544);
-    box(g, 0, .86, -.3, .63, .035, .21, 0x1c2430);
-    for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) box(g, -.24 + i * .16, .88, -.35 + j * .08, .12, .015, .06, 0x39465a, false);
-    box(g, .5, .9, .1, .3, .03, .22, 0xfff3d0, false);
-    box(g, -.4, .93, -.05, .05, .2, .05, 0x2b3544); glow(g, -.4, 1.06, -.05, .14, .05, .14, 0xfff0b0);
-    glow(g, .53, .86, -.28, .1, .045, .14, 0xff7fa6);
-    box(g, -.6, .9, .1, .16, .16, .16, 0xf2f2f2); box(g, -.6, .99, .1, .12, .02, .12, 0x6b4a32);
-    for (let i = 0; i < 3; i++) box(g, -.27 + i * .12, 1.28 - i * .085, .102, .23 + i * .12, .023, .008, 0xdae9d1, false);
-    box(g, 0, .43, -.86, .65, .13, .59, 0x3a4d7a);
-    box(g, 0, .67, -1.13, .66, .48, .1, 0x4b62a0);
-    cylinder(g, 0, .22, -.86, .08, .35, 0x1b2230);
-    box(g, 0, .08, -.86, .7, .07, .08, 0x1b2230);
+    // The CRT, sheet feeder and registration keys face the seated operator (-Z).
+    box(g, -.56, .40, 0, .42, .73, .74, steel);
+    box(g, .63, .40, 0, .15, .73, .74, rail);
+    box(g, 0, .79, 0, 1.7, .17, .95, paper);
+    box(g, 0, .73, -.47, 1.7, .11, .06, color);
+    box(g, -.16, 1.15, .15, .83, .59, .42, 0xa9b6a6);
+    glow(g, -.16, 1.18, -.071, .64, .37, .035, 0x466d70);
+    for (let i = 0; i < 2; i++)
+      glow(g, -.22 + i * .07, 1.24 - i * .12, -.097, .34 + i * .1, .045, .02, 0xbce2bd);
+    box(g, -.13, .90, -.31, .73, .06, .22, steel);
+    box(g, .56, .93, .05, .35, .1, .58, color);
+    box(g, .55, 1.0, .17, .28, .035, .30, paper);
+    box(g, 0, .45, -.86, .65, .17, .58, color);
+    box(g, 0, .68, -1.15, .66, .40, .14, steel);
+    cylinder(g, 0, .23, -.86, .095, .34, rail);
+    box(g, 0, .1, -.86, .69, .10, .24, steel);
     return g;
   }
+
   function officeChair() {
     const g = new THREE.Group();
-    box(g, 0, .43, 0, .82, .13, .72, 0x3a4d7a);
-    box(g, 0, .78, .35, .84, .65, .14, 0x4b62a0);
-    for (const side of [-1, 1]) {
-      // Armless sides allow a seated person to step out into the row aisle.
-      box(g, side * .3, .21, .23, .09, .43, .09, 0x435a59);
-      box(g, side * .3, .21, -.23, .09, .43, .09, 0x435a59);
-    }
+    box(g, 0, .44, 0, .85, .18, .75, orange);
+    box(g, 0, .78, .35, .86, .60, .16, orange);
+    for (const x of [-.3,.3]) box(g, x, .22, 0, .12, .40, .59, steel);
     return g;
   }
+
   function executiveDesk() {
-    const g = new THREE.Group(); g.userData.kind = 'executive-desk';
-    box(g, 0, 1.02, 0, 3.1, .2, 1.25, 0x5a3b2a);
-    glow(g, 0, 1.125, 0, 3.1, .02, 1.25, 0xe8b64c);
-    box(g, 0, .53, .48, 2.9, .9, .16, 0x3a2a22);
-    for (const side of [-1, 1]) box(g, side * 1.12, .51, 0, .58, .94, 1.08, 0x472f24);
-    box(g, -.5, 1.42, .17, .9, .57, .12, 0x233e46); box(g, -.5, 1.18, .17, .12, .3, .12, 0x526d70);
-    box(g, -.5, 1.14, -.33, .75, .035, .23, 0xb5b9a1);
-    const phone = new THREE.Group(); phone.position.set(.8, 1.17, -.13); g.add(phone); phone.userData.kind = 'desk-phone';
-    box(phone, 0, 0, 0, .55, .11, .34, 0x223d43); box(phone, 0, .1, 0, .6, .1, .13, 0x3d5b60);
-    const tray = new THREE.Group(); tray.position.set(.75, 1.17, .32); g.add(tray); tray.userData.kind = 'document-tray';
-    box(tray, 0, 0, 0, .55, .06, .36, 0xa8b8aa); box(tray, 0, .045, 0, .43, .025, .27, 0xe6dcc4);
-    box(g, 0, .45, -.98, .92, .17, .85, 0x324b4a); box(g, 0, .98, -1.31, .94, 1.18, .18, 0x324b4a);
-    cylinder(g, 0, .23, -.98, .12, .4, 0x3e5554); box(g, 0, .07, -.98, 1, .1, .1, 0x3e5554);
+    const g = new THREE.Group();
+    box(g, 0, .50, 0, 2.85, .9, 1.12, steel);
+    box(g, 0, 1.02, 0, 3.14, .18, 1.3, paper);
+    box(g, -.50, 1.48, .13, 1.22, .74, .53, rail);
+    glow(g, -.50, 1.49, -.15, 1.01, .51, .04, 0x406f70);
+    for (let i = 0; i < 3; i++)
+      glow(g, -.65 + i * .09, 1.59 - i * .10, -.18, .42 + i * .17, .045, .025, 0xbde6bc);
+    box(g, -.48, 1.15, -.4, 1.03, .07, .22, steel);
+    box(g, .8, 1.21, .01, .79, .20, .73, orange);
+    box(g, .80, 1.33, .13, .60, .055, .42, paper);
+    for (let i = 0; i < 4; i++) box(g, .46 + i * .21, .56, .58, .09, .45, .05, rail);
+    const chair = officeChair(); chair.position.z = -.98; chair.rotation.y = Math.PI; g.add(chair);
     return g;
   }
-  return { tiled, sign, plant, roomDetails, desk, officeChair, executiveDesk };
+  return { workshopShell, boiler, printingPress, inkRack, proofingPress, paperStock, floorMark, desk, officeChair, executiveDesk };
 }

@@ -65,7 +65,7 @@ let fixture={members:[makeMember('root',null,'coordinator','waiting'),makeMember
  await page.locator('#officeRooms button').nth(2).click();assert.equal(await page.locator('#officeRooms button').nth(2).getAttribute('aria-pressed'),'true');
  await page.getByRole('button',{name:'重置视角',exact:true}).click();
  await page.getByRole('tab',{name:'成员',exact:true}).click();assert.equal(await page.locator('#officeStage').getAttribute('data-animation-state'),'hidden');
- await page.getByRole('tab',{name:'Swarm HQ',exact:true}).click();
+ await page.getByRole('tab',{name:'像素工厂',exact:true}).click();
  await page.setViewportSize({width:390,height:844});await page.waitForTimeout(700);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
  await page.screenshot({path:output+'/swarm-hq-workflow-mobile.png',fullPage:true});

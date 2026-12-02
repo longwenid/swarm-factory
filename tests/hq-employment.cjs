@@ -58,7 +58,7 @@ let state={runId:'employment-fixture',updatedAt:new Date().toISOString(),stages:
  assert.equal(await page.locator('#metricMembers').textContent(),'2');
  await page.getByRole('tab',{name:'成员',exact:true}).click();
  assert.match(await page.locator('#cards').textContent(),/已解雇/);
- await page.getByRole('tab',{name:'Swarm HQ',exact:true}).click();
+ await page.getByRole('tab',{name:'像素工厂',exact:true}).click();
  console.log('recruitment, dismissal, pause, deduplication and history passed');
  // A freed seat can be assigned without moving the colleague who stays.
  state.members.push(worker('other'));await push();

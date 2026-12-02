@@ -6,7 +6,7 @@ A host-agnostic skill for coordinating subagents on work that benefits from clea
 
 Inspired by the Gemini Swarm workflow. The rules depend only on a few capabilities (spawn, wait, message, clean context, shared files), so each host maps its own tools to them; with none of them the skill falls back to a single-session mode.
 
-**Current release · 1.7.8 · 2026-12-01.** Handoff animations follow the recipient's current position, so agents can meet in the hallway to exchange files. [Release notes](docs/releases/v1.7.8.md) · [Changelog](CHANGELOG.md)
+**Current release · 1.7.9 · 2026-12-02.** The dashboard and 3D workshops have a pixel-art print factory theme, with recent activity on desktop and an expandable team roster on mobile. [Release notes](docs/releases/v1.7.9.md) · [Changelog](CHANGELOG.md)
 
 ## Install and use
 
@@ -47,11 +47,11 @@ The detailed workflow covers teammate reuse, event waits, safe handoffs and usag
 
 ## Swarm HQ dashboard
 
-Swarm HQ shows activity, members, relationships and the shared message board for a selected session and its subagents. The pixel office lays out the coordinator first, followed by one room per workflow stage. Workstations stay available for reuse when a member leaves.
+Swarm HQ shows activity, members, relationships and the shared message board for a selected session and its subagents. The control room comes first in the pixel factory, followed by one workshop per workflow stage. Workstations stay available for reuse when a member leaves.
 
 From the project directory, run `python3 <skill-dir>/scripts/swarm_board.py start --plan work/swarm/plan.json` to get the dashboard URL and member registration result. If the plan is still being drafted, omit `--plan` to get the URL, then run the same command with the plan when it is ready. The coordinator shares the link before dispatch and includes it in the final reply. [Dashboard guide](references/dashboard.md)
 
-![Swarm HQ pixel office scene](docs/images/factory-overview.jpg)
+![Factory dashboard in day mode with the team roster, control room and three pixel-art workshops](docs/images/factory-overview.jpg)
 
 ### Start the dashboard manually
 

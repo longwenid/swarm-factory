@@ -131,6 +131,14 @@ async function exercise() {
     await page.locator('#officeReset').click();
     await page.setViewportSize({width: 390, height: 844});
     await checkUsagePlacement();
+    const rosterToggle = page.locator('#rosterToggle');
+    await rosterToggle.click();
+    await workerRow.click();
+    await drawer.getByText('conversation-w').waitFor();
+    await page.keyboard.press('Escape');
+    assert.equal(await rosterToggle.getAttribute('aria-expanded'), 'true');
+    await rosterToggle.focus(); await page.keyboard.press('Escape');
+    assert.equal(await workerRow.isVisible(), false);
     await stage.scrollIntoViewIfNeeded();
     await page.waitForFunction(() => {
       const cam = JSON.parse(document.querySelector('#officeStage').dataset.liveAudit).camera;

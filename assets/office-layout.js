@@ -1,5 +1,5 @@
 // Pure layout model shared by the scene and geometry checks.
-export const STAGE_COLORS = [0x3fe0b4, 0x8c88ff, 0xffb347, 0x45b6ff, 0xff7fa6, 0xb6e354];
+export const STAGE_COLORS = [0xee976b, 0x84bdb6, 0xe5bd74, 0x90aacd, 0xc8a5ba, 0xa3b686];
 
 export const isEmployed = member => !!member.isRoot || member.employment !== 'dismissed';
 

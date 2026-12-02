@@ -1,8 +1,8 @@
 {
   "name": "swarm-factory",
-  "version": "1.7.8",
+  "version": "1.7.9",
   "channel": "stable",
-  "released": "2026-12-01",
+  "released": "2026-12-02",
   "runtime": {
     "python": ">=3.10",
     "browser": "WebGL",

@@ -2,11 +2,11 @@
 
 简体中文 · [English](README.en.md)
 
-一个与宿主无关的 Skill，用子 agent 分工并独立复核；任何大模型或 agent 宿主都可以接入，包括 Codex、Antigravity、Claude Code 和自研框架。适合跨模块开发、多条线索并行调查，以及需要单独审阅的交付任务。**Swarm HQ 像素公司**是配套的本机看板。
+一个与宿主无关的 Skill，用子 agent 分工并独立复核；任何大模型或 agent 宿主都可以接入，包括 Codex、Antigravity、Claude Code 和自研框架。适合跨模块开发、多条线索并行调查，以及需要单独审阅的交付任务。**Swarm HQ 像素工厂**是配套的本机看板。
 
 协作设计以 Gemini Swarm 为蓝本。规则只依赖几项能力（派发、等待、消息、干净上下文、共享文件），各宿主把自己的工具映射过来即可；完全没有这些能力时退回单会话模式。
 
-**当前版本 · 1.7.8 · 2026-12-01。** 交接动画跟随收件人的当前位置，双向交接可以在走廊碰面完成。[发布说明](docs/releases/v1.7.8.md) · [版本记录](CHANGELOG.md)
+**当前版本 · 1.7.9 · 2026-12-02。** 看板和 3D 车间换上像素印刷厂主题，桌面侧栏新增最近动态，手机端可展开成员名单。 [发布说明](docs/releases/v1.7.9.md) · [版本记录](CHANGELOG.md)
 
 ## 安装与使用
 
@@ -47,11 +47,11 @@ $swarm 打开看板。
 
 ## Swarm HQ 看板
 
-Swarm HQ 展示选定会话及其子 agent 的成员、活动、关系和共享消息板。像素公司首格是主控，每个工作环节各占一间房。成员离开后，工位可供后续成员复用。
+Swarm HQ 展示选定会话及其子 agent 的成员、活动、关系和共享消息板。像素工厂首格是主控室，每个工作环节对应一间车间。成员离开后，工位可供后续成员复用。
 
 在项目目录运行 `python3 <技能目录>/scripts/swarm_board.py start --plan work/swarm/plan.json`，即可取得看板地址和成员登记结果。计划稍后就绪时，先省略 `--plan` 取得地址，再用同一入口登记。协调者在派发前分享链接，最终回复保留入口。[看板指南](references/dashboard.md)
 
-![Swarm HQ 像素公司场景](docs/images/factory-overview.jpg)
+![日间工厂看板，展示成员名单、主控室和三个工作环节的像素车间](docs/images/factory-overview.jpg)
 
 ### 手动启动看板
 

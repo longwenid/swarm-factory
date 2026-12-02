@@ -16,7 +16,7 @@ RELEASE_FILES = (
     'docs/releases/v1.1.0.md', 'docs/releases/v1.2.0.md', 'docs/releases/v1.3.0.md', 'docs/releases/v1.3.1.md', 'docs/releases/v1.4.0.md', 'docs/releases/v1.4.1.md', 'docs/releases/v1.4.2.md', 'docs/releases/v1.4.3.md', 'docs/releases/v1.4.4.md', 'docs/releases/v1.4.5.md', 'docs/releases/v1.4.6.md', 'references/solo-mode.md', 'docs/releases/v1.5.0.md', 'docs/releases/v1.5.1.md', 'docs/releases/v1.5.2.md', 'references/host-adapters.md',
     'docs/releases/v1.5.3.md', 'docs/releases/v1.6.0.md', 'docs/releases/v1.6.1.md',
     'docs/releases/v1.7.0.md', 'docs/releases/v1.7.1.md', 'docs/releases/v1.7.2.md', 'docs/releases/v1.7.3.md', 'docs/releases/v1.7.4.md', 'docs/releases/v1.7.5.md', 'docs/releases/v1.7.6.md', 'docs/releases/v1.7.7.md',
-    'docs/releases/v1.7.8.md',
+    'docs/releases/v1.7.8.md', 'docs/releases/v1.7.9.md',
     'references/event-protocol.md', 'scripts/swarm_events.py', 'tests/test_events_source.py', 'tests/test_delta_push.py', 'tests/hq-delta.cjs', 'tests/test_zcode_usage.py', 'docs/changelog-archive.md', '.ferryignore',
     'tests/browser-support.cjs', 'tests/hq-browser.cjs', 'tests/hq-employment.cjs',
     'tests/hq-grid.cjs', 'tests/hq-grid-exit.cjs', 'tests/hq-control-route.cjs', 'tests/hq-scene-interaction.cjs',
