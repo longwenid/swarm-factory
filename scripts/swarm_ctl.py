@@ -5,19 +5,23 @@ import json
 import os
 import re
 import sys
-import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+_SCRIPTS_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
 import swarm_events  # noqa: E402
 import swarm_plan  # noqa: E402
 import swarm_workspace  # noqa: E402
-from swarm_batch import exclusive_file_lock  # noqa: E402
 from swarm_bus import Bus, STUCK_NOTICE_STATES  # noqa: E402
+from swarm_core import (  # noqa: E402
+    CONTROL_STATUSES as MEMBER_STATUSES,
+    MEMBER_ROLES,
+    atomic_write_json,
+    exclusive_file_lock,
+)
 
-MEMBER_STATUSES = ('waiting', 'working', 'stopped', 'killed')
-MEMBER_ROLES = ('worker', 'verifier', 'monitor')
 MENTION_RE = re.compile(r'(?<![\w@])@([a-z0-9][a-z0-9_-]*|all)\b')
 
 
@@ -30,15 +34,6 @@ def _ts(value):
         return datetime.fromisoformat(str(value).replace('Z', '+00:00')).timestamp()
     except (ValueError, TypeError, AttributeError):
         return 0.0
-
-
-def _atomic_write(path, data):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
-        stage = Path(tmp) / path.name
-        stage.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
-        os.chmod(stage, 0o600)
-        stage.replace(path)
 
 
 def _run_paths(workspace, run_id, events_file=None):
@@ -125,7 +120,7 @@ def _dismiss_dashboard_member(ws_root, thread_id, member_path):
         entry = members[member_path]
         if isinstance(entry, dict) and entry.get('employment') != 'dismissed':
             entry['employment'] = 'dismissed'
-            _atomic_write(cfg, data)
+            atomic_write_json(cfg, data)
 
 
 def cmd_title(args):
@@ -144,7 +139,7 @@ def cmd_title(args):
                                    'title': state['title'], 'goal': state['goal']})
         _emit_event(ev_file, state['threadId'], state['runId'], 'message', state['threadId'],
                     kind='status', text=f'标题：{state["title"]}' + (f' · 目标：{state["goal"]}' if state['goal'] else ''))
-        _atomic_write(state_file, state)
+        atomic_write_json(state_file, state)
         return {'ok': True, 'runId': state['runId'], 'title': state['title'], 'goal': state['goal']}
 
 
@@ -170,7 +165,7 @@ def cmd_models(args):
             changed = True
         if changed:
             state['updatedAt'] = now()
-            _atomic_write(state_file, state)
+            atomic_write_json(state_file, state)
         available = state['models'] if args.all else (state['suggestedModels'] or state['models'])
         return {'ok': True, 'models': available, 'allModels': state['models'],
                 'defaultModel': state.get('defaultModel', '')}
@@ -314,7 +309,7 @@ def cmd_add(args):
                 state['members'].pop(m_name, None)
             raise
         state['updatedAt'] = now()
-        _atomic_write(state_file, state)
+        atomic_write_json(state_file, state)
         return {'ok': True, 'runId': state['runId'], 'added': added}
 
 
@@ -427,7 +422,7 @@ def cmd_from_plan(args):
             raise
 
         state['updatedAt'] = now()
-        _atomic_write(state_file, state)
+        atomic_write_json(state_file, state)
         return {
             'ok': True,
             'runId': state['runId'],
@@ -498,7 +493,7 @@ def cmd_set_status(args):
         state['updatedAt'] = stamp
         _emit_event(ev_file, state['threadId'], state['runId'], 'status', args.name,
                     status=args.status, task=(args.task or '')[:150])
-        _atomic_write(state_file, state)
+        atomic_write_json(state_file, state)
         return {'ok': True, 'name': args.name, 'status': args.status}
 
 
@@ -572,7 +567,7 @@ def cmd_post(args):
         _emit_event(ev_file, state['threadId'], state['runId'], 'message', sender_id,
                     to=targets, kind='message', text=text[:5000])
         state['updatedAt'] = stamp
-        _atomic_write(state_file, state)
+        atomic_write_json(state_file, state)
         return {'ok': True, 'from': sender, 'to': targets, 'attachments': attachments, 'wakeTargets': wake_targets}
 
 
@@ -606,7 +601,7 @@ def cmd_model(args):
             _append_board(board_file, {'at': stamp, 'kind': 'model', 'from': caller, 'target': 'coordinator',
                                        'previousModel': prev, 'model': args.to, 'reason': args.reason.strip()})
             state['updatedAt'] = stamp
-            _atomic_write(state_file, state)
+            atomic_write_json(state_file, state)
             return {'ok': True, 'target': 'coordinator', 'previousModel': prev, 'model': args.to,
                     'preservedConversation': True}
 
@@ -625,7 +620,7 @@ def cmd_model(args):
         _append_board(board_file, {'at': stamp, 'kind': 'model', 'from': caller, 'target': target,
                                    'previousModel': prev, 'model': args.to, 'reason': args.reason.strip()})
         state['updatedAt'] = stamp
-        _atomic_write(state_file, state)
+        atomic_write_json(state_file, state)
         return {'ok': True, 'target': target, 'previousModel': prev, 'model': args.to,
                 'preservedConversation': True}
 
@@ -662,7 +657,7 @@ def cmd_kill(args):
         _append_board(board_file, {'at': stamp, 'kind': 'kill', 'from': caller, 'target': args.name})
         _dismiss_dashboard_member(ws_root, state['threadId'], rec['path'])
         state['updatedAt'] = stamp
-        _atomic_write(state_file, state)
+        atomic_write_json(state_file, state)
         return {'ok': True, 'name': args.name, 'status': 'killed', 'workspace': cleanup,
                 'survivingHelpers': surviving_helpers}
 

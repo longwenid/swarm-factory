@@ -3,11 +3,6 @@
 import argparse
 import contextlib
 import datetime as dt
-try:
-    import fcntl
-except ImportError:  # Windows: emulate the single exclusive lock with msvcrt
-    fcntl = None
-    import msvcrt
 import hashlib
 import json
 import os
@@ -15,10 +10,22 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
-from collections import Counter
 
-NOFOLLOW = getattr(os, 'O_NOFOLLOW', 0)  # symlink-open guard; absent on Windows
+_SCRIPTS_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+from swarm_core import (  # noqa: E402
+    NOFOLLOW,
+    UsageCoverage,
+    atomic_file,
+    exclusive_file_lock,
+    merge_response,
+    response_entry,
+    tokens,
+)
+
 CHECKPOINT_STATES = ('intent', 'dispatched', 'settled', 'cleared')
 TASK_ID = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,95}')
 
@@ -72,19 +79,6 @@ def workspace_path(value):
     if not p.is_dir():
         raise ValueError('workspace must exist')
     return p.resolve()
-
-
-@contextlib.contextmanager
-def exclusive_file_lock(path):
-    fd = os.open(path, os.O_CREAT | os.O_RDWR | NOFOLLOW, 0o600)
-    try:
-        if fcntl is not None:
-            fcntl.flock(fd, fcntl.LOCK_EX)
-        else:  # Windows: byte-range lock; closing the fd releases it
-            msvcrt.locking(fd, msvcrt.LK_LOCK, 1)
-        yield
-    finally:
-        os.close(fd)
 
 
 class Batch:
@@ -642,18 +636,6 @@ def write_identical_or_new(path, data):
         raise ValueError('existing batch record differs: ' + path.name)
 
 
-def atomic_file(target, data):
-    fd, name = tempfile.mkstemp(prefix='.prepare-', dir=target.parent)
-    try:
-        with os.fdopen(fd, 'wb') as stream:
-            stream.write(data)
-            stream.flush()
-            os.fsync(stream.fileno())
-        os.link(name, target)  # exclusive publication, never replace existing state
-    finally:
-        os.unlink(name)
-
-
 def plain(text):
     lines = []
     for line in text.replace('\r\n', '\n').replace('\r', '\n').splitlines():
@@ -673,71 +655,6 @@ def instant(value):
     if result.tzinfo is None:
         raise ValueError('usage boundaries/timestamps need timezone')
     return result
-
-
-def tokens(value):
-    if not isinstance(value, dict):
-        raise ValueError('per-response usage missing; snapshots cannot be aggregated')
-    names = ('input_tokens', 'cached_input_tokens', 'output_tokens', 'reasoning_output_tokens')
-    counts = [value.get(n) for n in names]
-    if any(type(n) is not int or n < 0 for n in counts):
-        raise ValueError('usage counts missing or invalid')
-    inp, cache, out, reasoning = counts
-    if cache > inp or reasoning > out or value.get('total_tokens', inp + out) != inp + out:
-        raise ValueError('inconsistent per-response usage')
-    return {'input': inp, 'cache': cache, 'noncache': inp - cache, 'output': out,
-            'reasoning': reasoning, 'total': inp + out}
-
-
-def response_entry(payload):
-    rid = payload.get('response_id')
-    if not isinstance(rid, str) or not rid.strip():
-        raise ValueError('unreliable usage: authority response_id missing')
-    primary = payload.get('usage')
-    counts = tokens(primary if primary is not None else payload.get('last_token_usage'))
-    return rid, (counts, int(primary is not None))
-
-
-def merge_response(responses, rid, entry):
-    previous = responses.get(rid)
-    if previous and previous[1] == entry[1] and previous[0] != entry[0]:
-        raise ValueError('unreliable usage: conflicting duplicate response_id')
-    if previous is None or entry[1] > previous[1]:
-        responses[rid] = entry
-        return True
-    return False
-
-
-class UsageCoverage:
-    """Compare observed mirror activity to response signatures without adding mirrors to usage."""
-    def __init__(self):
-        self.mirrors = Counter()
-        self.previous_total = None
-        self.before = None
-
-    @staticmethod
-    def signature(raw):
-        if not isinstance(raw, dict) or 'input_tokens' not in raw or 'output_tokens' not in raw:
-            return None
-        return (raw['input_tokens'], raw.get('cached_input_tokens', 0), raw['output_tokens'])
-
-    def snapshot(self, info, in_window):
-        total = info.get('total_token_usage')
-        if isinstance(total, dict) and total != self.previous_total:
-            self.previous_total = total
-            key = self.signature(info.get('last_token_usage'))
-            if in_window and key != (0, 0, 0):
-                self.mirrors[key] += 1
-
-    def status(self, entries):
-        available = Counter((v['input'], v['cache'], v['output']) for v, _ in entries.values())
-        if self.before is not None:
-            available[self.before] += 1
-        # Mirrors without a last-usage signature cannot establish a response ID.
-        missing = any(key is not None and count > available[key] for key, count in self.mirrors.items())
-        if missing or sum(self.mirrors.values()) > sum(available.values()):
-            return 'partial' if entries else 'snapshot_only'
-        return 'responses' if entries else 'no_activity'
 
 
 def usage(logs, since, until):

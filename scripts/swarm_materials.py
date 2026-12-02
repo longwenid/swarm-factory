@@ -26,18 +26,30 @@ from contextlib import contextmanager
 from itertools import islice
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from swarm_batch import exclusive_file_lock  # noqa: E402
-from swarm_plan import (DEFAULT_PLAN, MATERIALS_DIR, line_count, load, material_index_name, parse_read, read_mode,
-                        run_key, task_filename)  # noqa: E402
+_SCRIPTS_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+from adapters.profiles import HOST_AGENT_DIRS  # noqa: E402
+from swarm_core import (  # noqa: E402
+    DEFAULT_PLAN,
+    MATERIALS_DIR,
+    exclusive_file_lock,
+    line_count,
+    load_json as load,
+    material_index_name,
+    parse_read,
+    read_mode,
+    run_key,
+    task_filename,
+)
 
 HEADING = re.compile(r'^(#{1,6})\s+(.*)$')
 TEXT_SUFFIXES = {'.md', '.txt', '.json', '.py', '.js', '.ts', '.mjs', '.cjs', '.jsx', '.tsx', '.html', '.css',
                  '.yaml', '.yml', '.csv', '.toml', '.ini', '.cfg', '.xml', '.sql', '.sh', '.java', '.kt', '.kts',
                  '.swift', '.m', '.mm', '.go', '.rs', '.c', '.cc', '.cpp', '.cxx', '.h', '.hh', '.hpp', '.hxx',
                  '.gradle', '.groovy', '.cmake', '.rb', '.properties', '.proto', '.ets'}
-SKIP_DIRS = {'.git', 'node_modules', '__pycache__', '.zcode', '.gradle', '.build', '.cxx', '.venv', '.next',
-             'build', 'dist', 'out', 'target', 'DerivedData', 'cmake-build-debug', 'cmake-build-release'}
+SKIP_DIRS = {'.git', 'node_modules', '__pycache__', '.gradle', '.build', '.cxx', '.venv', '.next',
+             'build', 'dist', 'out', 'target', 'DerivedData', 'cmake-build-debug', 'cmake-build-release'} | set(HOST_AGENT_DIRS)
 
 
 def resolve(path, workspace):

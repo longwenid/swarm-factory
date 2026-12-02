@@ -1,11 +1,6 @@
 #!/usr/bin/env python3
 """Local, append-only Swarm handoff board. Queuing never implies agent wake-up."""
 import argparse
-try:
-    import fcntl
-except ImportError:  # Windows: emulate the exclusive bus lock with msvcrt
-    fcntl = None
-    import msvcrt
 import hashlib
 import json
 import math
@@ -21,6 +16,11 @@ from contextlib import contextmanager
 from collections import deque
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+_SCRIPTS_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+from swarm_core import NOFOLLOW, atomic_write_json, exclusive_file_lock  # noqa: E402
 
 MAX_TEXT = 8000
 MAX_FILE = 5 * 1024 * 1024
@@ -170,30 +170,11 @@ class Bus:
 
     @contextmanager
     def _lock(self, name='bus.lock'):
-        fd = os.open(self.root / name, os.O_CREAT | os.O_RDWR | NOFOLLOW, 0o600)
-        try:
-            if fcntl is not None:
-                fcntl.flock(fd, fcntl.LOCK_EX)
-            else:  # Windows: byte-range lock; closing the fd releases it
-                msvcrt.locking(fd, msvcrt.LK_LOCK, 1)
+        with exclusive_file_lock(self.root / name):
             yield
-        finally:
-            if fcntl is not None:
-                fcntl.flock(fd, fcntl.LOCK_UN)
-            os.close(fd)
 
     def _atomic(self, path, value):
-        temp = path.with_name('.' + path.name + '-' + uuid.uuid4().hex)
-        try:
-            with temp.open('x', encoding='utf-8') as stream:
-                os.chmod(temp, 0o600)
-                json.dump(value, stream, ensure_ascii=False, separators=(',', ':'))
-                stream.write('\n')
-                stream.flush()
-                os.fsync(stream.fileno())
-            os.replace(temp, path)
-        finally:
-            temp.unlink(missing_ok=True)
+        atomic_write_json(path, value, compact=True, mode=0o600)
 
     def _read_json(self, path):
         if not path.resolve(strict=True).is_relative_to(self.root.resolve()):

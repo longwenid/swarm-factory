@@ -9,11 +9,11 @@ Swarm HQ 是本机只读像素工厂可视化看板，默认消费项目工作�
 在项目根目录按需求执行：
 
 ```sh
-# 1. 标准统一启动（默认事件流 + 自动选空闲端口）
-python3 "<技能目录>/scripts/swarm_board.py" start --source events --thread-id "<根成员ID>"
+# 1. 标准统一启动（默认 --source auto 自动走事件流 + 自动选空闲端口）
+python3 "<技能目录>/scripts/swarm_board.py" start --thread-id "<根成员ID>"
 
 # 2. 带静态计划拓扑启动（同时校验并登记阶段车间与成员位置）
-python3 "<技能目录>/scripts/swarm_board.py" start --source events --thread-id "<根成员ID>" --plan work/swarm/plan.json
+python3 "<技能目录>/scripts/swarm_board.py" start --thread-id "<根成员ID>" --plan work/swarm/plan.json
 
 # 3. 停止本工作区正在运行的看板服务
 python3 "<技能目录>/scripts/swarm_board.py" stop

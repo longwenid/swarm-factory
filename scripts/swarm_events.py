@@ -18,7 +18,12 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-STATUSES = ('working', 'waiting', 'completed', 'stopped', 'killed', 'error')
+_SCRIPTS_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+
+from swarm_core import EVENT_STATUSES as STATUSES, exclusive_file_lock  # noqa: E402
+
 USAGE_SOURCES = ('provider', 'estimate')
 KINDS = ('message', 'assignment', 'result', 'tool', 'status')
 MAX_TEXT = 5000
@@ -60,8 +65,6 @@ def build(args):
 
 
 def append(path, row):
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from swarm_batch import exclusive_file_lock
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     line = json.dumps(row, ensure_ascii=False, separators=(',', ':')) + '\n'

@@ -4,7 +4,7 @@ English · [简体中文](README.md)
 
 A **host-agnostic, unified** orchestration skill for coordinating subagents with clear ownership, isolated workspaces, and independent verification. Its core workflow depends only on five portable capabilities (spawn, wait, message, isolated context, shared files) over a single event feed (`events.jsonl`) and control plane (`swarm_ctl.py`), working across Antigravity, Claude Code, Codex, ZCode, and custom agent frameworks. **Swarm HQ** is the companion local 3D pixel-art dashboard.
 
-**Current release · 2.0.0 · 2026-12-02.** Unified host-agnostic orchestration architecture: `/swarm`-aligned workspace isolation (`inherit`/`share`/`branch`), control-plane plan wave bridging (`from-plan`), live model switching (`model`), verifier anti-fork guard, SSOT doc layering, and bilingual architecture flowcharts. [Release notes](docs/releases/v2.0.0.md) · [Changelog](CHANGELOG.md)
+**Current release · 2.1.0 · 2026-12-02.** Completed 4-layer acyclic DAG code decoupling: extracted `swarm_core.py` infrastructure, eliminated reverse/cyclic domain dependencies, split the dashboard into `scripts/adapters/` plugins defaulting to `--source auto`, and added AST architecture guardrails. [Release notes](docs/releases/v2.1.0.md) · [Changelog](CHANGELOG.md)
 
 ## Install and use
 
@@ -79,8 +79,8 @@ See [Skill instructions](SKILL.md) · [Task planning methodology](references/tas
 Swarm HQ places the control room first and maps each workflow stage to a pixel workshop, displaying the member tree, runtime state, `@mention` board, token accounting, and workstation reuse:
 
 ```sh
-# Start the dashboard from the target workspace (unified event feed by default)
-python3 <skill-dir>/scripts/swarm_board.py start --source events --thread-id "<ROOT_ID>" [--plan work/swarm/plan.json]
+# Start the dashboard from the target workspace (auto-detects host; universal hosts use events by default)
+python3 <skill-dir>/scripts/swarm_board.py start --thread-id "<ROOT_ID>" [--plan work/swarm/plan.json]
 # Stop the running workspace dashboard service
 python3 <skill-dir>/scripts/swarm_board.py stop
 ```

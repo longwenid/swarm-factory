@@ -2,7 +2,7 @@
 name: swarm
 description: 让任何大模型或 agent 宿主用子 agent 分工并行、共享进度和独立复核。用户调用 swarm、要求 swarm 模式、蜂群协作，或要求打开 swarm 看板时使用。
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Swarm
@@ -13,13 +13,13 @@ metadata:
 
 ## 1. 启动看板与接入事件流
 
-在目标工作区按需执行一条命令。默认统一通过事件流接入看板；已有特定宿主兼容性要求时见[可选宿主兼容附录](references/host-adapters.md#可选宿主兼容附录)。
+在目标工作区按需执行一条命令。默认统一使用 `--source auto`（通用宿主自动走 `events` 事件流，无需手动加参；仅明确需要时可指定 `--source events|codex`），已有特定宿主兼容性要求时见[可选宿主兼容附录](references/host-adapters.md#可选宿主兼容附录)。
 
 ```sh
-# 通用启动（自动使用事件流与默认 runId）
-python3 "<skill-dir>/scripts/swarm_board.py" start --source events --thread-id "<根成员ID>"
+# 通用启动（默认 --source auto，自动走事件流与默认 root/runId）
+python3 "<skill-dir>/scripts/swarm_board.py" start --thread-id "<根成员ID>"
 # 若采用静态计划（模式 B），直接登记阶段与成员拓扑
-python3 "<skill-dir>/scripts/swarm_board.py" start --source events --thread-id "<根成员ID>" --plan work/swarm/plan.json
+python3 "<skill-dir>/scripts/swarm_board.py" start --thread-id "<根成员ID>" --plan work/swarm/plan.json
 # 关闭本工作区当前看板服务
 python3 "<skill-dir>/scripts/swarm_board.py" stop
 ```

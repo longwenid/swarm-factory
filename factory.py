@@ -16,7 +16,7 @@ def main():
     parser.add_argument('command', choices=['serve', 'check'])
     parser.add_argument('--port', type=int, default=54267)
     parser.add_argument('--thread-id', help='主会话 ID（codex 来源）或根成员 ID（events 来源，默认 root）；缺省使用本地配置或自动发现')
-    parser.add_argument('--source', choices=['codex', 'events'], default='codex', help='进度来源：Codex 会话日志或宿主无关的事件流')
+    parser.add_argument('--source', choices=['auto', 'events', 'codex'], default='auto', help='进度来源：auto（默认自动判定，普通宿主走 events）| events | codex')
     parser.add_argument('--since', help='可选 ISO 时间；缺省使用对应本地聊天配置')
     args = parser.parse_args()
     if args.command == 'check':
@@ -43,7 +43,7 @@ def main():
         command += ['--thread-id', thread_id]
     if since:
         command += ['--since', since]
-    if args.source != 'codex':
+    if args.source != 'auto':
         command += ['--source', args.source]
     return subprocess.call(command, cwd=ROOT)
 

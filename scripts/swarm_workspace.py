@@ -12,10 +12,11 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from swarm_batch import exclusive_file_lock  # noqa: E402
+_SCRIPTS_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+from swarm_core import WORKSPACE_MODES, exclusive_file_lock  # noqa: E402
 
-WORKSPACE_MODES = ('inherit', 'share', 'branch')
 MEMBER_NAME = re.compile(r'^[a-z0-9][a-z0-9_-]{0,23}$')
 RESERVED_NAMES = frozenset({'all', 'coordinator'})
 

@@ -12,6 +12,7 @@
 !/assets/vendor/
 !/docs/images/
 !/docs/releases/
+!/scripts/adapters/
 !/assets/vendor/three/
 !/assets/vendor/three/addons/
 !/assets/vendor/three/addons/controls/
@@ -119,8 +120,17 @@
 !/docs/releases/v1.7.9.md
 !/docs/releases/v1.8.0.md
 !/docs/releases/v2.0.0.md
+!/docs/releases/v2.1.0.md
 !/scripts/swarm_workspace.py
 !/scripts/swarm_ctl.py
 !/references/swarm-runtime.md
 !/tests/test_swarm_workspace.py
 !/tests/test_swarm_ctl.py
+!/scripts/swarm_core.py
+!/scripts/adapters/__init__.py
+!/scripts/adapters/board_base.py
+!/scripts/adapters/codex_source.py
+!/scripts/adapters/events_source.py
+!/scripts/adapters/profiles.py
+!/scripts/adapters/zcode_usage.py
+!/tests/test_architecture.py

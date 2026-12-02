@@ -41,9 +41,9 @@ python3 tools/package_release.py
 python3 tools/package_release.py --source
 ```
 
-The first command creates `dist/swarm-factory-<version>.zip` with a SHA-256 checksum and per-file manifest. The second creates `dist/swarm-factory-<version>-github-source.zip` from the same release allowlist. `<version>` is the content of the `VERSION` file (currently 2.0.0). Keep previous release artifacts.
+The first command creates `dist/swarm-factory-<version>.zip` with a SHA-256 checksum and per-file manifest. The second creates `dist/swarm-factory-<version>-github-source.zip` from the same release allowlist. `<version>` is the content of the `VERSION` file (currently 2.1.0). Keep previous release artifacts.
 
-第一条命令生成 `dist/swarm-factory-<version>.zip`、SHA-256 校验值和逐文件清单。第二条命令按同一白名单生成 GitHub 源码交接包 `dist/swarm-factory-<version>-github-source.zip`。`<version>` 取自 `VERSION` 文件（当前为 2.0.0）。保留旧版本产物。
+第一条命令生成 `dist/swarm-factory-<version>.zip`、SHA-256 校验值和逐文件清单。第二条命令按同一白名单生成 GitHub 源码交接包 `dist/swarm-factory-<version>-github-source.zip`。`<version>` 取自 `VERSION` 文件（当前为 2.1.0）。保留旧版本产物。
 
 ### Prepare a Ferry release / 准备 Ferry 发布
 
@@ -122,6 +122,6 @@ git tag -a v<version> -m "Swarm Factory <version>"
 git push origin v<version>
 ```
 
-Create a GitHub Release from `v<version>` titled **Swarm Factory v<version>**. Use the bilingual release notes for the description. GitHub source downloads represent the tagged commit. The local ZIP files above are separately packaged artifacts. [Release notes](docs/releases/v2.0.0.md)
+Create a GitHub Release from `v<version>` titled **Swarm Factory v<version>**. Use the bilingual release notes for the description. GitHub source downloads represent the tagged commit. The local ZIP files above are separately packaged artifacts. [Release notes](docs/releases/v2.1.0.md)
 
-基于 `v<version>` 创建 GitHub Release，标题使用 **Swarm Factory v<version>**，正文使用对应版本 `docs/releases/v<version>.md` 的双语发布说明。GitHub 的源码下载对应打标签的提交，本地 ZIP 由上述打包命令生成。[当前版本发布说明](docs/releases/v2.0.0.md)
+基于 `v<version>` 创建 GitHub Release，标题使用 **Swarm Factory v<version>**，正文使用对应版本 `docs/releases/v<version>.md` 的双语发布说明。GitHub 的源码下载对应打标签的提交，本地 ZIP 由上述打包命令生成。[当前版本发布说明](docs/releases/v2.1.0.md)
