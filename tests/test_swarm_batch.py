@@ -7,7 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 PROJECT = Path(__file__).resolve().parents[1]
 module_spec = importlib.util.spec_from_file_location('swarm_batch', PROJECT / 'scripts/swarm_batch.py')
@@ -124,6 +124,64 @@ class BatchTests(unittest.TestCase):
         task = self.batch_cli('status', '--brief')['tasks'][0]
         self.assertEqual((task['next_action'], task['agent_id']), ('check_native', 'author-native'))
         self.assertEqual(native_dispatches, ['author-native'])
+
+    def test_review_dispatch_rejects_binding_path_before_starting_host_process(self):
+        checked = self.helper.check(save_binding=True)
+        binding = checked['binding_id']
+        self.helper.checkpoint('review', 1, 'parent', 'intent', binding_id=binding)
+        log = self.root / 'native-requests.jsonl'
+        adapter = self.root / 'host.py'
+        adapter.write_text("import sys\nwith open(sys.argv[1], 'a') as f: f.write(sys.stdin.read())\n")
+        cli = [sys.executable, str(PROJECT / 'factory.py'), 'batch', 'dispatch-review',
+               '--workspace', str(self.root), '--run-dir', 'work/batch', '--task-id', 'review',
+               '--attempt', '1', '--member', 'reader', '--parent-id', 'parent', '--binding-id']
+
+        def dispatch(value):
+            return subprocess.run([*cli, value, '--', sys.executable, str(adapter), str(log)],
+                                  capture_output=True, text=True, timeout=15)
+
+        for wrong in (checked['binding_path'], f'review-bindings/{binding}.json', '', '0' * 64):
+            with self.subTest(wrong=wrong):
+                result = dispatch(wrong)
+                self.assertEqual(result.returncode, 2)
+                self.assertFalse(json.loads(result.stdout)['ok'])
+                self.assertFalse(log.exists())
+                self.assertFalse((self.run / 'review-requests').exists())
+        launch = dispatch(binding)
+        self.assertEqual(launch.returncode, 0, launch.stdout)
+        observed = log.read_bytes()
+        self.assertEqual(json.loads(observed), {'role':'reviewer', 'task':'review', 'attempt':1,
+                                               'member':'reader', 'binding':binding})
+        self.assertNotEqual(dispatch(binding).returncode, 0)
+        self.assertEqual(log.read_bytes(), observed)
+
+    def test_review_dispatch_requires_live_independent_intent_and_reconciles_timeout(self):
+        h = self.helper
+        binding = h.review_input()['binding_id']
+        host = Mock(side_effect=TimeoutError('lost native response'))
+
+        def dispatch(member='reader', parent='parent', attempt=1, fork=None):
+            return h.dispatch_review('review', attempt, parent, member, binding, host, fork=fork)
+
+        with self.assertRaises(ValueError):
+            dispatch()
+        h.checkpoint('review', 1, 'parent', 'intent', binding_id=binding)
+        for args in ({'member':'author-a'}, {'member':'parent'}, {'parent':'other'},
+                     {'attempt':2}, {'fork':'parent-context'}):
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                dispatch(**args)
+        original = self.artifact.read_bytes()
+        self.artifact.write_bytes(original + b'changed')
+        with self.assertRaisesRegex(ValueError, 'current saved'):
+            dispatch()
+        self.artifact.write_bytes(original)
+        host.assert_not_called()
+        with self.assertRaises(TimeoutError):
+            dispatch()
+        with self.assertRaisesRegex(ValueError, 'reconcile'):
+            dispatch()
+        self.assertEqual(host.call_count, 1)
+        self.assertEqual(h.status()['tasks'][0]['next_action'], 'verify_native')
 
     def test_settled_checkpoint_is_reused_only_with_matching_evidence(self):
         checkpoint = ['--task-id', 'write-story', '--attempt', '1', '--parent-id', 'root-native']
