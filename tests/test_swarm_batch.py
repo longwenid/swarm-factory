@@ -361,6 +361,40 @@ class BatchTests(unittest.TestCase):
                 self.batch_cli('status', '--brief', exit_code=2)
                 target.write_bytes(original)
 
+    def test_sealed_handoff_cites_each_current_review_delivery_on_issue_and_reread(self):
+        h = self.helper
+        jobs = self.recovery_fixture()
+        audit = jobs['audit', 2]
+        binding = h.review_input()['binding_id']
+        # One member signs two approvals. Each signature must lead to its own host job.
+        task = 'second-opinion'
+        approval = 'approvals/second.json'
+        h.checkpoint(task, 1, 'parent', 'intent', binding_id=binding)
+        h.checkpoint(task, 1, 'parent', 'dispatched', agent_id='reader')
+        h.approve(binding, 'reader', self.spec['required_checks'], 'approvals/report-2.json', approval)
+        h.checkpoint(task, 1, 'parent', 'settled', evidence=approval)
+        second = {**audit, 'task': task, 'attempt': 1, 'native_ref': 'host/export#/83',
+                  'evidence': approval, 'evidence_sha256': batch.digest((self.run / approval).read_bytes())}
+        for job in (second, jobs['story', 2], audit):
+            h.record_delivery(batch.encoded(job))
+        args = ['seal', '--approval', approval, '--approval', audit['evidence']]
+        self.assertNotIn('handoff', self.batch_cli(*args))
+        self.assertNotIn('handoff', self.batch_cli('status', '--brief'))
+        handoff = self.batch_cli(*args, '--receipt')['handoff']
+        self.assertEqual(self.batch_cli('status', '--brief')['handoff'], handoff)
+        self.assertEqual(self.batch_cli(*args, '--receipt')['handoff'], handoff)
+        for job in (second, audit):
+            line, = [line for line in handoff.splitlines() if job['native_ref'] in line]
+            key = f"{job['task']}.{job['attempt']}"
+            self.assertIn(f"sealed/files/recovery/host-deliveries/{key}.json", line)
+            self.assertIn(f"checkpoints/{key}.intent.json", line)
+            self.assertIn('sealed/files/evidence/' + job['evidence'], line)
+        self.assertNotIn(jobs['story', 2]['native_ref'], handoff)
+        self.assertNotIn(jobs['audit', 1]['native_ref'], handoff)
+        copy = self.run / f'sealed/files/recovery/host-deliveries/{task}.1.json'
+        copy.write_bytes(copy.read_bytes() + b' ')
+        self.assertNotIn('handoff', self.batch_cli('status', '--brief', exit_code=2))
+
     def test_recovery_receipt_rejects_wrong_delivery_before_publishing(self):
         records = self.recovery_fixture()
         self.helper.record_delivery(batch.encoded(records[('story', 2)]))
@@ -386,7 +420,9 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(self.batch_cli('status', '--brief')['status'], 'receipt_pending')
         self.assertTrue(self.batch_cli('seal', '--receipt', '--approval', approvals[0])['idempotent'])
         self.assertEqual((self.run / 'closeout.json').read_bytes(), batch.encoded(closeout))
-        self.assertEqual(self.batch_cli('status', '--brief')['next_action'], 'reuse')
+        status = self.batch_cli('status', '--brief')
+        self.assertEqual(status['next_action'], 'reuse')
+        self.assertNotIn('handoff', status)
 
     def test_status_recovers_seal_when_closeout_write_was_interrupted(self):
         self.approve()
