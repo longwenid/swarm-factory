@@ -1,0 +1,909 @@
+source	line	start_col	end_col	class	implementation_or_decision
+PUBLISHING.md	21	1	179	D	tools/package_release.py; tests/test_release_package.py; .github/workflows/check.yml
+PUBLISHING.md	23	1	22	D	tools/package_release.py; tests/test_release_package.py; .github/workflows/check.yml
+PUBLISHING.md	23	23	37	D	tools/package_release.py; tests/test_release_package.py; .github/workflows/check.yml
+PUBLISHING.md	23	38	70	D	tools/package_release.py; tests/test_release_package.py; .github/workflows/check.yml
+PUBLISHING.md	23	71	94	D	tools/package_release.py; tests/test_release_package.py; .github/workflows/check.yml
+PUBLISHING.md	26	1	28	D	tools/package_release.py; tests/test_release_package.py; .github/workflows/check.yml
+PUBLISHING.md	27	1	24	D	tools/package_release.py; tests/test_release_package.py; .github/workflows/check.yml
+PUBLISHING.md	28	1	40	D	tools/package_release.py; tests/test_release_package.py; .github/workflows/check.yml
+PUBLISHING.md	29	1	52	D	tools/package_release.py; tests/test_release_package.py; .github/workflows/check.yml
+PUBLISHING.md	30	1	28	D	tools/package_release.py; tests/test_release_package.py; .github/workflows/check.yml
+PUBLISHING.md	33	1	423	D	tools/package_release.py; tests/test_release_package.py; .github/workflows/check.yml
+PUBLISHING.md	35	1	39	D	tools/package_release.py; tests/test_release_package.py; .github/workflows/check.yml
+PUBLISHING.md	35	40	63	D	tools/package_release.py; tests/test_release_package.py; .github/workflows/check.yml
+PUBLISHING.md	35	64	80	D	tools/package_release.py; tests/test_release_package.py; .github/workflows/check.yml
+PUBLISHING.md	35	81	118	D	tools/package_release.py; tests/test_release_package.py; .github/workflows/check.yml
+README.en.md	32	1	66	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.en.md	34	1	175	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.en.md	35	1	129	J	宿主或责任人判断；按预登记结果裁剪
+README.en.md	36	1	147	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.en.md	37	1	220	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.en.md	39	1	147	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.en.md	44	1	12	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.en.md	45	1	162	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.en.md	47	1	113	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.en.md	48	1	92	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.en.md	49	1	41	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.en.md	51	1	98	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.en.md	52	1	80	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.en.md	53	1	103	E	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.en.md	54	1	67	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.en.md	56	1	42	J	宿主或责任人判断；按预登记结果裁剪
+README.en.md	57	1	71	E	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.en.md	58	1	74	E	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.en.md	60	1	115	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.en.md	61	1	17	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.en.md	62	1	117	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.en.md	63	1	59	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.en.md	68	1	84	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.en.md	70	1	342	J	宿主或责任人判断；按预登记结果裁剪
+README.en.md	71	1	166	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.en.md	72	1	230	J	宿主或责任人判断；按预登记结果裁剪
+README.en.md	73	1	221	E	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.en.md	75	1	149	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.en.md	88	1	140	J	宿主或责任人判断；按预登记结果裁剪
+README.en.md	103	1	98	E	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.en.md	106	1	28	E	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.en.md	107	1	24	E	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.en.md	108	1	40	E	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.en.md	109	1	52	E	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.en.md	110	1	28	E	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.md	32	1	31	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.md	34	1	130	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.md	35	1	74	J	宿主或责任人判断；按预登记结果裁剪
+README.md	36	1	104	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.md	37	1	144	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.md	39	1	112	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.md	44	1	12	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.md	45	1	121	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.md	47	1	92	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.md	48	1	79	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.md	49	1	34	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.md	51	1	84	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.md	52	1	68	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.md	53	1	72	E	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.md	54	1	64	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.md	56	1	29	J	宿主或责任人判断；按预登记结果裁剪
+README.md	57	1	60	E	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.md	58	1	63	E	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.md	60	1	102	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.md	61	1	17	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.md	62	1	81	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.md	63	1	48	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.md	68	1	45	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.md	70	1	13	J	宿主或责任人判断；按预登记结果裁剪
+README.md	70	14	100	J	宿主或责任人判断；按预登记结果裁剪
+README.md	70	101	182	J	宿主或责任人判断；按预登记结果裁剪
+README.md	71	1	13	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.md	71	14	91	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.md	72	1	13	J	宿主或责任人判断；按预登记结果裁剪
+README.md	72	14	37	J	宿主或责任人判断；按预登记结果裁剪
+README.md	72	38	107	J	宿主或责任人判断；按预登记结果裁剪
+README.md	73	1	21	E	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.md	73	22	118	E	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.md	75	1	108	D	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.md	88	1	34	J	宿主或责任人判断；按预登记结果裁剪
+README.md	88	35	67	J	宿主或责任人判断；按预登记结果裁剪
+README.md	103	1	49	E	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.md	106	1	28	E	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.md	107	1	24	E	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.md	108	1	40	E	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.md	109	1	52	E	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+README.md	110	1	28	E	scripts/swarm_ctl.py; scripts/swarm_plan.py; tests/test_architecture.py
+SKILL.md	2	1	11	interface	宿主发现、版本或角色注册字段
+SKILL.md	3	1	53	interface	宿主发现、版本或角色注册字段
+SKILL.md	3	54	99	interface	宿主发现、版本或角色注册字段
+SKILL.md	4	1	9	interface	宿主发现、版本或角色注册字段
+SKILL.md	5	1	18	interface	宿主发现、版本或角色注册字段
+SKILL.md	10	1	38	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	10	39	215	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	10	216	260	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	12	1	63	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	16	1	15	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	16	16	66	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	16	67	163	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	19	1	45	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	20	1	72	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	21	1	27	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	22	1	100	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	23	1	14	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	24	1	49	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	27	1	45	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	27	46	58	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	27	59	83	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	27	84	105	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	27	106	149	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	31	1	33	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	33	1	157	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	34	1	83	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	35	1	140	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	36	1	48	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	37	1	241	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	41	1	60	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	41	61	82	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	42	1	73	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	42	74	129	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	43	1	57	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	43	58	94	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	44	1	43	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	44	44	94	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	44	95	162	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	48	1	16	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	48	17	61	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	48	62	99	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	48	100	204	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	48	205	254	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	49	1	13	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	49	14	35	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	49	36	91	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	49	92	119	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	49	120	136	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	50	1	15	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	50	16	50	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	50	51	67	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	50	68	154	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	50	155	205	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	51	1	16	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	51	17	84	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	51	85	151	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	52	1	101	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	53	1	96	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	54	1	18	E	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	54	19	176	E	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	54	177	226	E	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	56	1	12	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	56	13	27	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	56	28	84	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	60	1	14	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	60	15	70	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	61	1	14	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	61	15	28	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	61	29	68	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	61	69	86	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	62	1	16	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	62	17	145	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	62	146	149	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	63	1	53	E	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	64	1	134	E	scripts/swarm_plan.py verify --require-reports；旧 verify 默认仅检查运行态
+SKILL.md	65	1	35	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	69	1	20	J	宿主或责任人判断；按预登记结果裁剪
+SKILL.md	71	1	11	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	73	1	95	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	74	1	61	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	75	1	93	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	76	1	78	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	77	1	60	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	78	1	58	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	79	1	67	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	80	1	65	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	81	1	71	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	82	1	72	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	83	1	108	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	84	1	99	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	85	1	52	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+SKILL.md	86	1	107	D	scripts/swarm_plan.py; scripts/swarm_ctl.py; scripts/swarm_board.py
+agents/openai.yaml	1	1	10	interface	宿主发现、版本或角色注册字段
+agents/openai.yaml	2	1	23	interface	宿主发现、版本或角色注册字段
+agents/openai.yaml	3	1	57	interface	宿主发现、版本或角色注册字段
+agents/openai.yaml	4	1	55	J	默认提示仅留下调用；附加角色指令按空根结果删除
+agents/openai.yaml	4	56	56	J	默认提示仅留下调用；附加角色指令按空根结果删除
+agents/zcode/swarm-executor.md	2	1	20	interface	宿主发现、版本或角色注册字段
+agents/zcode/swarm-executor.md	3	1	46	interface	宿主发现、版本或角色注册字段
+agents/zcode/swarm-executor.md	3	47	90	interface	宿主发现、版本或角色注册字段
+agents/zcode/swarm-executor.md	3	91	106	interface	宿主发现、版本或角色注册字段
+agents/zcode/swarm-executor.md	3	107	107	interface	宿主发现、版本或角色注册字段
+agents/zcode/swarm-executor.md	4	1	64	interface	宿主发现、版本或角色注册字段
+agents/zcode/swarm-executor.md	9	1	19	J	宿主或责任人判断；按预登记结果裁剪
+agents/zcode/swarm-executor.md	9	20	52	J	宿主或责任人判断；按预登记结果裁剪
+agents/zcode/swarm-executor.md	9	53	80	J	宿主或责任人判断；按预登记结果裁剪
+agents/zcode/swarm-executor.md	11	1	31	J	宿主或责任人判断；按预登记结果裁剪
+agents/zcode/swarm-executor.md	11	32	63	J	宿主或责任人判断；按预登记结果裁剪
+agents/zcode/swarm-executor.md	11	64	90	J	宿主或责任人判断；按预登记结果裁剪
+agents/zcode/swarm-executor.md	12	1	22	J	宿主或责任人判断；按预登记结果裁剪
+agents/zcode/swarm-executor.md	12	23	87	J	宿主或责任人判断；按预登记结果裁剪
+agents/zcode/swarm-executor.md	12	88	145	J	宿主或责任人判断；按预登记结果裁剪
+agents/zcode/swarm-executor.md	13	1	32	J	宿主或责任人判断；按预登记结果裁剪
+agents/zcode/swarm-executor.md	13	33	60	J	宿主或责任人判断；按预登记结果裁剪
+agents/zcode/swarm-executor.md	14	1	21	J	宿主或责任人判断；按预登记结果裁剪
+agents/zcode/swarm-executor.md	14	22	40	J	宿主或责任人判断；按预登记结果裁剪
+agents/zcode/swarm-executor.md	15	1	50	J	宿主或责任人判断；按预登记结果裁剪
+agents/zcode/swarm-executor.md	15	51	68	J	宿主或责任人判断；按预登记结果裁剪
+agents/zcode/swarm-executor.md	16	1	44	J	宿主或责任人判断；按预登记结果裁剪
+agents/zcode/swarm-reviewer.md	2	1	20	interface	宿主发现、版本或角色注册字段
+agents/zcode/swarm-reviewer.md	3	1	63	interface	宿主发现、版本或角色注册字段
+agents/zcode/swarm-reviewer.md	3	64	107	interface	宿主发现、版本或角色注册字段
+agents/zcode/swarm-reviewer.md	3	108	108	interface	宿主发现、版本或角色注册字段
+agents/zcode/swarm-reviewer.md	4	1	58	interface	宿主发现、版本或角色注册字段
+agents/zcode/swarm-reviewer.md	9	1	35	J	宿主或责任人判断；按预登记结果裁剪
+agents/zcode/swarm-reviewer.md	9	36	59	J	宿主或责任人判断；按预登记结果裁剪
+agents/zcode/swarm-reviewer.md	9	60	88	J	宿主或责任人判断；按预登记结果裁剪
+agents/zcode/swarm-reviewer.md	11	1	31	J	宿主或责任人判断；按预登记结果裁剪
+agents/zcode/swarm-reviewer.md	12	1	53	J	宿主或责任人判断；按预登记结果裁剪
+agents/zcode/swarm-reviewer.md	13	1	32	J	宿主或责任人判断；按预登记结果裁剪
+agents/zcode/swarm-reviewer.md	13	33	60	J	宿主或责任人判断；按预登记结果裁剪
+agents/zcode/swarm-reviewer.md	14	1	22	J	宿主或责任人判断；按预登记结果裁剪
+agents/zcode/swarm-reviewer.md	14	23	41	J	宿主或责任人判断；按预登记结果裁剪
+agents/zcode/swarm-reviewer.md	15	1	42	J	宿主或责任人判断；按预登记结果裁剪
+agents/zcode/swarm-reviewer.md	15	43	60	J	宿主或责任人判断；按预登记结果裁剪
+agents/zcode/swarm-reviewer.md	16	1	57	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	3	1	30	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	3	31	62	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	5	1	55	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	9	1	33	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	11	1	72	E	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	12	1	60	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	15	1	169	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	16	1	202	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	17	1	201	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	18	1	102	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	21	1	10	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	21	11	12	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	23	1	16	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	24	1	63	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	24	64	79	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	25	1	43	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	26	1	40	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	27	1	64	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	29	1	12	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	29	13	44	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	29	45	225	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	29	226	253	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	29	254	315	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	29	316	344	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	29	345	374	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	29	375	392	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	31	1	7	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	31	8	52	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	31	53	63	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	31	64	93	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	31	94	109	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	33	1	17	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	35	1	27	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	35	28	68	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	35	69	134	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	35	135	146	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	35	147	148	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	36	1	45	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	36	46	58	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	36	59	60	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	37	1	45	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	37	46	60	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	37	61	76	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	37	77	78	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	38	1	31	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	38	32	55	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	38	56	57	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	39	1	30	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	39	31	48	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	39	49	50	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	40	1	34	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	40	35	64	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	40	65	66	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	42	1	15	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	42	16	52	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	43	1	32	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	44	1	25	E	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	48	1	18	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	48	19	84	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	48	85	132	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	51	1	295	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	54	1	14	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	54	15	16	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	56	1	35	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	57	1	84	E	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	57	85	106	E	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	58	1	47	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	58	48	74	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	59	1	83	E	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	59	84	123	E	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	60	1	9	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	60	10	43	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	60	44	79	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	62	1	29	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	62	30	84	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	64	1	55	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	64	56	70	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	65	1	18	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	65	19	51	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	66	1	35	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	66	36	46	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	67	1	70	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	67	71	102	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	67	103	216	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	67	217	264	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	67	265	301	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	68	1	42	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	71	1	180	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	74	1	35	E	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	74	36	57	E	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	76	1	7	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	76	8	9	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	78	1	72	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	79	1	40	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	80	1	33	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-review.md	81	1	89	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	82	1	51	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	82	52	62	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	82	63	93	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	84	1	20	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	88	1	74	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	90	1	7	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	90	8	9	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	92	1	51	E	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	92	52	94	E	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	93	1	41	E	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	95	1	7	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	95	8	110	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	95	111	143	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	97	1	7	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	97	8	85	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	97	86	134	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-review.md	99	1	23	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-scripts.md	3	1	39	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	3	40	75	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	5	1	67	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	9	1	75	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	11	1	32	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	12	1	27	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	12	28	66	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	13	1	48	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-scripts.md	15	1	104	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-scripts.md	15	105	137	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-scripts.md	18	1	125	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	19	1	93	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	20	1	125	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	21	1	135	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	26	1	24	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-scripts.md	29	1	132	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	32	1	54	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	32	55	92	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	32	93	106	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	32	107	125	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	32	126	144	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	32	145	164	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	36	1	35	E	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	37	1	28	E	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	37	29	43	E	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	38	1	37	E	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	40	1	13	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	43	1	178	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	46	1	20	E	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	46	21	44	E	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	46	45	56	E	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	46	57	85	E	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	48	1	12	E	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	48	13	56	E	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	50	1	14	E	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	50	15	35	E	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	52	1	9	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	52	10	11	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	54	1	37	E	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	55	1	16	E	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	56	1	21	E	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	57	1	71	E	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	57	72	91	E	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	57	92	141	E	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	61	1	12	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-scripts.md	61	13	38	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-scripts.md	64	1	114	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	67	1	46	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	67	47	63	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	68	1	17	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	68	18	53	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	69	1	21	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	69	22	34	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	69	35	64	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	69	65	142	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	70	1	23	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	71	1	13	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-scripts.md	71	14	52	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-scripts.md	71	53	70	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-scripts.md	73	1	19	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	73	20	42	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	75	1	34	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-scripts.md	76	1	24	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-scripts.md	77	1	106	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	77	107	172	D	scripts/swarm_batch.py; tests/test_swarm_batch.py
+references/batch-scripts.md	78	1	21	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-scripts.md	78	22	57	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-scripts.md	80	1	22	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-scripts.md	80	23	24	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-scripts.md	82	1	19	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-scripts.md	82	20	87	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-scripts.md	83	1	40	J	宿主或责任人判断；按预登记结果裁剪
+references/batch-scripts.md	84	1	28	J	宿主或责任人判断；按预登记结果裁剪
+references/bus-handoff.md	3	1	67	D	scripts/swarm_bus.py; tests/test_runtime_recovery.py
+references/bus-handoff.md	3	68	110	D	scripts/swarm_bus.py; tests/test_runtime_recovery.py
+references/bus-handoff.md	3	111	209	D	scripts/swarm_bus.py; tests/test_runtime_recovery.py
+references/bus-handoff.md	7	1	48	D	scripts/swarm_bus.py; tests/test_runtime_recovery.py
+references/bus-handoff.md	11	1	51	J	宿主或责任人判断；按预登记结果裁剪
+references/bus-handoff.md	12	1	59	D	scripts/swarm_bus.py; tests/test_runtime_recovery.py
+references/bus-handoff.md	12	60	85	D	scripts/swarm_bus.py; tests/test_runtime_recovery.py
+references/bus-handoff.md	14	1	104	D	scripts/swarm_bus.py; tests/test_runtime_recovery.py
+references/bus-handoff.md	15	1	106	D	scripts/swarm_bus.py; tests/test_runtime_recovery.py
+references/bus-handoff.md	20	1	18	D	scripts/swarm_bus.py; tests/test_runtime_recovery.py
+references/bus-handoff.md	22	1	58	D	scripts/swarm_bus.py; tests/test_runtime_recovery.py
+references/bus-handoff.md	23	1	117	D	scripts/swarm_bus.py; tests/test_runtime_recovery.py
+references/bus-handoff.md	24	1	55	D	scripts/swarm_bus.py; tests/test_runtime_recovery.py
+references/bus-handoff.md	25	1	55	D	scripts/swarm_bus.py; tests/test_runtime_recovery.py
+references/bus-handoff.md	29	1	95	J	宿主或责任人判断；按预登记结果裁剪
+references/bus-handoff.md	31	1	103	D	scripts/swarm_bus.py; tests/test_runtime_recovery.py
+references/bus-handoff.md	32	1	61	D	scripts/swarm_bus.py; tests/test_runtime_recovery.py
+references/bus-handoff.md	34	1	78	J	宿主或责任人判断；按预登记结果裁剪
+references/bus-handoff.md	40	1	89	J	宿主或责任人判断；按预登记结果裁剪
+references/bus-handoff.md	41	1	112	J	宿主或责任人判断；按预登记结果裁剪
+references/bus-handoff.md	42	1	190	E	scripts/swarm_bus.py; tests/test_runtime_recovery.py
+references/bus-handoff.md	46	1	51	E	scripts/swarm_bus.py; tests/test_runtime_recovery.py
+references/bus-handoff.md	46	52	101	E	scripts/swarm_bus.py; tests/test_runtime_recovery.py
+references/bus-handoff.md	50	1	43	J	宿主或责任人判断；按预登记结果裁剪
+references/bus-handoff.md	53	1	101	D	scripts/swarm_bus.py; tests/test_runtime_recovery.py
+references/bus-handoff.md	54	1	157	D	scripts/swarm_bus.py; tests/test_runtime_recovery.py
+references/bus-handoff.md	59	1	123	E	scripts/swarm_bus.py; tests/test_runtime_recovery.py
+references/bus-handoff.md	60	1	129	E	scripts/swarm_bus.py; tests/test_runtime_recovery.py
+references/bus-handoff.md	61	1	85	J	宿主或责任人判断；按预登记结果裁剪
+references/dashboard.md	3	1	127	D	scripts/swarm_board.py; tests/test_runtime_recovery.py
+references/dashboard.md	3	128	196	D	scripts/swarm_board.py; tests/test_runtime_recovery.py
+references/dashboard.md	5	1	50	D	scripts/swarm_board.py; tests/test_runtime_recovery.py
+references/dashboard.md	9	1	12	D	scripts/swarm_board.py; tests/test_runtime_recovery.py
+references/dashboard.md	12	1	46	D	scripts/swarm_board.py; tests/test_runtime_recovery.py
+references/dashboard.md	13	1	67	D	scripts/swarm_board.py; tests/test_runtime_recovery.py
+references/dashboard.md	15	1	32	D	scripts/swarm_board.py; tests/test_runtime_recovery.py
+references/dashboard.md	16	1	95	D	scripts/swarm_board.py; tests/test_runtime_recovery.py
+references/dashboard.md	18	1	20	D	scripts/swarm_board.py; tests/test_runtime_recovery.py
+references/dashboard.md	19	1	44	D	scripts/swarm_board.py; tests/test_runtime_recovery.py
+references/dashboard.md	22	1	53	D	scripts/swarm_board.py; tests/test_runtime_recovery.py
+references/dashboard.md	22	54	84	D	scripts/swarm_board.py; tests/test_runtime_recovery.py
+references/dashboard.md	22	85	111	D	scripts/swarm_board.py; tests/test_runtime_recovery.py
+references/dashboard.md	26	1	92	J	宿主或责任人判断；按预登记结果裁剪
+references/dashboard.md	26	93	164	J	宿主或责任人判断；按预登记结果裁剪
+references/dashboard.md	27	1	53	J	宿主或责任人判断；按预登记结果裁剪
+references/dashboard.md	27	54	103	J	宿主或责任人判断；按预登记结果裁剪
+references/dashboard.md	28	1	104	J	宿主或责任人判断；按预登记结果裁剪
+references/dashboard.md	29	1	140	J	宿主或责任人判断；按预登记结果裁剪
+references/dashboard.md	33	1	46	E	scripts/swarm_board.py; tests/test_runtime_recovery.py
+references/dashboard.md	33	47	99	E	scripts/swarm_board.py; tests/test_runtime_recovery.py
+references/dashboard.md	34	1	45	D	scripts/swarm_board.py; tests/test_runtime_recovery.py
+references/dashboard.md	34	46	92	D	scripts/swarm_board.py; tests/test_runtime_recovery.py
+references/dashboard.md	38	1	160	D	scripts/swarm_board.py; tests/test_runtime_recovery.py
+references/dashboard.md	42	1	29	D	scripts/swarm_board.py; tests/test_runtime_recovery.py
+references/dashboard.md	45	1	64	D	scripts/swarm_board.py; tests/test_runtime_recovery.py
+references/dashboard.md	46	1	28	D	scripts/swarm_board.py; tests/test_runtime_recovery.py
+references/dashboard.md	51	1	143	J	宿主或责任人判断；按预登记结果裁剪
+references/event-protocol.md	3	1	40	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	3	41	119	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	3	120	197	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	5	1	56	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	5	57	128	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	9	1	80	J	宿主或责任人判断；按预登记结果裁剪
+references/event-protocol.md	13	1	11	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	15	1	41	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	16	1	22	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	16	23	77	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	17	1	76	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	18	1	37	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	19	1	25	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	20	1	34	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	21	1	106	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	22	1	32	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	24	1	13	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	26	1	40	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	28	1	69	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	29	1	62	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	30	1	76	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	34	1	35	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	36	1	59	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	37	1	32	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	38	1	77	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	39	1	59	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	40	1	35	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	40	36	121	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	41	1	15	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	42	1	48	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	43	1	58	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	47	1	115	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	48	1	47	J	宿主或责任人判断；按预登记结果裁剪
+references/event-protocol.md	52	1	99	E	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	53	1	40	J	宿主或责任人判断；按预登记结果裁剪
+references/event-protocol.md	53	41	111	J	宿主或责任人判断；按预登记结果裁剪
+references/event-protocol.md	57	1	58	J	宿主或责任人判断；按预登记结果裁剪
+references/event-protocol.md	60	1	93	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	61	1	75	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/event-protocol.md	64	1	139	D	scripts/swarm_events.py; scripts/adapters/events_source.py; tests/test_events_source.py
+references/host-adapters.md	3	1	83	D	scripts/adapters/profiles.py; scripts/adapters/codex_source.py; scripts/adapters/zcode_usage.py
+references/host-adapters.md	3	84	115	D	scripts/adapters/profiles.py; scripts/adapters/codex_source.py; scripts/adapters/zcode_usage.py
+references/host-adapters.md	3	116	158	D	scripts/adapters/profiles.py; scripts/adapters/codex_source.py; scripts/adapters/zcode_usage.py
+references/host-adapters.md	7	1	13	J	宿主或责任人判断；按预登记结果裁剪
+references/host-adapters.md	9	1	31	D	scripts/adapters/profiles.py; scripts/adapters/codex_source.py; scripts/adapters/zcode_usage.py
+references/host-adapters.md	9	32	78	D	scripts/adapters/profiles.py; scripts/adapters/codex_source.py; scripts/adapters/zcode_usage.py
+references/host-adapters.md	10	1	94	J	宿主或责任人判断；按预登记结果裁剪
+references/host-adapters.md	10	95	116	J	宿主或责任人判断；按预登记结果裁剪
+references/host-adapters.md	11	1	38	J	宿主或责任人判断；按预登记结果裁剪
+references/host-adapters.md	11	39	76	J	宿主或责任人判断；按预登记结果裁剪
+references/host-adapters.md	12	1	70	J	宿主或责任人判断；按预登记结果裁剪
+references/host-adapters.md	12	71	108	J	宿主或责任人判断；按预登记结果裁剪
+references/host-adapters.md	13	1	74	J	宿主或责任人判断；按预登记结果裁剪
+references/host-adapters.md	14	1	101	J	宿主或责任人判断；按预登记结果裁剪
+references/host-adapters.md	15	1	99	J	宿主或责任人判断；按预登记结果裁剪
+references/host-adapters.md	19	1	20	J	宿主或责任人判断；按预登记结果裁剪
+references/host-adapters.md	19	21	84	J	宿主或责任人判断；按预登记结果裁剪
+references/host-adapters.md	21	1	73	D	scripts/adapters/profiles.py; scripts/adapters/codex_source.py; scripts/adapters/zcode_usage.py
+references/host-adapters.md	23	1	113	J	宿主或责任人判断；按预登记结果裁剪
+references/host-adapters.md	24	1	109	J	宿主或责任人判断；按预登记结果裁剪
+references/host-adapters.md	25	1	69	J	宿主或责任人判断；按预登记结果裁剪
+references/host-adapters.md	26	1	115	J	宿主或责任人判断；按预登记结果裁剪
+references/host-adapters.md	27	1	180	J	宿主或责任人判断；按预登记结果裁剪
+references/host-adapters.md	28	1	133	J	宿主或责任人判断；按预登记结果裁剪
+references/host-adapters.md	32	1	61	D	scripts/adapters/profiles.py; scripts/adapters/codex_source.py; scripts/adapters/zcode_usage.py
+references/host-adapters.md	34	1	41	D	scripts/adapters/profiles.py; scripts/adapters/codex_source.py; scripts/adapters/zcode_usage.py
+references/host-adapters.md	36	1	116	D	scripts/adapters/profiles.py; scripts/adapters/codex_source.py; scripts/adapters/zcode_usage.py
+references/host-adapters.md	38	1	147	J	宿主或责任人判断；按预登记结果裁剪
+references/host-adapters.md	39	1	16	E	scripts/adapters/profiles.py; scripts/adapters/codex_source.py; scripts/adapters/zcode_usage.py
+references/host-adapters.md	39	17	65	E	scripts/adapters/profiles.py; scripts/adapters/codex_source.py; scripts/adapters/zcode_usage.py
+references/host-adapters.md	43	1	76	D	scripts/adapters/profiles.py; scripts/adapters/codex_source.py; scripts/adapters/zcode_usage.py
+references/host-adapters.md	46	1	84	D	scripts/adapters/profiles.py; scripts/adapters/codex_source.py; scripts/adapters/zcode_usage.py
+references/host-adapters.md	49	1	76	J	实现语义见 scripts/adapters/profiles.py; scripts/adapters/codex_source.py; scripts/adapters/zcode_usage.py；场景选择由任务决定
+references/host-adapters.md	49	77	163	J	宿主或责任人判断；按预登记结果裁剪
+references/host-adapters.md	49	164	190	J	宿主或责任人判断；按预登记结果裁剪
+references/host-adapters.md	53	1	33	J	宿主或责任人判断；按预登记结果裁剪
+references/host-adapters.md	53	34	70	J	宿主或责任人判断；按预登记结果裁剪
+references/host-adapters.md	57	1	128	J	宿主或责任人判断；按预登记结果裁剪
+references/host-adapters.md	57	129	219	J	宿主或责任人判断；按预登记结果裁剪
+references/host-adapters.md	58	1	130	J	宿主或责任人判断；按预登记结果裁剪
+references/host-adapters.md	62	1	121	D	scripts/adapters/profiles.py; scripts/adapters/codex_source.py; scripts/adapters/zcode_usage.py
+references/host-adapters.md	63	1	78	E	scripts/adapters/profiles.py; scripts/adapters/codex_source.py; scripts/adapters/zcode_usage.py
+references/host-bridge.md	3	1	84	J	宿主或责任人判断；按预登记结果裁剪
+references/host-bridge.md	3	85	126	J	宿主或责任人判断；按预登记结果裁剪
+references/host-bridge.md	3	127	165	J	宿主或责任人判断；按预登记结果裁剪
+references/host-bridge.md	7	1	108	D	scripts/swarm_bus.py; references/host-wake-bridge.js; tests/test_runtime_recovery.py
+references/host-bridge.md	8	1	27	J	宿主或责任人判断；按预登记结果裁剪
+references/host-bridge.md	8	28	92	J	宿主或责任人判断；按预登记结果裁剪
+references/host-bridge.md	12	1	36	D	scripts/swarm_bus.py; references/host-wake-bridge.js; tests/test_runtime_recovery.py
+references/host-bridge.md	14	1	49	E	scripts/swarm_bus.py; references/host-wake-bridge.js; tests/test_runtime_recovery.py
+references/host-bridge.md	14	50	108	E	scripts/swarm_bus.py; references/host-wake-bridge.js; tests/test_runtime_recovery.py
+references/host-bridge.md	14	109	185	E	scripts/swarm_bus.py; references/host-wake-bridge.js; tests/test_runtime_recovery.py
+references/host-bridge.md	15	1	73	J	宿主或责任人判断；按预登记结果裁剪
+references/host-bridge.md	17	1	125	D	scripts/swarm_bus.py; references/host-wake-bridge.js; tests/test_runtime_recovery.py
+references/host-bridge.md	19	1	40	J	宿主或责任人判断；按预登记结果裁剪
+references/host-bridge.md	20	1	118	J	宿主或责任人判断；按预登记结果裁剪
+references/host-bridge.md	21	1	76	J	宿主或责任人判断；按预登记结果裁剪
+references/hq-office.md	3	1	48	D	assets/company.js; tests/hq-employment.cjs; scripts/adapters/events_source.py
+references/hq-office.md	7	1	117	J	宿主或责任人判断；按预登记结果裁剪
+references/hq-office.md	8	1	37	D	assets/company.js; tests/hq-employment.cjs; scripts/adapters/events_source.py
+references/hq-office.md	8	38	65	D	assets/company.js; tests/hq-employment.cjs; scripts/adapters/events_source.py
+references/hq-office.md	12	1	22	D	assets/company.js; tests/hq-employment.cjs; scripts/adapters/events_source.py
+references/hq-office.md	14	1	40	D	assets/company.js; tests/hq-employment.cjs; scripts/adapters/events_source.py
+references/hq-office.md	14	41	78	D	assets/company.js; tests/hq-employment.cjs; scripts/adapters/events_source.py
+references/hq-office.md	15	1	122	D	assets/company.js; tests/hq-employment.cjs; scripts/adapters/events_source.py
+references/hq-office.md	16	1	57	D	assets/company.js; tests/hq-employment.cjs; scripts/adapters/events_source.py
+references/hq-office.md	17	1	63	E	assets/company.js; tests/hq-employment.cjs; scripts/adapters/events_source.py
+references/hq-office.md	17	64	112	E	assets/company.js; tests/hq-employment.cjs; scripts/adapters/events_source.py
+references/hq-office.md	18	1	78	E	assets/company.js; tests/hq-employment.cjs; scripts/adapters/events_source.py
+references/hq-office.md	18	79	193	E	assets/company.js; tests/hq-employment.cjs; scripts/adapters/events_source.py
+references/hq-office.md	22	1	15	D	assets/company.js; tests/hq-employment.cjs; scripts/adapters/events_source.py
+references/hq-office.md	22	16	65	D	assets/company.js; tests/hq-employment.cjs; scripts/adapters/events_source.py
+references/hq-stages.md	3	1	59	D	scripts/swarm_plan.py:members_file; tests/test_stage_metadata.py
+references/hq-stages.md	7	1	90	D	scripts/swarm_plan.py:members_file; tests/test_stage_metadata.py
+references/hq-stages.md	7	91	111	D	scripts/swarm_plan.py:members_file; tests/test_stage_metadata.py
+references/hq-stages.md	8	1	40	D	scripts/swarm_plan.py:members_file; tests/test_stage_metadata.py
+references/hq-stages.md	8	41	62	D	scripts/swarm_plan.py:members_file; tests/test_stage_metadata.py
+references/hq-stages.md	8	63	122	D	scripts/swarm_plan.py:members_file; tests/test_stage_metadata.py
+references/hq-stages.md	9	1	98	D	scripts/swarm_plan.py:members_file; tests/test_stage_metadata.py
+references/hq-stages.md	9	99	186	D	scripts/swarm_plan.py:members_file; tests/test_stage_metadata.py
+references/hq-stages.md	13	1	22	J	宿主或责任人判断；按预登记结果裁剪
+references/hq-stages.md	15	1	66	J	宿主或责任人判断；按预登记结果裁剪
+references/hq-stages.md	16	1	42	J	宿主或责任人判断；按预登记结果裁剪
+references/hq-stages.md	16	43	106	J	宿主或责任人判断；按预登记结果裁剪
+references/hq-stages.md	17	1	103	J	宿主或责任人判断；按预登记结果裁剪
+references/hq-stages.md	17	104	141	J	宿主或责任人判断；按预登记结果裁剪
+references/hq-stages.md	19	1	130	D	scripts/swarm_plan.py:members_file; tests/test_stage_metadata.py
+references/lifecycle.md	3	1	64	J	宿主或责任人判断；按预登记结果裁剪
+references/lifecycle.md	9	1	179	J	宿主或责任人判断；按预登记结果裁剪
+references/lifecycle.md	10	1	78	J	宿主或责任人判断；按预登记结果裁剪
+references/lifecycle.md	11	1	83	J	宿主或责任人判断；按预登记结果裁剪
+references/lifecycle.md	11	84	139	J	宿主或责任人判断；按预登记结果裁剪
+references/lifecycle.md	15	1	61	D	scripts/swarm_ctl.py; scripts/swarm_workspace.py; tests/test_swarm_ctl.py
+references/lifecycle.md	15	62	115	D	scripts/swarm_ctl.py; scripts/swarm_workspace.py; tests/test_swarm_ctl.py
+references/lifecycle.md	16	1	86	E	scripts/swarm_ctl.py; scripts/swarm_workspace.py; tests/test_swarm_ctl.py
+references/lifecycle.md	16	87	132	E	scripts/swarm_ctl.py; scripts/swarm_workspace.py; tests/test_swarm_ctl.py
+references/lifecycle.md	20	1	71	E	scripts/swarm_ctl.py; scripts/swarm_workspace.py; tests/test_swarm_ctl.py
+references/lifecycle.md	21	1	119	J	宿主或责任人判断；按预登记结果裁剪
+references/lifecycle.md	25	1	75	J	宿主或责任人判断；按预登记结果裁剪
+references/lifecycle.md	26	1	25	J	宿主或责任人判断；按预登记结果裁剪
+references/lifecycle.md	26	26	60	J	宿主或责任人判断；按预登记结果裁剪
+references/lifecycle.md	26	61	92	J	宿主或责任人判断；按预登记结果裁剪
+references/lifecycle.md	30	1	89	J	宿主或责任人判断；按预登记结果裁剪
+references/lifecycle.md	31	1	112	J	宿主或责任人判断；按预登记结果裁剪
+references/lifecycle.md	32	1	89	J	宿主或责任人判断；按预登记结果裁剪
+references/long-tasks.md	3	1	52	J	宿主或责任人判断；按预登记结果裁剪
+references/long-tasks.md	7	1	63	J	宿主或责任人判断；按预登记结果裁剪
+references/long-tasks.md	7	64	143	J	宿主或责任人判断；按预登记结果裁剪
+references/long-tasks.md	8	1	39	J	宿主或责任人判断；按预登记结果裁剪
+references/long-tasks.md	8	40	132	J	宿主或责任人判断；按预登记结果裁剪
+references/long-tasks.md	8	133	148	J	宿主或责任人判断；按预登记结果裁剪
+references/long-tasks.md	9	1	32	J	宿主或责任人判断；按预登记结果裁剪
+references/long-tasks.md	9	33	80	J	宿主或责任人判断；按预登记结果裁剪
+references/long-tasks.md	10	1	45	J	宿主或责任人判断；按预登记结果裁剪
+references/long-tasks.md	10	46	186	J	宿主或责任人判断；按预登记结果裁剪
+references/long-tasks.md	14	1	101	J	宿主或责任人判断；按预登记结果裁剪
+references/long-tasks.md	16	1	28	J	宿主或责任人判断；按预登记结果裁剪
+references/long-tasks.md	17	1	36	J	宿主或责任人判断；按预登记结果裁剪
+references/long-tasks.md	18	1	35	J	宿主或责任人判断；按预登记结果裁剪
+references/long-tasks.md	19	1	38	J	宿主或责任人判断；按预登记结果裁剪
+references/long-tasks.md	20	1	53	J	宿主或责任人判断；按预登记结果裁剪
+references/natural-batches.md	3	1	61	J	宿主或责任人判断；按预登记结果裁剪
+references/natural-batches.md	9	1	85	J	宿主或责任人判断；按预登记结果裁剪
+references/natural-batches.md	10	1	148	J	宿主或责任人判断；按预登记结果裁剪
+references/natural-batches.md	14	1	53	J	宿主或责任人判断；按预登记结果裁剪
+references/natural-batches.md	14	54	91	J	宿主或责任人判断；按预登记结果裁剪
+references/natural-batches.md	14	92	138	J	宿主或责任人判断；按预登记结果裁剪
+references/natural-batches.md	18	1	108	J	宿主或责任人判断；按预登记结果裁剪
+references/natural-batches.md	19	1	52	J	宿主或责任人判断；按预登记结果裁剪
+references/natural-batches.md	19	53	139	J	宿主或责任人判断；按预登记结果裁剪
+references/natural-batches.md	23	1	90	D	scripts/swarm_batch.py:context_route; scripts/swarm_events.py
+references/natural-batches.md	23	91	140	D	scripts/swarm_batch.py:context_route; scripts/swarm_events.py
+references/natural-batches.md	24	1	60	J	宿主或责任人判断；按预登记结果裁剪
+references/natural-batches.md	24	61	92	J	宿主或责任人判断；按预登记结果裁剪
+references/nested-handoff.md	3	1	112	J	宿主或责任人判断；按预登记结果裁剪
+references/nested-handoff.md	7	1	48	J	宿主或责任人判断；按预登记结果裁剪
+references/nested-handoff.md	9	1	83	J	宿主或责任人判断；按预登记结果裁剪
+references/nested-handoff.md	10	1	41	J	宿主或责任人判断；按预登记结果裁剪
+references/nested-handoff.md	11	1	105	J	宿主或责任人判断；按预登记结果裁剪
+references/nested-handoff.md	12	1	69	J	宿主或责任人判断；按预登记结果裁剪
+references/nested-handoff.md	13	1	109	J	宿主或责任人判断；按预登记结果裁剪
+references/nested-handoff.md	13	110	163	J	宿主或责任人判断；按预登记结果裁剪
+references/nested-handoff.md	14	1	61	J	宿主或责任人判断；按预登记结果裁剪
+references/nested-handoff.md	18	1	30	J	宿主或责任人判断；按预登记结果裁剪
+references/nested-handoff.md	20	1	36	J	宿主或责任人判断；按预登记结果裁剪
+references/nested-handoff.md	20	37	125	J	宿主或责任人判断；按预登记结果裁剪
+references/nested-handoff.md	21	1	111	J	宿主或责任人判断；按预登记结果裁剪
+references/nested-handoff.md	22	1	113	J	宿主或责任人判断；按预登记结果裁剪
+references/nested-handoff.md	22	114	163	J	宿主或责任人判断；按预登记结果裁剪
+references/plan-schema.md	3	1	59	J	宿主或责任人判断；按预登记结果裁剪
+references/plan-schema.md	3	60	150	J	宿主或责任人判断；按预登记结果裁剪
+references/plan-schema.md	5	1	60	D	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	9	1	32	D	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	11	1	13	D	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	13	1	33	E	swarm_plan.validate + test_plan_contract_rejects_coercions_and_read_only_writes
+references/plan-schema.md	14	1	48	D	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	15	1	40	D	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	16	1	71	D	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	17	1	32	D	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	18	1	32	D	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	20	1	10	D	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	22	1	16	D	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	24	1	42	E	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	25	1	45	E	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	26	1	79	E	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	27	1	29	E	swarm_plan.validate + test_plan_contract_rejects_coercions_and_read_only_writes
+references/plan-schema.md	27	30	50	J	宿主或责任人判断；按预登记结果裁剪
+references/plan-schema.md	28	1	84	E	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	29	1	73	J	宿主或责任人判断；按预登记结果裁剪
+references/plan-schema.md	30	1	37	E	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	31	1	44	E	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	32	1	59	E	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	33	1	93	D	swarm_core.read_mode 的默认值为 full；旧文 default 失效
+references/plan-schema.md	34	1	48	E	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	35	1	33	E	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	36	1	55	J	宿主或责任人判断；按预登记结果裁剪
+references/plan-schema.md	37	1	24	E	swarm_plan.validate + test_plan_contract_rejects_coercions_and_read_only_writes
+references/plan-schema.md	37	25	39	E	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	38	1	101	E	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	39	1	41	E	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	40	1	43	E	scripts/swarm_plan.py:validate + scripts/swarm_ctl.py:validate_fork
+references/plan-schema.md	40	44	74	E	scripts/swarm_plan.py:validate + scripts/swarm_ctl.py:validate_fork
+references/plan-schema.md	41	1	65	E	scripts/swarm_core.py:report_name; scripts/swarm_plan.py:validate
+references/plan-schema.md	45	1	17	D	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	48	1	65	D	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	51	1	51	E	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	51	52	62	E	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	53	1	118	E	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	54	1	73	E	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	54	74	108	E	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	55	1	67	D	失效：既有 ReadingScopeTests 允许显式外部 reads；writes/report 由 validate 限界
+references/plan-schema.md	56	1	88	E	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	56	89	153	E	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	57	1	72	E	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	61	1	11	D	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	63	1	121	D	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	64	1	177	D	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	65	1	129	D	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	66	1	128	D	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	67	1	142	D	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	68	1	138	D	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	69	1	144	D	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	71	1	176	D	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	71	177	227	D	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/plan-schema.md	75	1	95	J	宿主或责任人判断；按预登记结果裁剪
+references/plan-schema.md	75	96	148	J	宿主或责任人判断；按预登记结果裁剪
+references/plan-schema.md	76	1	195	E	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py; scripts/swarm_ctl.py
+references/reading-scope.md	3	1	38	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	3	39	56	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	3	57	91	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	3	92	117	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	7	1	28	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	7	29	43	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	7	44	52	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	7	53	118	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	7	119	131	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	7	132	181	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	9	1	94	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	9	95	157	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	9	158	225	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	9	226	244	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	9	245	264	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	9	265	284	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	9	285	302	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	9	303	351	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	11	1	42	E	scripts/swarm_materials.py; scripts/swarm_core.py:read_mode; tests/test_swarm_materials.py
+references/reading-scope.md	11	43	55	E	scripts/swarm_materials.py; scripts/swarm_core.py:read_mode; tests/test_swarm_materials.py
+references/reading-scope.md	11	56	85	E	scripts/swarm_materials.py; scripts/swarm_core.py:read_mode; tests/test_swarm_materials.py
+references/reading-scope.md	11	86	106	E	scripts/swarm_materials.py; scripts/swarm_core.py:read_mode; tests/test_swarm_materials.py
+references/reading-scope.md	11	107	138	E	scripts/swarm_materials.py; scripts/swarm_core.py:read_mode; tests/test_swarm_materials.py
+references/reading-scope.md	11	139	184	E	scripts/swarm_materials.py; scripts/swarm_core.py:read_mode; tests/test_swarm_materials.py
+references/reading-scope.md	15	1	51	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	15	52	148	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	15	149	188	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	15	189	207	J	实现语义见 scripts/swarm_materials.py; scripts/swarm_core.py:read_mode; tests/test_swarm_materials.py；场景选择由任务决定
+references/reading-scope.md	15	208	231	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	17	1	27	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	17	28	118	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	17	119	127	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	17	128	147	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	17	148	167	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	17	168	194	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	17	195	224	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	17	225	252	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	17	253	266	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	21	1	77	D	scripts/swarm_materials.py; scripts/swarm_core.py:read_mode; tests/test_swarm_materials.py
+references/reading-scope.md	21	78	127	D	scripts/swarm_materials.py; scripts/swarm_core.py:read_mode; tests/test_swarm_materials.py
+references/reading-scope.md	21	128	142	D	scripts/swarm_materials.py; scripts/swarm_core.py:read_mode; tests/test_swarm_materials.py
+references/reading-scope.md	21	143	175	D	scripts/swarm_materials.py; scripts/swarm_core.py:read_mode; tests/test_swarm_materials.py
+references/reading-scope.md	21	176	213	D	scripts/swarm_materials.py; scripts/swarm_core.py:read_mode; tests/test_swarm_materials.py
+references/reading-scope.md	25	1	169	D	scripts/swarm_materials.py; scripts/swarm_core.py:read_mode; tests/test_swarm_materials.py
+references/reading-scope.md	25	170	250	D	scripts/swarm_materials.py; scripts/swarm_core.py:read_mode; tests/test_swarm_materials.py
+references/reading-scope.md	25	251	277	D	scripts/swarm_materials.py; scripts/swarm_core.py:read_mode; tests/test_swarm_materials.py
+references/reading-scope.md	25	278	331	D	scripts/swarm_materials.py; scripts/swarm_core.py:read_mode; tests/test_swarm_materials.py
+references/reading-scope.md	25	332	384	D	scripts/swarm_materials.py; scripts/swarm_core.py:read_mode; tests/test_swarm_materials.py
+references/reading-scope.md	25	385	453	D	scripts/swarm_materials.py; scripts/swarm_core.py:read_mode; tests/test_swarm_materials.py
+references/reading-scope.md	25	454	486	D	scripts/swarm_materials.py; scripts/swarm_core.py:read_mode; tests/test_swarm_materials.py
+references/reading-scope.md	25	487	505	D	scripts/swarm_materials.py; scripts/swarm_core.py:read_mode; tests/test_swarm_materials.py
+references/reading-scope.md	25	506	566	D	scripts/swarm_materials.py; scripts/swarm_core.py:read_mode; tests/test_swarm_materials.py
+references/reading-scope.md	27	1	80	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	27	81	115	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	31	1	24	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	31	25	39	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	32	1	44	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	33	1	30	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	33	31	82	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	35	1	30	J	宿主或责任人判断；按预登记结果裁剪
+references/reading-scope.md	35	31	53	J	宿主或责任人判断；按预登记结果裁剪
+references/shared-board.md	3	1	32	D	scripts/swarm_bus.py; scripts/swarm_ctl.py; scripts/swarm_workspace.py
+references/shared-board.md	3	33	70	D	scripts/swarm_bus.py; scripts/swarm_ctl.py; scripts/swarm_workspace.py
+references/shared-board.md	7	1	25	D	scripts/swarm_bus.py; scripts/swarm_ctl.py; scripts/swarm_workspace.py
+references/shared-board.md	9	1	93	D	scripts/swarm_bus.py; scripts/swarm_ctl.py; scripts/swarm_workspace.py
+references/shared-board.md	10	1	91	D	scripts/swarm_bus.py; scripts/swarm_ctl.py; scripts/swarm_workspace.py
+references/shared-board.md	11	1	94	D	scripts/swarm_bus.py; scripts/swarm_ctl.py; scripts/swarm_workspace.py
+references/shared-board.md	12	1	73	D	scripts/swarm_bus.py; scripts/swarm_ctl.py; scripts/swarm_workspace.py
+references/shared-board.md	13	1	75	D	scripts/swarm_bus.py; scripts/swarm_ctl.py; scripts/swarm_workspace.py
+references/shared-board.md	14	1	70	D	scripts/swarm_bus.py; scripts/swarm_ctl.py; scripts/swarm_workspace.py
+references/shared-board.md	15	1	105	D	scripts/swarm_bus.py; scripts/swarm_ctl.py; scripts/swarm_workspace.py
+references/shared-board.md	16	1	113	D	scripts/swarm_bus.py; scripts/swarm_ctl.py; scripts/swarm_workspace.py
+references/shared-board.md	17	1	85	D	scripts/swarm_bus.py; scripts/swarm_ctl.py; scripts/swarm_workspace.py
+references/shared-board.md	18	1	70	D	scripts/swarm_bus.py; scripts/swarm_ctl.py; scripts/swarm_workspace.py
+references/shared-board.md	19	1	88	D	scripts/swarm_bus.py; scripts/swarm_ctl.py; scripts/swarm_workspace.py
+references/shared-board.md	20	1	73	D	scripts/swarm_bus.py; scripts/swarm_ctl.py; scripts/swarm_workspace.py
+references/shared-board.md	21	1	117	D	scripts/swarm_bus.py; scripts/swarm_ctl.py; scripts/swarm_workspace.py
+references/shared-board.md	22	1	124	D	scripts/swarm_bus.py; scripts/swarm_ctl.py; scripts/swarm_workspace.py
+references/shared-board.md	23	1	68	D	scripts/swarm_bus.py; scripts/swarm_ctl.py; scripts/swarm_workspace.py
+references/shared-board.md	24	1	122	D	scripts/swarm_bus.py; scripts/swarm_ctl.py; scripts/swarm_workspace.py
+references/shared-board.md	28	1	20	D	scripts/swarm_bus.py; scripts/swarm_ctl.py; scripts/swarm_workspace.py
+references/shared-board.md	30	1	102	J	宿主或责任人判断；按预登记结果裁剪
+references/shared-board.md	31	1	142	J	宿主或责任人判断；按预登记结果裁剪
+references/shared-board.md	32	1	73	J	宿主或责任人判断；按预登记结果裁剪
+references/shared-board.md	33	1	89	J	宿主或责任人判断；按预登记结果裁剪
+references/shared-board.md	34	1	90	E	scripts/swarm_bus.py; scripts/swarm_ctl.py; scripts/swarm_workspace.py
+references/shared-board.md	38	1	160	D	scripts/swarm_bus.py; scripts/swarm_ctl.py; scripts/swarm_workspace.py
+references/solo-mode.md	3	1	91	J	宿主或责任人判断；按预登记结果裁剪
+references/solo-mode.md	7	1	44	J	宿主或责任人判断；按预登记结果裁剪
+references/solo-mode.md	8	1	49	J	宿主或责任人判断；按预登记结果裁剪
+references/solo-mode.md	12	1	23	D	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py
+references/solo-mode.md	14	1	75	D	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py
+references/solo-mode.md	16	1	114	D	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py
+references/solo-mode.md	17	1	63	J	宿主或责任人判断；按预登记结果裁剪
+references/solo-mode.md	17	64	104	J	宿主或责任人判断；按预登记结果裁剪
+references/solo-mode.md	18	1	88	J	宿主或责任人判断；按预登记结果裁剪
+references/solo-mode.md	19	1	97	D	scripts/swarm_plan.py:validate; tests/test_swarm_plan.py
+references/swarm-runtime.md	3	1	134	D	scripts/swarm_ctl.py; scripts/swarm_workspace.py; tests/test_swarm_ctl.py
+references/swarm-runtime.md	7	1	32	J	宿主或责任人判断；按预登记结果裁剪
+references/swarm-runtime.md	7	33	141	J	宿主或责任人判断；按预登记结果裁剪
+references/swarm-runtime.md	10	1	46	D	scripts/swarm_ctl.py; scripts/swarm_workspace.py; tests/test_swarm_ctl.py
+references/swarm-runtime.md	11	1	82	D	scripts/swarm_ctl.py; scripts/swarm_workspace.py; tests/test_swarm_ctl.py
+references/swarm-runtime.md	12	1	101	D	scripts/swarm_ctl.py; scripts/swarm_workspace.py; tests/test_swarm_ctl.py
+references/swarm-runtime.md	13	1	84	D	scripts/swarm_ctl.py; scripts/swarm_workspace.py; tests/test_swarm_ctl.py
+references/swarm-runtime.md	14	1	58	D	scripts/swarm_ctl.py; scripts/swarm_workspace.py; tests/test_swarm_ctl.py
+references/swarm-runtime.md	16	1	38	D	scripts/swarm_ctl.py; scripts/swarm_workspace.py; tests/test_swarm_ctl.py
+references/swarm-runtime.md	17	1	82	D	scripts/swarm_ctl.py; scripts/swarm_workspace.py; tests/test_swarm_ctl.py
+references/swarm-runtime.md	19	1	40	D	scripts/swarm_ctl.py; scripts/swarm_workspace.py; tests/test_swarm_ctl.py
+references/swarm-runtime.md	20	1	95	D	scripts/swarm_ctl.py; scripts/swarm_workspace.py; tests/test_swarm_ctl.py
+references/swarm-runtime.md	23	1	51	J	宿主或责任人判断；按预登记结果裁剪
+references/swarm-runtime.md	23	52	191	J	宿主或责任人判断；按预登记结果裁剪
+references/swarm-runtime.md	27	1	63	J	宿主或责任人判断；按预登记结果裁剪
+references/swarm-runtime.md	29	1	28	D	scripts/swarm_ctl.py; scripts/swarm_workspace.py; tests/test_swarm_ctl.py
+references/swarm-runtime.md	31	1	61	J	实现语义见 scripts/swarm_ctl.py; scripts/swarm_workspace.py; tests/test_swarm_ctl.py；场景选择由任务决定
+references/swarm-runtime.md	32	1	95	J	实现语义见 scripts/swarm_ctl.py; scripts/swarm_workspace.py; tests/test_swarm_ctl.py；场景选择由任务决定
+references/swarm-runtime.md	33	1	76	J	实现语义见 scripts/swarm_ctl.py; scripts/swarm_workspace.py; tests/test_swarm_ctl.py；场景选择由任务决定
+references/swarm-runtime.md	35	1	26	E	scripts/swarm_ctl.py; scripts/swarm_workspace.py; tests/test_swarm_ctl.py
+references/swarm-runtime.md	38	1	17	D	scripts/swarm_ctl.py; scripts/swarm_workspace.py; tests/test_swarm_ctl.py
+references/swarm-runtime.md	39	1	86	D	scripts/swarm_ctl.py; scripts/swarm_workspace.py; tests/test_swarm_ctl.py
+references/swarm-runtime.md	40	1	26	D	scripts/swarm_ctl.py; scripts/swarm_workspace.py; tests/test_swarm_ctl.py
+references/swarm-runtime.md	41	1	102	D	scripts/swarm_ctl.py; scripts/swarm_workspace.py; tests/test_swarm_ctl.py
+references/swarm-runtime.md	46	1	90	D	scripts/swarm_ctl.py; scripts/swarm_workspace.py; tests/test_swarm_ctl.py
+references/swarm-runtime.md	48	1	203	E	scripts/swarm_ctl.py; scripts/swarm_workspace.py; tests/test_swarm_ctl.py
+references/swarm-runtime.md	49	1	53	E	scripts/swarm_ctl.py; scripts/swarm_workspace.py; tests/test_swarm_ctl.py
+references/swarm-runtime.md	49	54	136	E	scripts/swarm_ctl.py; scripts/swarm_workspace.py; tests/test_swarm_ctl.py
+references/swarm-runtime.md	49	137	227	E	scripts/swarm_ctl.py; scripts/swarm_workspace.py; tests/test_swarm_ctl.py
+references/swarm-runtime.md	50	1	118	E	scripts/swarm_ctl.py; scripts/swarm_workspace.py; tests/test_swarm_ctl.py
+references/swarm-runtime.md	54	1	136	J	宿主或责任人判断；按预登记结果裁剪
+references/swarm-runtime.md	54	137	162	J	宿主或责任人判断；按预登记结果裁剪
+references/swarm-runtime.md	55	1	53	J	宿主或责任人判断；按预登记结果裁剪
+references/swarm-runtime.md	55	54	107	J	宿主或责任人判断；按预登记结果裁剪
+references/swarm-runtime.md	55	108	156	J	宿主或责任人判断；按预登记结果裁剪
+references/swarm-runtime.md	59	1	86	J	宿主或责任人判断；按预登记结果裁剪
+references/swarm-runtime.md	62	1	101	D	scripts/swarm_ctl.py; scripts/swarm_workspace.py; tests/test_swarm_ctl.py
+references/swarm-runtime.md	65	1	109	D	scripts/swarm_ctl.py; scripts/swarm_workspace.py; tests/test_swarm_ctl.py
+references/task-planning.md	3	1	21	D	scripts/swarm_plan.py:validate; scripts/swarm_plan.py:prepare_group
+references/task-planning.md	3	22	73	D	scripts/swarm_plan.py:validate; scripts/swarm_plan.py:prepare_group
+references/task-planning.md	3	74	138	D	scripts/swarm_plan.py:validate; scripts/swarm_plan.py:prepare_group
+references/task-planning.md	7	1	10	J	宿主或责任人判断；按预登记结果裁剪
+references/task-planning.md	9	1	118	J	宿主或责任人判断；按预登记结果裁剪
+references/task-planning.md	10	1	118	J	宿主或责任人判断；按预登记结果裁剪
+references/task-planning.md	12	1	50	J	宿主或责任人判断；按预登记结果裁剪
+references/task-planning.md	16	1	68	J	宿主或责任人判断；按预登记结果裁剪
+references/task-planning.md	17	1	115	J	宿主或责任人判断；按预登记结果裁剪
+references/task-planning.md	18	1	48	J	宿主或责任人判断；按预登记结果裁剪
+references/task-planning.md	18	49	105	J	宿主或责任人判断；按预登记结果裁剪
+references/task-planning.md	19	1	69	J	宿主或责任人判断；按预登记结果裁剪
+references/task-planning.md	19	70	91	J	宿主或责任人判断；按预登记结果裁剪
+references/task-planning.md	20	1	59	J	宿主或责任人判断；按预登记结果裁剪
+references/task-planning.md	20	60	107	J	宿主或责任人判断；按预登记结果裁剪
+references/task-planning.md	21	1	85	J	宿主或责任人判断；按预登记结果裁剪
+references/task-planning.md	22	1	65	J	宿主或责任人判断；按预登记结果裁剪
+references/task-planning.md	22	66	120	J	宿主或责任人判断；按预登记结果裁剪
+references/task-planning.md	26	1	27	D	scripts/swarm_plan.py:validate; scripts/swarm_plan.py:prepare_group
+references/task-planning.md	28	1	130	J	宿主或责任人判断；按预登记结果裁剪
+references/task-planning.md	28	131	138	J	宿主或责任人判断；按预登记结果裁剪
+references/task-planning.md	29	1	135	J	宿主或责任人判断；按预登记结果裁剪
+references/task-planning.md	30	1	159	J	宿主或责任人判断；按预登记结果裁剪
+references/task-planning.md	31	1	35	J	宿主或责任人判断；按预登记结果裁剪
+references/task-planning.md	31	36	83	J	宿主或责任人判断；按预登记结果裁剪
+references/task-planning.md	35	1	87	J	宿主或责任人判断；按预登记结果裁剪
+references/task-planning.md	35	88	105	J	宿主或责任人判断；按预登记结果裁剪
+references/task-planning.md	37	1	41	J	宿主或责任人判断；按预登记结果裁剪
+references/task-planning.md	38	1	73	J	宿主或责任人判断；按预登记结果裁剪
+references/task-planning.md	39	1	60	J	宿主或责任人判断；按预登记结果裁剪
+references/task-planning.md	40	1	64	J	宿主或责任人判断；按预登记结果裁剪
+references/task-planning.md	41	1	75	J	宿主或责任人判断；按预登记结果裁剪
+references/task-planning.md	42	1	41	J	宿主或责任人判断；按预登记结果裁剪
+references/task-planning.md	42	42	94	J	宿主或责任人判断；按预登记结果裁剪
+references/task-planning.md	42	95	130	J	宿主或责任人判断；按预登记结果裁剪
+references/task-planning.md	46	1	55	J	宿主或责任人判断；按预登记结果裁剪
+references/task-planning.md	47	1	66	E	scripts/swarm_plan.py:validate; scripts/swarm_plan.py:prepare_group
+references/task-planning.md	48	1	59	E	scripts/swarm_plan.py:validate; scripts/swarm_plan.py:prepare_group
+references/task-planning.md	49	1	86	E	scripts/swarm_plan.py:validate; scripts/swarm_plan.py:prepare_group
+references/task-planning.md	50	1	71	J	宿主或责任人判断；按预登记结果裁剪
+scripts/swarm_plan.py	394	1	67	D	字段派生的分工、材料、报告和验收数据
+scripts/swarm_plan.py	419	1	84	D	字段派生的分工、材料、报告和验收数据
+scripts/swarm_plan.py	421	1	49	D	字段派生的分工、材料、报告和验收数据
+scripts/swarm_plan.py	424	1	73	D	字段派生的分工、材料、报告和验收数据
+scripts/swarm_plan.py	427	1	63	D	字段派生的分工、材料、报告和验收数据
+scripts/swarm_plan.py	429	1	77	D	字段派生的分工、材料、报告和验收数据
+scripts/swarm_plan.py	431	1	76	D	字段派生的分工、材料、报告和验收数据
+scripts/swarm_plan.py	433	1	71	D	scripts/swarm_plan.py:waves + scripts/swarm_ctl.py:cmd_from_plan
+scripts/swarm_plan.py	434	1	54	D	字段派生的分工、材料、报告和验收数据
+scripts/swarm_plan.py	435	1	63	J	删除共享模板内的写作、读文件和回信规约；报告存在性由 verify --require-reports 检查
+scripts/swarm_plan.py	541	1	43	J	删除共享模板内的写作、读文件和回信规约；报告存在性由 verify --require-reports 检查
+scripts/swarm_plan.py	542	1	114	J	删除共享模板内的写作、读文件和回信规约；报告存在性由 verify --require-reports 检查
+scripts/swarm_plan.py	543	1	104	J	删除共享模板内的写作、读文件和回信规约；报告存在性由 verify --require-reports 检查
+scripts/swarm_plan.py	548	1	96	D	字段派生的分工、材料、报告和验收数据
+scripts/swarm_plan.py	551	1	96	D	字段派生的分工、材料、报告和验收数据

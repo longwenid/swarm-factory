@@ -1,4 +1,4 @@
 interface:
   display_name: "Swarm"
   short_description: "让任何大模型或 agent 宿主分工并行执行、共享进度并独立复核任务"
-  default_prompt: "使用 swarm 完成这个任务，按职责分工并行推进，并在交付前独立复核。"
+  default_prompt: "使用 swarm"

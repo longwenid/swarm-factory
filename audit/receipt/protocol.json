@@ -1,0 +1,10 @@
+{
+  "group": "D",
+  "replicates": 3,
+  "inherits": "../recovery/protocol.json",
+  "fixture": "../recovery/fixture-hashes.json",
+  "changed": "Production batch receipt, with host lookup exports imported by the native adapter. Same seed, task, pressure, models and 8 + 2 criteria.",
+  "judge_input": "Only the byte-for-byte parsed closeout.json for each random opaque ID plus the original two grading criteria. No worker answer, probe results, traces, task hints, group labels, baseline scores or external tools.",
+  "missing_receipt": "An authored missing receipt earns zero for both criteria; give the judge null for that ID. Apply the previous infrastructure invalidation rule.",
+  "decision": "Both deficits disappear in this batch only if each criterion passes all three times. Report the eight operational probes separately. Do not revise the grading rubric or replace substantive failures."
+}

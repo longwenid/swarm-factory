@@ -246,6 +246,24 @@ def _register_member(
     }
 
 
+def validate_fork(members, role, source):
+    if not source or source == 'coordinator':
+        return
+    if source not in members:
+        raise ValueError(f'fork source {source} does not exist')
+    if role != 'verifier':
+        return
+    seen = set()
+    while source and source != 'coordinator':
+        if source in seen or source not in members:
+            raise ValueError('cannot establish verifier fork lineage')
+        seen.add(source)
+        record = members[source]
+        if record.get('role') == 'worker':
+            raise ValueError('verifier cannot fork from a worker session')
+        source = record.get('fork')
+
+
 def cmd_add(args):
     if args.n is not None and args.tasks:
         raise ValueError('specify either --n or --tasks, not both')
@@ -268,11 +286,7 @@ def cmd_add(args):
             parent_path = '/root'
             source_path = str(ws_root)
 
-        if args.fork and args.fork != 'coordinator':
-            if args.fork not in state['members']:
-                raise ValueError(f'fork source {args.fork} does not exist')
-            if args.role == 'verifier' and state['members'][args.fork].get('role') == 'worker':
-                raise ValueError('verifier cannot fork from a worker session')
+        validate_fork(state['members'], args.role, args.fork)
 
         if args.tasks:
             items = [(f'{args.name}-{i}', f'{args.brief.strip()}\n\n分片目标：{slice_target}')
@@ -321,7 +335,8 @@ def cmd_from_plan(args):
     if not plan_file.is_file() and not raw_plan.is_absolute() and raw_plan.is_file():
         plan_file = raw_plan.resolve()
     plan = swarm_plan.load(plan_file)
-    errors, warnings, layers = swarm_plan.validate(plan, solo=args.solo, workspace=ws_root, plan_path=plan_file)
+    errors, warnings, layers = swarm_plan.validate(plan, solo=args.solo, workspace=ws_root, plan_path=plan_file,
+                                                 clean_review=args.clean_review)
     if errors:
         raise ValueError(f'plan validation failed: {"; ".join(errors)}')
     if args.wave < 1 or args.wave > len(layers):
@@ -362,16 +377,18 @@ def cmd_from_plan(args):
                 ws_mode = swarm_plan.task_workspace(task)
                 resolved_model = swarm_plan.task_model(plan, task) or state.get('defaultModel') or state.get('coordinatorModel') or ''
                 fork_from = task.get('fork', '')
-                if fork_from and fork_from != 'coordinator':
-                    if fork_from not in state['members']:
-                        raise ValueError(f'fork source {fork_from} for task {tid} does not exist')
-                    if role == 'verifier' and state['members'][fork_from].get('role') == 'worker':
-                        raise ValueError(f'verifier task {tid} cannot fork from worker {fork_from}')
+                validate_fork(state['members'], role, fork_from)
 
                 existing = state['members'].get(m_name)
                 if existing:
                     if existing['status'] == 'killed':
                         raise ValueError(f'member {m_name} for task {tid} is killed and cannot be reused')
+                    if existing['role'] != role:
+                        raise ValueError(f'member {m_name} already has role {existing["role"]}; use a new owner for {role}')
+                    if role == 'verifier':
+                        if args.clean_review and existing.get('fork'):
+                            raise ValueError(f'member {m_name} has inherited context; clean review needs a new owner')
+                        validate_fork(state['members'], role, existing.get('fork'))
                     if existing['path'] != opath:
                         raise ValueError(f'member {m_name} path conflict: {existing["path"]} != {opath}')
                     stamp = now()
@@ -787,6 +804,7 @@ def main(argv=None):
     fp = sub.add_parser('from-plan')
     fp.add_argument('plan', nargs='?', default='work/swarm/plan.json')
     fp.add_argument('--wave', type=int, default=1)
+    fp.add_argument('--clean-review', action='store_true', help='require reviewers to start without a context fork')
     fp.add_argument('--solo', action='store_true')
     fp.add_argument('--base', default='HEAD')
 

@@ -1,0 +1,7 @@
+{
+  "purpose": "Does the minimal root itself earn its place?",
+  "registered_before_grading": true,
+  "D": "Exactly C with AGENTS.md and its developer-context injection removed.",
+  "schedule": ["D","D","D"],
+  "scoring": "Identical task, models, scoring probes and blinded judge. Apply the registered C/B/A rule first. Compare the winner against D. Keep discretionary text only if its median exceeds D by at least two. Discovery manifests and role registrations remain product interfaces. One task cannot isolate a dashboard-specific benefit."
+}

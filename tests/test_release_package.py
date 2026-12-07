@@ -125,6 +125,16 @@ class ReleasePackageTests(unittest.TestCase):
                 expected = original.replace(b'name: swarm', f'name: "{alias}"'.encode(), 1)
                 self.assertEqual(release._rewrite_skill_name(original, alias), expected)
 
+    def test_manifest_entrypoint_routes_public_tools_from_another_workspace(self):
+        import subprocess, sys
+        entry = json.loads((self.root / 'RELEASE.json').read_text())['entrypoint']
+        self.assertIn(f'  entrypoint: {entry}\n', (self.root / 'SKILL.md').read_text())
+        for command in ('plan', 'board', 'ctl', 'workspace', 'bus', 'events', 'materials', 'batch'):
+            with self.subTest(command=command):
+                output = subprocess.check_output([sys.executable, self.root / entry, command, '--help'],
+                                                 cwd=self.temp.name, text=True)
+                self.assertIn(f'swarm_{command}.py', output)
+
     def test_owner_can_replace_license_candidate(self):
         candidate = self.root / 'LICENSE.example'
         if candidate.exists():

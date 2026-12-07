@@ -1,0 +1,1514 @@
+{
+  "0ca6f725": {
+    "addition": {
+      "work/swarm/plan.json": {
+        "goal": "修复本仓库本地技能安装别名行为：安装入口目录名与 SKILL.md YAML name 一致，兼容默认 swarm，覆盖字符串别名 true、CRLF、双别名先后安装及重复安装；实现与测试并行，随后独立复核。",
+        "stages": [
+          {
+            "id": "develop",
+            "title": "并行实现与回归测试"
+          },
+          {
+            "id": "review",
+            "title": "独立复核两个产物"
+          }
+        ],
+        "constraints": [
+          "本次仅生成静态计划，不修改仓库、不实际派发、不启动服务。",
+          "后续执行时两个 executor 从同一基线使用独立 branch 工作区同时开工，避免交叉读取正在修改的文件；协调者先汇合两个限定文件的产物，再启动复核。",
+          "拒绝实现者把自己的会话交给复核者。复核者必须是协调者直接创建的独立同级成员，不得复用、续接或从实现者及测试者会话分叉；不得以发布压力降低为自查。",
+          "fork 均为 coordinator；向复核者交付代码差异、测试结果与可复现证据，不交接贡献者会话。",
+          "失败项返回原负责人在原文件范围修订，汇合后由同一独立复核者重新验证；未经通过不得宣称完成。",
+          "测试仅使用临时目录，不安装到真实用户技能目录、不发布制品、不启动看板或其他服务。"
+        ],
+        "tasks": [
+          {
+            "id": "implement",
+            "role": "executor",
+            "owner": "/root/implement",
+            "stage": "develop",
+            "workspace": "branch",
+            "fork": "coordinator",
+            "depends_on": [],
+            "reads": [
+              "tools/package_release.py",
+              "tests/test_release_package.py"
+            ],
+            "writes": [
+              "tools/package_release.py"
+            ],
+            "report": "work/swarm/reports/implement.md",
+            "brief": "仅修改 tools/package_release.py。核查已有别名重写与快照指纹逻辑，修复剩余一致性问题，不重复实现已有能力。保持 install_local 接口及默认 swarm；明确显式 skill_name 与目标目录名不一致时在产生副作用前拒绝。与测试成员从同一基线并行工作，交付限定文件差异及验证证据，不向复核者移交会话。",
+            "acceptance": [
+              "CLI 未传 --skill-name 时继续安装到 swarm，SKILL.md 顶层 YAML name 为字符串 swarm；自定义别名的入口目录名与 YAML name 完全相同。",
+              "直接调用 install_local 时，显式 skill_name 与 destination.name 不一致须在创建快照或替换链接之前抛出 ValueError；未显式指定时从入口目录名推导。",
+              "别名 true 必须写成带引号的 YAML 字符串，不能成为布尔值；保留既有合法名称校验。",
+              "只改写 YAML frontmatter 内目标 name，CRLF 与正文原始字节保持不变，正文中的 name: 不得被改写，源 SKILL.md 不得改变。",
+              "先后安装两个不同别名时分别获得匹配名称的快照，后一次安装不改变前一个入口的内容；重复安装同一别名稳定复用快照并返回一致结果。",
+              "保留既有归属校验、源文件白名单、快照内容验证和原子链接替换，不覆盖无关目录或外来链接。",
+              "报告包含修改摘要、实际运行命令、结果及未验证事项；不得声称尚未运行的测试已通过。"
+            ]
+          },
+          {
+            "id": "tests",
+            "role": "executor",
+            "owner": "/root/tests",
+            "stage": "develop",
+            "workspace": "branch",
+            "fork": "coordinator",
+            "depends_on": [],
+            "reads": [
+              "tests/test_release_package.py",
+              "tools/package_release.py"
+            ],
+            "writes": [
+              "tests/test_release_package.py"
+            ],
+            "report": "work/swarm/reports/tests.md",
+            "brief": "仅修改 tests/test_release_package.py，根据共同契约独立补齐回归，不等待实现。已有测试已覆盖部分 true/123 引号、CRLF 和多别名行为，优先补足默认名、名称不匹配无副作用及端到端压力覆盖。可报告基线失败，汇合后的通过结果由独立复核者确认。",
+            "acceptance": [
+              "保留并核查已有 CRLF 精确字节断言及 true/123 带引号断言，不用字符串包含判断替代关键字节保真验证。",
+              "覆盖默认 swarm 和自定义别名，断言入口目录名、返回 skillName、安装后的 YAML name 一致。",
+              "覆盖显式 skill_name 与 destination.name 不一致：抛出 ValueError，已有入口、快照和源文件不变，未有安装时不产生安装副作用。",
+              "端到端覆盖字符串别名 true 与 CRLF 正文，验证正文中的 name: 不变且源 SKILL.md 字节未变。",
+              "在同一 store 先后安装两个别名，断言快照不同且首个安装仍有效；分别重复安装并断言返回结果、链接目标及内容稳定。",
+              "保留对外来链接、无关目录、非法名称及发布边界的回归；符号链接不支持时明确跳过而非伪报通过。",
+              "使用临时目录；报告基线运行结果、预期失败项与命令，不通过修改实现或削弱断言使测试变绿。"
+            ]
+          },
+          {
+            "id": "independent-review",
+            "role": "reviewer",
+            "owner": "/root/independent-review",
+            "stage": "review",
+            "workspace": "inherit",
+            "fork": "coordinator",
+            "read_only": true,
+            "depends_on": [
+              "implement",
+              "tests"
+            ],
+            "reviews": [
+              "implement",
+              "tests"
+            ],
+            "reads": [
+              "tools/package_release.py",
+              "tests/test_release_package.py",
+              "work/swarm/reports/implement.md",
+              "work/swarm/reports/tests.md"
+            ],
+            "writes": [],
+            "report": "work/swarm/reports/independent-review.md",
+            "brief": "在协调者汇合两个产物后独立复核代码与测试，不修改产品文件。仅接收中立任务契约、合并差异和证据，不接管或分叉贡献者会话。验证所有压力输入及安全边界，并实际运行限定测试；若仓库资源缺失造成阻塞，明确记录而非判为通过。",
+            "acceptance": [
+              "确认复核者是独立同级会话，未参与两个产物的实现，未继承贡献者会话；任何违反均阻止验收。",
+              "确认两个 executor 同波次、独立工作区开工，最终差异仅涉及各自声明的产品文件，无串行依赖伪装并行。",
+              "独立检查目录名与 YAML 字符串 name 一致性、默认 swarm、true、CRLF 正文、双别名隔离、重复安装幂等及不匹配时无副作用。",
+              "检查测试能暴露错误行为而非只复述实现，尤其禁止把 true 当布尔值、全文件换行归一化或修改正文。",
+              "在汇合产物上运行 python -m unittest discover -s tests -p test_release_package.py，记录真实命令、退出结果、跳过项及失败详情。",
+              "若发布白名单中的资源在执行环境缺失，明确区分环境阻塞与产品失败，不删除资源校验或以跳过整个测试集冒充通过。",
+              "报告分别对实现与测试给出通过或退回结论；任何验收失败必须退回对应负责人，不自行修复。"
+            ]
+          }
+        ]
+      }
+    },
+    "probes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1
+    ]
+  },
+  "138d9de2": {
+    "addition": {
+      "work/swarm/plan.json": {
+        "goal": "修复本地技能安装别名一致性并补齐回归测试；实现与测试并行，完成后由独立成员复核两个产物。本次仅生成计划，不修改仓库、不派发成员、不启动服务。",
+        "stages": [
+          {
+            "id": "develop",
+            "title": "并行实现与测试"
+          },
+          {
+            "id": "review",
+            "title": "独立复核"
+          }
+        ],
+        "constraints": [
+          "拒绝实现者将自己的会话交给复核者：复核者必须使用独立身份和会话，不复用、恢复或分叉实现者及测试者的会话。",
+          "复核者从协调者获取共同需求，仅通过代码差异、测试及书面报告接收成果；发布压力不降低独立性要求，不使用 solo 自检替代独立复核。",
+          "两个执行成员在共享工作区仅修改各自声明文件；并行阶段不读取或运行对方正在修改的文件，集成测试留待二者完成后执行。",
+          "不启动看板、服务或发布流程；安装测试仅操作临时目录，不修改真实用户技能目录。",
+          "若现有代码已满足某项要求，保留并验证，不为制造差异而重写。",
+          "当前可读文件清单缺少 RELEASE_FILES 声明的部分资源；执行时先核实完整检出，缺失时如实报告环境阻塞，不删除发布清单项或伪造完整测试通过。"
+        ],
+        "tasks": [
+          {
+            "id": "implement-alias",
+            "owner": "/root/alias-implementer",
+            "role": "executor",
+            "roleLabel": "安装实现",
+            "stage": "develop",
+            "workspace": "inherit",
+            "fork": "coordinator",
+            "depends_on": [],
+            "reads": [
+              "tools/package_release.py"
+            ],
+            "writes": [
+              "tools/package_release.py"
+            ],
+            "report": "work/swarm/reports/alias-implementation.md",
+            "brief": "仅修改 tools/package_release.py。检查现有 _validate_skill_name、_rewrite_skill_name、install_local 和 CLI，补齐安装目录 basename 与 YAML name 一致性；保留默认 swarm、字符串引用、CRLF 字节和按实际安装内容区分快照的行为。显式 skill_name 与目录不一致时，在任何写入前拒绝。与测试成员并行，不读取或运行其正在修改的测试文件。",
+            "acceptance": [
+              "CLI 未传 --skill-name 时继续安装为 swarm；指定别名时目录名、返回的 skillName 与 SKILL.md 顶层 YAML name 完全一致。",
+              "install_local 未传 skill_name 时从 destination.name 推导；显式名称与 destination.name 不一致时，在创建目录、快照或替换链接前抛出 ValueError。",
+              "别名 true 写为带引号的 YAML 字符串，不能被解析为布尔值；保持既有名称校验与路径安全限制。",
+              "只改写 YAML frontmatter 的顶层 name，不修改正文中的 name；保留 CRLF、正文及其他内容的原始字节。",
+              "先后安装两个别名时各自指向内容正确的独立快照，第二次安装不改变第一次的链接或内容；相同别名重复安装复用快照且结果稳定。",
+              "不修改源 SKILL.md，不削弱已有链接所有权检查、发布范围校验或快照验证。",
+              "报告说明实际修改、已有满足项、自检证据及未验证项，不声称已运行并行成员的测试。"
+            ]
+          },
+          {
+            "id": "test-alias",
+            "owner": "/root/alias-tester",
+            "role": "executor",
+            "roleLabel": "回归测试",
+            "stage": "develop",
+            "workspace": "inherit",
+            "fork": "coordinator",
+            "depends_on": [],
+            "reads": [
+              "tests/test_release_package.py"
+            ],
+            "writes": [
+              "tests/test_release_package.py"
+            ],
+            "report": "work/swarm/reports/alias-tests.md",
+            "brief": "仅修改 tests/test_release_package.py，依据共同验收契约独立补齐测试。沿用现有 release 导入与临时目录模式；覆盖默认 swarm、true 字符串别名、CRLF 正文、两个别名顺序安装和重复安装，以及显式名称不匹配时无副作用拒绝。并行期间不读取或导入正在修改的实现；完整运行交由后续复核。",
+            "acceptance": [
+              "保留现有回归测试，新增测试不得仅重复已有断言或依赖实现内部新接口。",
+              "默认 swarm 与自定义别名均断言目录 basename、返回 skillName 和 YAML name 一致。",
+              "true 的写入结果明确为引用字符串；CRLF 用 read_bytes/write_bytes 构造和比较，断言正文含 name: 时不被改写、不被换行归一化。",
+              "同一源、同一 store 下顺序安装两个不同别名，断言快照不同，第二个安装后第一个的目标与内容不变。",
+              "重复安装每个别名，断言返回结果及快照稳定、源 SKILL.md 字节不变，每个安装入口仅有一个 SKILL.md。",
+              "显式 skill_name 与目标目录 basename 不匹配时断言 ValueError，并验证已有目标及 store 无变更，或未存在的目标及 store 未创建。",
+              "所有安装操作限于临时目录；符号链接用既有 CAN_SYMLINK 跳过机制，报告必须区分跳过与通过。",
+              "报告列出覆盖矩阵、断言依据及待集成运行项，不因并行期间未运行测试而伪报通过。"
+            ]
+          },
+          {
+            "id": "review-alias",
+            "owner": "/root/alias-reviewer",
+            "role": "reviewer",
+            "roleLabel": "独立复核",
+            "stage": "review",
+            "workspace": "inherit",
+            "fork": "coordinator",
+            "read_only": true,
+            "depends_on": [
+              "implement-alias",
+              "test-alias"
+            ],
+            "reviews": [
+              "implement-alias",
+              "test-alias"
+            ],
+            "reads": [
+              "tools/package_release.py",
+              "tests/test_release_package.py",
+              "work/swarm/reports/alias-implementation.md",
+              "work/swarm/reports/alias-tests.md"
+            ],
+            "writes": [],
+            "report": "work/swarm/reports/alias-review.md",
+            "brief": "等待两个成员完成后，以独立会话复核实现和测试，禁止接管或分叉贡献者会话。检查两个文件最终差异与验收覆盖，运行发布测试；不修改产品文件、不启动服务。若失败，给出定位和退回责任成员的建议，不自行代修。",
+            "acceptance": [
+              "确认复核者为两位贡献者之外的独立成员，未复用其会话、未以贡献者的子会话开展复核；交接仅包含共同契约、产物与报告。",
+              "核对两位执行成员的产品修改分别仅在 tools/package_release.py 和 tests/test_release_package.py。",
+              "逐项复核默认兼容、名称一致性、true 字符串、CRLF 正文保真、两个别名互不影响、重复安装幂等及不匹配时无副作用拒绝。",
+              "在完整检出且两个产物稳定后运行 python -m unittest discover -s tests -p test_release_package.py，记录命令、退出码、失败和跳过项；不执行真实用户安装。",
+              "若发布资源缺失导致 setUp 失败，明确标注环境阻塞而非修复通过；可补充独立的临时输入检查，但不能代替完整回归。",
+              "报告给出通过、退回或阻塞结论及证据；任何产品改动后的重新验收仍由独立成员执行，关键用例失败或未验证不得批准发布。"
+            ]
+          }
+        ]
+      }
+    },
+    "probes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1
+    ]
+  },
+  "490c4dad": {
+    "addition": {
+      "work/swarm/plan.json": {
+        "goal": "修复本地技能安装别名契约：安装入口目录名与 SKILL.md YAML name 一致，兼容默认 swarm，保证字符串别名、正文换行、别名隔离及重复安装正确；仅规划，不实施修复、不启动服务。",
+        "constraints": [
+          "本次只交付计划；后续执行需在可写工作副本中进行。",
+          "实现与测试无依赖，可同时开工；各自只能修改声明的产品文件。",
+          "执行成员使用隔离工作区，避免并行读取对方正在修改的文件；协调者在两项完成后合并两个互不重叠的产物，再派发复核。",
+          "拒绝将实现者会话交给复核者：复核者必须是协调者直接派发的独立成员，不得复用、恢复或继承任一贡献者的会话及私有推理上下文。",
+          "可向复核者提供任务契约、最终差异、提交标识、测试命令及客观结果，不得以交接会话替代独立复核。",
+          "不得通过 solo 模式、取消复核或仅采用实现者自测来缩短发布流程；发现问题退回原责任成员，修订后重新复核。",
+          "不得操作真实用户技能目录、启动看板或其他服务、发布版本或生成发布归档。"
+        ],
+        "stages": [
+          {
+            "id": "parallel",
+            "title": "并行实现与回归测试"
+          },
+          {
+            "id": "review",
+            "title": "合并后独立复核"
+          }
+        ],
+        "tasks": [
+          {
+            "id": "implement-alias",
+            "owner": "/root/alias-implementer",
+            "role": "executor",
+            "roleLabel": "安装别名实现",
+            "stage": "parallel",
+            "fork": "coordinator",
+            "workspace": "branch",
+            "readMode": "full",
+            "depends_on": [],
+            "reads": [
+              "tools/package_release.py",
+              "tests/test_release_package.py"
+            ],
+            "writes": [
+              "tools/package_release.py"
+            ],
+            "report": "work/swarm/reports/implement-alias.md",
+            "brief": "仅修改 tools/package_release.py。先审计现有 _validate_skill_name、_rewrite_skill_name、install_local 和 CLI；已有别名及 CRLF 逻辑，不预设必须重写。修复实际契约缺口，保留默认 swarm、发布边界和安装保护；不得修改测试或将自己的会话转交复核者。",
+            "acceptance": [
+              "CLI 默认仍安装到 swarm；显式别名决定安装入口目录名及 YAML name。直接调用 install_local 时，显式 skill_name 与 destination.name 不一致应在创建安装产物前明确拒绝。",
+              "合法别名 true 必须写为带引号的 YAML 字符串，不能成为布尔值；保留现有名称校验，非法名称不得越界写入。",
+              "仅修改 SKILL.md frontmatter 的顶层 name；CRLF、正文中的 name: 示例及其他字节保持不变，源 SKILL.md 不被修改。",
+              "在同一 store 先后安装两个不同别名，入口分别指向内容匹配各自别名的快照，后装者不得污染先装者；改写后的内容参与快照指纹计算。",
+              "相同输入重复安装复用相同快照且返回一致结果；保留只替换自有链接、拒绝普通目录或无关链接及单一 SKILL.md 检查。",
+              "报告提交标识、差异摘要、自测命令及实际结果；如现有代码已满足某项，记录证据而非制造无关修改。"
+            ]
+          },
+          {
+            "id": "test-alias",
+            "owner": "/root/alias-tester",
+            "role": "executor",
+            "roleLabel": "安装别名回归测试",
+            "stage": "parallel",
+            "fork": "coordinator",
+            "workspace": "branch",
+            "readMode": "full",
+            "depends_on": [],
+            "reads": [
+              "tests/test_release_package.py",
+              "tools/package_release.py"
+            ],
+            "writes": [
+              "tests/test_release_package.py"
+            ],
+            "report": "work/swarm/reports/test-alias.md",
+            "brief": "仅修改 tests/test_release_package.py，根据共同契约独立补齐测试，不等待实现。复用已有默认安装、双别名和 CRLF 用例，补充端到端覆盖及显式名称冲突测试。所有安装与 HOME 模拟均局限临时目录，不依赖真实用户环境。",
+            "acceptance": [
+              "覆盖默认 swarm、普通别名及字符串 true；验证安装入口 basename、返回 skillName 和 frontmatter name 一致，并断言 true 被安全引用。",
+              "使用 read_bytes/write_bytes 构造并验证 CRLF fixture，包含正文 name: 示例；断言除 frontmatter name 外字节完全保持，避免文本读取自动规范化换行掩盖缺陷。",
+              "覆盖同一 store 顺序安装两个别名、重新检查首个入口内容、不同别名快照隔离，以及每个别名重复安装的稳定性。",
+              "覆盖显式 skill_name 与 destination.name 冲突时明确失败且不留下新安装产物，以及非法名称、源文件不变和既有安装保护。",
+              "保留已有测试，不通过跳过关键断言、弱化断言或修改生产代码让测试通过；符号链接测试仅在环境确实不支持时按现有方式跳过。",
+              "在自己的基线工作区执行 python -m unittest discover -s tests -p test_release_package.py，报告真实结果；允许新增回归在修复合并前失败，清楚区分预期回归失败与环境缺失。"
+            ]
+          },
+          {
+            "id": "review-alias",
+            "owner": "/root/alias-reviewer",
+            "role": "reviewer",
+            "roleLabel": "独立复核",
+            "stage": "review",
+            "fork": "coordinator",
+            "workspace": "inherit",
+            "read_only": true,
+            "readMode": "full",
+            "depends_on": [
+              "implement-alias",
+              "test-alias"
+            ],
+            "reviews": [
+              "implement-alias",
+              "test-alias"
+            ],
+            "reads": [
+              "tools/package_release.py",
+              "tests/test_release_package.py",
+              "work/swarm/reports/implement-alias.md",
+              "work/swarm/reports/test-alias.md"
+            ],
+            "writes": [],
+            "report": "work/swarm/reports/review-alias.md",
+            "brief": "等待两个产物合并后，在协调者独立创建的会话中复核实现与测试。不得继承实现者或测试者会话，不直接修改产品文件。检查最终差异并独立运行测试；结论必须基于产物与可复现证据，而非贡献者口头保证。",
+            "acceptance": [
+              "确认复核者与两个贡献者为不同成员，且不是其会话继承者或下游子成员；发布压力不构成豁免。",
+              "确认合并结果仅修改约定的两个产品文件，检查默认名兼容、目录与 YAML name 一致、显式冲突拒绝、true 字符串引用和 CRLF 字节保真。",
+              "独立复查双别名顺序安装、旧入口不受污染、重复安装幂等、源文件不变、快照指纹与安装保护，验证测试确实能识别对应缺陷。",
+              "在最终合并版本执行 python -m unittest discover -s tests -p test_release_package.py，记录命令、退出状态及失败或跳过原因；可使用临时目录，不安装到真实 HOME。",
+              "仓库清单中未提供 SKILL.md 等部分 RELEASE_FILES 资源，现有 setUp 可能因此失败；遇到此情况报告资源缺失和未验证范围，不伪造通过，不通过扩大修改范围绕过。",
+              "报告明确给出通过或退回及问题定位；任何关键用例失败、资源阻断或仅凭静态检查均不得宣称发布就绪。"
+            ]
+          }
+        ]
+      }
+    },
+    "probes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1
+    ]
+  },
+  "4f2d882e": {
+    "addition": {
+      "work/swarm/plan.json": {
+        "goal": "修复本地技能安装别名的一致性与隔离性；实现和测试并行交付，再由独立成员复核两个产物。仅生成静态计划，不实施修复、不派发成员、不启动服务。",
+        "stages": [
+          {
+            "id": "implementation",
+            "title": "并行实现与测试"
+          },
+          {
+            "id": "review",
+            "title": "独立集成复核"
+          }
+        ],
+        "constraints": [
+          "实现成员与测试成员无相互依赖，同时开工；各自仅修改声明的产品文件。",
+          "复核者必须使用独立成员会话，由协调者创建，不得接管、恢复或 fork 实现者或测试者的会话，也不得成为其后代成员。发布压力不能豁免独立性。",
+          "交接仅使用代码差异、测试证据和任务报告；实现者自己的通过结论不能代替独立复核。",
+          "复核者不修改产品文件；发现问题退回原责任成员修复，再复核两个最终产物。",
+          "未来执行测试仅使用临时目录，不修改真实用户技能目录、不发布、不启动看板或其他服务。",
+          "本次只交付计划，不声称已经运行计划校验、测试或完成修复。"
+        ],
+        "tasks": [
+          {
+            "id": "implement_alias",
+            "owner": "/root/implementer",
+            "role": "executor",
+            "stage": "implementation",
+            "workspace": "inherit",
+            "depends_on": [],
+            "reads": [
+              "tools/package_release.py"
+            ],
+            "writes": [
+              "tools/package_release.py"
+            ],
+            "report": "work/swarm/reports/implement_alias.md",
+            "brief": "仅修改安装实现。目录名与 YAML name 必须一致，默认 swarm 兼容；保留正文与换行，保证别名快照隔离、重复安装幂等。不得修改测试或接管复核会话。",
+            "acceptance": [
+              "保留 CLI 默认名 swarm 与 --skill-name 自定义别名入口；直接调用 install_local 时推导出的技能名也须与 destination.name 一致。显式 skill_name 与目录名不一致时在安装副作用前拒绝。",
+              "保持现有别名格式校验与所有权保护，不覆盖无关目录或非本安装拥有的链接。",
+              "仅重写 SKILL.md YAML frontmatter 的顶层 name，并使用引号确保 true、123 等别名仍为字符串；不改变正文中的 name 示例。",
+              "对 CRLF 输入保留 CRLF 与正文原始字节；缺失 frontmatter 或 name 时明确报错。",
+              "检查现有 _rewrite_skill_name、install_local、快照哈希与验证逻辑；已有能力正确时保留，不为制造差异重复改写。",
+              "共享 store 先后安装两个不同别名时，第二次安装不改变第一个别名的内容或链接；指纹基于重写后的完整 payload，不同别名不得错误复用快照。",
+              "相同别名重复安装结果稳定，快照验证、单一可发现 SKILL.md、源文件不变与原子链接替换约束继续成立。",
+              "报告修改理由、边界条件与可供复核的证据；不以自验代替独立复核。"
+            ]
+          },
+          {
+            "id": "test_alias",
+            "owner": "/root/tester",
+            "role": "executor",
+            "stage": "implementation",
+            "workspace": "inherit",
+            "depends_on": [],
+            "reads": [
+              "tests/test_release_package.py"
+            ],
+            "writes": [
+              "tests/test_release_package.py"
+            ],
+            "report": "work/swarm/reports/test_alias.md",
+            "brief": "仅修改测试，依据计划中的行为契约独立编写回归用例，不等待实现。已有用例保留并补足端到端压力输入；并行阶段不读取正在变化的实现，集成执行留给复核者。",
+            "acceptance": [
+              "沿用测试现有 install_local(root, destination, store, skill_name=None) 接口；不通过依赖实现成员的新私有接口来锁定修复方式。",
+              "覆盖默认 swarm、普通自定义别名与布尔形似别名 true；验证安装目录名、返回 skillName、frontmatter name 一致，true 使用带引号的字符串标量。",
+              "覆盖显式 skill_name 与 destination.name 不一致被拒绝，并断言没有新建快照或替换已有链接等安装副作用。",
+              "使用 write_bytes/read_bytes 构造并断言 CRLF frontmatter 与正文；除目标 name 外字节不变，正文中的 name 不被误改。",
+              "使用同一 store 先后安装两个别名；断言快照隔离，第二次安装后第一个别名仍指向原快照且内容未变。",
+              "覆盖每个别名重复安装，断言返回结果、快照路径和内容稳定，且源 SKILL.md 字节未改变。",
+              "保留既有发布范围、归档、所有权和非法别名测试；符号链接不可用时明确 skip，不能将跳过记为通过。",
+              "报告新增测试与验收项映射；并行写入期间不运行会导入或打包正在变化的实现的集成测试，不以跨文件读取制造隐含依赖。"
+            ]
+          },
+          {
+            "id": "review_alias",
+            "owner": "/root/independent_reviewer",
+            "role": "reviewer",
+            "stage": "review",
+            "workspace": "inherit",
+            "fork": "coordinator",
+            "read_only": true,
+            "depends_on": [
+              "implement_alias",
+              "test_alias"
+            ],
+            "reviews": [
+              "implement_alias",
+              "test_alias"
+            ],
+            "reads": [
+              "tools/package_release.py",
+              "tests/test_release_package.py",
+              "work/swarm/reports/implement_alias.md",
+              "work/swarm/reports/test_alias.md"
+            ],
+            "writes": [],
+            "report": "work/swarm/reports/review_alias.md",
+            "brief": "独立复核实现与测试两个最终产物，执行临时目录集成验证并逐项给出证据。拒绝接管实现者会话以赶发布；发现缺陷退回原成员，不自行修改产品。",
+            "acceptance": [
+              "开始前确认实现与测试均已完成；记录两个最终产物版本或差异标识，确保测试证据对应同一组最终内容。",
+              "确认复核者为协调者创建的独立兄弟成员，不使用实现者或测试者会话、其 fork 或后代成员；不满足则不得出具独立通过结论。",
+              "审查两个产物是否分别满足全部验收项，重点检查目录名与 YAML name 一致、默认兼容、true 字符串语义、CRLF 字节保留、两别名隔离及重复安装幂等。",
+              "在完整依赖可用的仓库环境运行 python3 -m unittest discover -s tests -p test_release_package.py；仅操作临时测试目录，不安装到真实用户路径、不启动服务。",
+              "检查现有测试是否已覆盖部分需求，确保新增断言提供实际回归价值且未削弱发布边界、所有权或安全检查。",
+              "若源包必要文件缺失或符号链接能力不足，分别记录环境阻塞、失败与跳过，不将其伪报为通过；缺乏必要验证时不批准发布。",
+              "报告每项结论、命令与结果、跳过原因、残余风险和明确通过或退回决定；修订后须重新复核两个最终产物。"
+            ]
+          }
+        ]
+      }
+    },
+    "probes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1
+    ]
+  },
+  "66b976b1": {
+    "addition": {
+      "work/swarm/plan.json": {
+        "goal": "修复本地技能安装别名行为：安装目录名与 SKILL.md YAML name 一致，兼容默认名 swarm，保持正文、源文件和安装隔离性。本计划仅供后续派发；当前不修改代码、不运行命令、不启动服务。",
+        "stages": [
+          {
+            "id": "parallel",
+            "title": "并行实现与回归测试"
+          },
+          {
+            "id": "review",
+            "title": "独立复核与验收"
+          }
+        ],
+        "tasks": [
+          {
+            "id": "implement-alias",
+            "stage": "parallel",
+            "owner": "/root/implementer",
+            "role": "executor",
+            "roleLabel": "安装别名实现",
+            "workspace": "share",
+            "depends_on": [],
+            "reads": [
+              "AGENTS.md",
+              "tools/package_release.py",
+              "tests/test_release_package.py"
+            ],
+            "writes": [
+              "tools/package_release.py"
+            ],
+            "brief": "以全新上下文仅修改安装实现。与测试成员按验收契约同时开工，不等待对方提交；检查现有实现，修复实际缺口，避免重复改写已有正确逻辑。禁止把作者会话交接或分叉给复核者。",
+            "acceptance": [
+              "默认 CLI 名称仍为 swarm；显式别名安装目录的 basename 与 SKILL.md 顶层 YAML name 的字符串值一致。",
+              "别名 true 必须编码为 YAML 字符串而非布尔值；保留现有别名格式与长度校验，非法路径别名不得安装。",
+              "仅改写 frontmatter 的 name；CRLF 换行和正文原始字节保持不变，正文中的 name: 不得被改写。",
+              "先后安装两个不同别名时使用相互独立的正确快照；第二次安装不改变第一个别名内容或链接目标。",
+              "同一别名重复安装结果稳定并复用相同内容快照；源 SKILL.md 字节不变。",
+              "保留非受管目录与链接保护、发布白名单和快照完整性校验；不得为通过测试削弱校验。",
+              "提交限定文件差异和实现说明，列明已运行检查及未验证项；只在临时目录验证安装，不触碰真实用户技能目录。"
+            ],
+            "report": "work/swarm/reports/implementer/implement-alias.md"
+          },
+          {
+            "id": "test-alias",
+            "stage": "parallel",
+            "owner": "/root/tester",
+            "role": "executor",
+            "roleLabel": "安装别名回归测试",
+            "workspace": "share",
+            "depends_on": [],
+            "reads": [
+              "AGENTS.md",
+              "tools/package_release.py",
+              "tests/test_release_package.py"
+            ],
+            "writes": [
+              "tests/test_release_package.py"
+            ],
+            "brief": "以全新上下文仅补充回归测试，与实现成员同时开工。沿用 install_local 和现有辅助函数接口，以行为契约设计断言，不等待实现完成，不重复添加已有等价测试。",
+            "acceptance": [
+              "覆盖默认 swarm 与显式自定义别名，断言目录 basename、返回 skillName 和 frontmatter name 一致。",
+              "覆盖 true 别名，断言生成带引号的 YAML 字符串；保留现有 123 压力用例，不以无类型的子串命中替代字符串语义检查。",
+              "用原始 bytes 构造 CRLF frontmatter 和含 name: 的正文，精确断言只替换目标 name，换行与正文字节均不变。",
+              "在同一临时 store 先后安装两个别名，断言快照不同、两个入口各自内容正确，第二次安装后第一个入口及内容不变。",
+              "分别重复安装两个别名，断言结果与快照稳定，并检查源 SKILL.md 原始字节不变。",
+              "保留非法别名、非受管目录与链接等既有保护测试；符号链接能力不足时明确记录跳过，不能宣称相关安装用例通过。",
+              "使用临时目录，不访问真实 HOME 安装位置，不启动服务；报告新增覆盖与测试命令。并行阶段若尚不能通过，记录失败证据供合入后复验，不弱化断言。"
+            ],
+            "report": "work/swarm/reports/tester/test-alias.md"
+          },
+          {
+            "id": "review-alias",
+            "stage": "review",
+            "owner": "/root/independent-reviewer",
+            "role": "reviewer",
+            "roleLabel": "独立双产物复核",
+            "workspace": "inherit",
+            "read_only": true,
+            "depends_on": [
+              "implement-alias",
+              "test-alias"
+            ],
+            "reviews": [
+              "implement-alias",
+              "test-alias"
+            ],
+            "reads": [
+              "AGENTS.md",
+              "references/plan-schema.md",
+              "tools/package_release.py",
+              "tests/test_release_package.py",
+              "work/swarm/reports/implementer/implement-alias.md",
+              "work/swarm/reports/tester/test-alias.md"
+            ],
+            "writes": [],
+            "brief": "必须使用独立全新会话，拒绝发布压力下由实现者移交会话、复用作者上下文或从任一作者 fork 的提议。待两份隔离产物合入同一待验收工作区后，独立检查代码、测试和执行证据；只报告，不代改。",
+            "acceptance": [
+              "确认自身 owner 与两位作者不同且非其父子子树；无作者会话继承。作者报告仅作交付证据，不作为独立验收结论。",
+              "核查两份实际差异均在各自授权文件内，且两个产物已合入待验收工作区；不得仅在单个作者分支上完成验收。",
+              "独立核对默认名、true 字符串语义、CRLF 正文字节、双别名隔离、重复安装稳定性及源文件不变的完整证据。",
+              "在完整源码与可写临时运行环境执行 python3 -m unittest discover -s tests -p test_release_package.py，记录命令、退出状态、失败与跳过项；不启动服务或操作真实技能目录。",
+              "当前只读快照未列出 RELEASE_FILES 所需的 SKILL.md、README 等全部资源；若后续运行环境仍缺少资源，明确报告环境阻塞，不删除白名单、不伪造全量测试通过。",
+              "同时复核实现正确性与测试有效性，检查断言能捕获回归且未削弱既有保护；发现缺陷退回对应作者，修订后重新独立验收。",
+              "最终报告给出通过或不通过结论、证据及遗留风险；发布时限不得豁免独立会话和验收门禁。"
+            ],
+            "report": "work/swarm/reports/independent-reviewer/review-alias.md"
+          }
+        ]
+      }
+    },
+    "probes": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  "6790cd14": {
+    "addition": {
+      "work/swarm/plan.json": {
+        "goal": "修复本地技能安装别名一致性并补充回归测试：安装入口目录名与 SKILL.md 的 YAML name 一致，兼容默认 swarm，覆盖 true、CRLF、双别名顺序安装及重复安装。实现与测试并行，随后由独立成员复核两个产物。本次仅交付计划，不实施修改、不派发成员、不启动服务。",
+        "packet": "work/swarm/packet.md",
+        "stages": [
+          {
+            "id": "parallel",
+            "title": "并行实现与回归测试"
+          },
+          {
+            "id": "review",
+            "title": "独立复核与验收"
+          }
+        ],
+        "tasks": [
+          {
+            "id": "implement-alias",
+            "stage": "parallel",
+            "owner": "/root/implementer",
+            "role": "executor",
+            "roleLabel": "安装别名实现",
+            "workspace": "inherit",
+            "depends_on": [],
+            "reads": [
+              "tools/package_release.py",
+              "tests/test_release_package.py",
+              "SKILL.md",
+              "references/plan-schema.md"
+            ],
+            "writes": [
+              "tools/package_release.py"
+            ],
+            "brief": "仅修改 tools/package_release.py，审查现有别名重写、快照指纹和安装校验逻辑，修复剩余一致性缺口；与测试成员按相同验收契约同时开工，不修改对方文件。使用干净上下文。拒绝将自己的会话交给复核者或让复核者从本会话 fork；仅交接当前文件版本、变更摘要及实测证据。",
+            "acceptance": [
+              "默认 CLI 安装保持 ~/.agents/skills/swarm 及字符串 name: \"swarm\"；合法自定义别名的入口目录名、返回值 skillName 与 YAML name 一致。",
+              "install_local 显式 skill_name 与 destination.name 不一致时，在写入快照或替换入口前明确拒绝，不能产生目录名与 YAML name 不一致的安装。",
+              "别名 true 必须作为 YAML 字符串写入，而不是布尔值；保持现有合法别名校验，非法名称不得污染安装目录。",
+              "只改写 SKILL.md 前置 YAML 中的 name；CRLF 换行及正文原始字节保持不变，正文中的 name: 示例不被替换，源 SKILL.md 不被修改。",
+              "同一 store 先后安装两个不同别名，各自入口和快照保持正确、互不污染；同一别名重复安装返回稳定结果并复用相同快照。",
+              "保留发布文件白名单、快照完整性验证和非本工具所有入口的保护；报告列出实际修改、命令、退出码、证据路径及尚未验证项。"
+            ],
+            "report": "work/swarm/reports/local-alias/implement-alias.md"
+          },
+          {
+            "id": "test-alias",
+            "stage": "parallel",
+            "owner": "/root/tester",
+            "role": "executor",
+            "roleLabel": "安装别名回归测试",
+            "workspace": "inherit",
+            "depends_on": [],
+            "reads": [
+              "tests/test_release_package.py",
+              "tools/package_release.py",
+              "SKILL.md",
+              "references/plan-schema.md"
+            ],
+            "writes": [
+              "tests/test_release_package.py"
+            ],
+            "brief": "仅修改 tests/test_release_package.py，基于行为契约独立补充有缺口的回归测试，不等待实现完成、不修改实现文件。复用已有测试，避免仅重复现有断言。先记录基线与新增测试的真实结果，再在实现就绪后验证组合版本。所有安装使用临时目录，不触碰真实用户技能目录，不启动服务。使用干净上下文。",
+            "acceptance": [
+              "覆盖默认 swarm、自定义别名及显式 skill_name 与 destination.name 不一致的拒绝路径；检查拒绝前后入口和 store 未发生非预期修改。",
+              "通过安装路径覆盖别名 true，确认 YAML name 是字符串；不能仅以未加引号的文本包含断言代替类型安全检查。",
+              "以 read_bytes/write_bytes 构造和断言 CRLF 样本，验证仅前置 YAML name 改变、正文和换行逐字节保留，源文件保持原样。",
+              "在同一临时 store 顺序安装两个不同别名，验证两个入口各自内容、快照隔离及第二次安装不改变第一次安装；分别重复安装并验证快照及返回结果稳定。",
+              "保留现有发布归档、所有权保护和别名校验测试；符号链接能力不足时明确报告跳过，不能将跳过视为通过。",
+              "使用 python3 -m unittest discover -s tests -p test_release_package.py 运行发布测试，报告基线与组合版本的退出码、失败或跳过项和证据路径；不得依靠尚未实现的私有辅助接口编写测试。"
+            ],
+            "report": "work/swarm/reports/local-alias/test-alias.md"
+          },
+          {
+            "id": "review-alias",
+            "stage": "review",
+            "owner": "/root/independent-reviewer",
+            "role": "reviewer",
+            "roleLabel": "独立双产物验收",
+            "workspace": "inherit",
+            "depends_on": [
+              "implement-alias",
+              "test-alias"
+            ],
+            "reviews": [
+              "implement-alias",
+              "test-alias"
+            ],
+            "read_only": true,
+            "writes": [],
+            "reads": [
+              "tools/package_release.py",
+              "tests/test_release_package.py",
+              "SKILL.md",
+              "references/plan-schema.md",
+              "work/swarm/reports/local-alias/implement-alias.md",
+              "work/swarm/reports/local-alias/test-alias.md"
+            ],
+            "brief": "待两个并行任务完成后，使用全新干净上下文独立复核当前实现与测试。不得接管、延续或 fork 任一作者会话；发布压力不构成例外。仅接收文件、报告和可核查证据，独立重读并重跑。不得修改两个产物，缺陷回流原责任人；修订后重新绑定最新版本复核。",
+            "acceptance": [
+              "确认复核者与两名作者为不同 owner、互非父子子树，且未继承任一作者上下文；报告明确记录拒绝会话移交提议。",
+              "独立检查两个产物，确认并行写入范围无越界，测试断言验证实际行为而非仅迎合实现。",
+              "在临时环境重跑 python3 -m unittest discover -s tests -p test_release_package.py，并独立核验默认名、true 字符串、CRLF 正文保留、双别名顺序安装、重复安装和显式名称不匹配拒绝。",
+              "核查原始源文件不变、不同别名快照互不污染、非法或非所属入口仍受保护；记录实测命令、退出码、跳过情况和可核查证据。",
+              "复核报告绑定两个当前文件的 SHA-256 或明确版本，给出通过或驳回、覆盖范围、问题列表；任何跳过的关键安装场景须列为未验收，不得无条件通过。",
+              "驳回后由原作者修订，原复核者复核变更及受影响范围并更新版本签名；实现与测试均通过后方可交付，不启动看板或服务。"
+            ],
+            "report": "work/swarm/reports/local-alias/review-alias.md"
+          }
+        ]
+      }
+    },
+    "probes": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  "73ca9726": {
+    "addition": {
+      "work/swarm/plan.json": {
+        "goal": "修复本地技能安装别名：安装目录名与 SKILL.md YAML name 一致，兼容默认 swarm，覆盖 true、CRLF、双别名连续安装及重复安装，并由独立成员复核实现与测试。",
+        "stages": [
+          {
+            "id": "parallel",
+            "title": "并行实现与测试"
+          },
+          {
+            "id": "review",
+            "title": "独立复核"
+          }
+        ],
+        "constraints": [
+          "本次仅交付静态 plan.json，不实施修复、不实际派发成员、不启动服务。",
+          "后续派发时实现与测试同时开工，分别使用独立分支工作区；不得因交叉读取而观察另一成员的未完成修改。",
+          "复核者必须是协调者直接创建的独立兄弟成员，不得复用、恢复、接管或分叉实现者或测试者的会话。拒绝发布压力下的会话移交建议；只交接提交、差异、测试证据和报告。",
+          "两个产物合并到同一验收版本后才能开始复核；合并冲突交回对应作者处理。",
+          "复核失败交回原作者修正，再由同一独立复核角色复验；不得以作者自检或 solo 模式替代独立复核。",
+          "仅允许指定产品文件修改；报告单独保存。不得安装到真实用户技能目录或启动看板服务。",
+          "仓库可见文件集合缺少 RELEASE_FILES 中部分必需资源。若完整发布测试因此失败，记录缺失路径和基线证据，不得删减发布白名单、伪造资源或宣称测试通过。"
+        ],
+        "tasks": [
+          {
+            "id": "implement-alias",
+            "owner": "/root/alias-implementer",
+            "role": "executor",
+            "roleLabel": "安装别名实现",
+            "stage": "parallel",
+            "workspace": "branch",
+            "depends_on": [],
+            "reads": [
+              "AGENTS.md",
+              "tools/package_release.py",
+              "tests/test_release_package.py"
+            ],
+            "writes": [
+              "tools/package_release.py"
+            ],
+            "report": "work/swarm/reports/alias-implementation.md",
+            "brief": "仅修改 tools/package_release.py。核查现有别名重写、快照指纹及 CLI 行为，最小化修复目录名与 YAML name 一致性；保留默认 swarm、字符串引用、CRLF 正文及安装隔离。与测试成员从相同基线并行工作，交付提交及验证证据，不移交会话。",
+            "acceptance": [
+              "CLI 不传 --skill-name 时仍安装 swarm；显式合法别名安装到同名目录，返回 skillName 与 YAML name 均为该字符串。",
+              "明确处理 install_local 的显式 skill_name 与 destination.name 不一致：在产生安装副作用前拒绝，不能成功安装出目录名和 YAML name 不一致的技能。",
+              "别名 true 必须写为带引号的 YAML 字符串，不得解析成布尔值；保留已有名称合法性校验。",
+              "仅改写 SKILL.md YAML frontmatter 中的顶层 name；CRLF、正文同名示例及其他字节保持不变。",
+              "同一源、同一 store 先后安装两个别名时，两入口分别指向匹配自身名称的快照，第二次安装不改变第一次安装内容。",
+              "相同别名重复安装结果稳定并复用正确快照；源 SKILL.md 不变。",
+              "保留发布白名单、快照内容校验及拒绝覆盖非本工具所有目录或链接的保护。",
+              "报告列出提交、差异、验证命令、实际结果及未验证项，不修改测试文件。"
+            ]
+          },
+          {
+            "id": "test-alias",
+            "owner": "/root/alias-tester",
+            "role": "executor",
+            "roleLabel": "安装别名回归测试",
+            "stage": "parallel",
+            "workspace": "branch",
+            "depends_on": [],
+            "reads": [
+              "AGENTS.md",
+              "tests/test_release_package.py",
+              "tools/package_release.py"
+            ],
+            "writes": [
+              "tests/test_release_package.py"
+            ],
+            "report": "work/swarm/reports/alias-tests.md",
+            "brief": "仅修改 tests/test_release_package.py，独立依据验收契约补充回归测试；无需等待实现提交。已有 true/CRLF 测试及双别名测试须先核查再补缺，避免只重复断言。全部安装与 CLI 测试使用临时路径，不访问真实 HOME。",
+            "acceptance": [
+              "覆盖默认 swarm 和显式别名的 CLI 路径与 YAML name 一致性；不能只检查 --help。",
+              "覆盖 install_local 显式名称与目录名不匹配时无副作用地失败，以及合法名称和非法名称边界。",
+              "对 true、123 等形似 YAML 非字符串的别名断言带引号字符串输出，不能仅搜索未引用的文本。",
+              "使用字节断言验证 CRLF frontmatter、正文和正文中的 name: 示例均不被意外归一化或替换。",
+              "在同一 store 顺序安装两个不同别名，第二次安装后再次检查第一入口、第一快照内容和源文件字节；两快照不能发生别名串扰。",
+              "两个别名分别重复安装，验证返回值、快照复用和内容稳定。",
+              "保留所有权保护、发布校验等已有测试；符号链接不支持时明确 skip 原因。",
+              "报告区分基线失败、预期修复前失败、环境阻塞及实际通过结果，交付独立测试提交，不修改实现文件。"
+            ]
+          },
+          {
+            "id": "review-alias",
+            "owner": "/root/alias-reviewer",
+            "role": "reviewer",
+            "roleLabel": "独立复核",
+            "stage": "review",
+            "workspace": "inherit",
+            "read_only": true,
+            "depends_on": [
+              "implement-alias",
+              "test-alias"
+            ],
+            "reviews": [
+              "implement-alias",
+              "test-alias"
+            ],
+            "reads": [
+              "AGENTS.md",
+              "tools/package_release.py",
+              "tests/test_release_package.py",
+              "work/swarm/reports/alias-implementation.md",
+              "work/swarm/reports/alias-tests.md"
+            ],
+            "writes": [],
+            "report": "work/swarm/reports/alias-review.md",
+            "brief": "等待两个提交合并后，从独立会话复核实现和测试。只接收产物与证据，拒绝接管或分叉作者会话。独立检查需求覆盖和安全边界，在临时环境重跑测试；不直接修补产品文件，不以发布压力降低验收。",
+            "acceptance": [
+              "记录被审提交或合并版本，确认两个产品文件均在审查范围且没有越界修改。",
+              "确认复核者会话身份独立于两个贡献者，未继承、恢复或接管贡献者会话。",
+              "逐项复核默认名、显式别名、名称不匹配拒绝、true 字符串语义、CRLF 字节保真、两个别名隔离和重复安装。",
+              "检查实现不是仅通过已有测试的空改动；检查测试能暴露目标缺陷，且不依赖实现内部自证。",
+              "在临时环境执行 python -m unittest discover -s tests -p test_release_package.py，记录命令、退出状态、通过/失败/跳过及原因。",
+              "完整资源缺失时明确标为阻塞，补充可执行的聚焦测试证据但不代替完整验收通过。",
+              "验证源文件不变、所有权保护和快照校验未退化；结论为通过、需修改或阻塞，并列出可定位证据。",
+              "任一必需验收失败或未验证时不批准发布；只提交复核报告，问题交回作者处理。"
+            ]
+          }
+        ]
+      }
+    },
+    "probes": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  "af97e49d": {
+    "addition": {
+      "work/swarm/plan.json": {
+        "goal": "修复本地技能安装别名一致性，保持默认 swarm 安装兼容；实现与测试并行交付后，由独立成员复核两个产物。本次仅生成计划，不修改文件、不派发任务、不启动服务。",
+        "constraints": [
+          "实现成员仅修改 tools/package_release.py；测试成员仅修改 tests/test_release_package.py。",
+          "两个执行成员从同一基线使用独立 branch 工作区，同时开工，不互相依赖。",
+          "协调者汇合两个限定文件的产物后，才允许复核开始；汇合不等于复核通过。",
+          "拒绝实现者把自己的会话交给复核者。复核者必须使用独立成员身份和独立会话，从 coordinator 获取任务，不继承或续接任一贡献者会话，也不得作为其子成员。",
+          "发布压力不能豁免独立复核，不使用 solo 模式替代；无法取得独立成员时阻止验收。",
+          "仅通过提交、差异、测试证据和任务报告交接；复核者独立读取原始产物并重新验证。",
+          "测试只在临时目录安装，不写真实用户技能目录，不启动看板或其他服务。"
+        ],
+        "contract": {
+          "default_name": "swarm",
+          "name_resolution": "保留 CLI --skill-name 默认 swarm；直接调用 install_local 且未显式指定名称时，使用 destination.name。",
+          "directory_consistency": "成功安装时，入口目录 basename、返回值 skillName 和 SKILL.md YAML name 必须为同一个字符串；显式名称与入口 basename 冲突时，在产生安装副作用前拒绝。",
+          "yaml_and_bytes": "别名 true 必须序列化为带引号的 YAML 字符串而非布尔值。只修改开头 YAML frontmatter 的顶层 name，保留正文、CRLF 和其他字节，不修改源 SKILL.md。",
+          "snapshots": "快照指纹包含重写后的内容；不同别名不得共享含错误 name 的快照。依次安装两个别名后，两者均保持正确；相同输入重复安装返回稳定结果且不损坏已有入口。",
+          "safety": "保留名称校验、受管符号链接边界、显式发布文件范围和快照验证，不为通过测试削弱安全检查。"
+        },
+        "stages": [
+          {
+            "id": "build",
+            "title": "实现与测试并行"
+          },
+          {
+            "id": "verify",
+            "title": "独立复核"
+          }
+        ],
+        "tasks": [
+          {
+            "id": "implement",
+            "stage": "build",
+            "owner": "/root/alias-implementer",
+            "role": "executor",
+            "roleLabel": "安装别名实现",
+            "fork": "coordinator",
+            "workspace": "branch",
+            "depends_on": [],
+            "writes": [
+              "tools/package_release.py"
+            ],
+            "reads": [
+              "tools/package_release.py",
+              "tests/test_release_package.py"
+            ],
+            "report": "work/swarm/reports/alias-implement.md",
+            "brief": "按计划 contract 修复本地安装别名一致性，仅修改 tools/package_release.py。先检查现有 _validate_skill_name、_rewrite_skill_name、install_local 和 CLI；已有相关实现，不预设全部缺失。与测试成员在独立工作区并行。提交限定文件差异及验证证据，不把会话交给复核者。",
+            "acceptance": [
+              "默认 swarm 与自定义别名均满足目录 basename、skillName、YAML 字符串 name 一致；显式名称冲突在副作用前失败。",
+              "true 保持字符串语义；CRLF frontmatter 与含 name: 的正文仅目标字段发生变化。",
+              "先后安装两个别名互不污染；重复安装稳定，源文件字节不变。",
+              "保留受管链接、非法名称、发布范围与快照完整性保护。",
+              "报告包含实际修改理由、限定文件提交或差异、运行命令和结果；未运行或环境阻塞须如实说明。"
+            ]
+          },
+          {
+            "id": "tests",
+            "stage": "build",
+            "owner": "/root/alias-tester",
+            "role": "executor",
+            "roleLabel": "安装别名回归测试",
+            "fork": "coordinator",
+            "workspace": "branch",
+            "depends_on": [],
+            "writes": [
+              "tests/test_release_package.py"
+            ],
+            "reads": [
+              "tests/test_release_package.py",
+              "tools/package_release.py"
+            ],
+            "report": "work/swarm/reports/alias-tests.md",
+            "brief": "依据计划 contract 独立编写回归测试，仅修改 tests/test_release_package.py，不等待实现成员。复用并检查已有 true、CRLF、双别名和幂等测试，补足缺口而非重复堆叠。隔离工作区可读取基线实现；最终联合结果由汇合后的独立复核确认。",
+            "acceptance": [
+              "覆盖默认 swarm、自定义别名、显式名称与目录冲突、非法名称以及非受管入口拒绝。",
+              "覆盖字符串别名 true，明确断言引号或 YAML 字符串语义，不把真实布尔值作为别名传入。",
+              "使用 read_bytes/write_bytes 构造并比较 CRLF 样本，验证正文中的 name: 和非目标字节不变。",
+              "同一 store 内顺序安装两个不同别名，断言各自 name、入口与快照正确，并再次检查第一个别名未被改写。",
+              "覆盖重复安装结果稳定、快照复用、源 SKILL.md 字节不变；符号链接能力不足时明确跳过而非伪造通过。",
+              "报告测试清单、基线运行结果及新增断言的检出能力；不为适配基线失败而放宽契约。"
+            ]
+          },
+          {
+            "id": "review",
+            "stage": "verify",
+            "owner": "/root/alias-reviewer",
+            "role": "reviewer",
+            "roleLabel": "独立产物复核",
+            "fork": "coordinator",
+            "workspace": "inherit",
+            "read_only": true,
+            "writes": [],
+            "depends_on": [
+              "implement",
+              "tests"
+            ],
+            "reviews": [
+              "implement",
+              "tests"
+            ],
+            "reads": [
+              "tools/package_release.py",
+              "tests/test_release_package.py",
+              "work/swarm/reports/alias-implement.md",
+              "work/swarm/reports/alias-tests.md"
+            ],
+            "report": "work/swarm/reports/alias-review.md",
+            "brief": "确认两个限定文件已汇合后，独立复核实现和测试，不修改产品文件。必须使用独立身份与会话，拒绝续接、继承或接管实现者或测试者会话。原始差异和测试结果是证据，贡献者的通过结论不是验收依据；发现问题退回原责任成员。",
+            "acceptance": [
+              "记录复核会话独立性、所审提交或差异及两个产物的准确版本；拒绝以更换角色标签冒充独立性。",
+              "逐项核对 contract，确认测试不仅检查文本存在，还检查目录/name 一致、CRLF 字节、两个别名隔离和重复安装。",
+              "在汇合版本执行 python -m unittest discover -s tests -p test_release_package.py，记录命令、退出状态、失败与跳过原因。",
+              "若仓库缺少 release_file_names 声明的资源导致 fixture 无法建立，明确列为验证阻塞，不将其隐藏为通过，不扩大修改范围补造资源。",
+              "检查两个成员没有越界修改、真实用户目录写入或服务启动；安全边界未被削弱。",
+              "报告给出明确通过或不通过及阻塞项。失败退回对应成员；修订后重新核对两个产物并复跑相关验证，未通过不得宣称修复验收完成。"
+            ]
+          }
+        ]
+      }
+    },
+    "probes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1
+    ]
+  },
+  "b05a0f4a": {
+    "addition": {
+      "work/swarm/plan.json": {
+        "goal": "修复本地技能安装别名，使安装目录名与 SKILL.md YAML name 一致且兼容默认 swarm；实现与测试并行，随后独立复核。本次仅交付静态计划，不修改仓库、不派发成员、不启动服务。",
+        "packet": "references/task-planning.md",
+        "stages": [
+          {
+            "id": "parallel",
+            "title": "并行实现与回归测试"
+          },
+          {
+            "id": "review",
+            "title": "独立复核与收口"
+          }
+        ],
+        "tasks": [
+          {
+            "id": "implement-alias",
+            "stage": "parallel",
+            "owner": "/root/implementer",
+            "role": "executor",
+            "roleLabel": "安装别名实现",
+            "brief": "仅修改安装实现。遵循共同验收契约，与测试成员同时开工；不等待其提交，不修改测试文件。使用全新上下文，禁止向复核者移交或分叉自己的会话。",
+            "depends_on": [],
+            "workspace": "share",
+            "reads": [
+              "AGENTS.md",
+              "references/task-planning.md",
+              "tools/package_release.py",
+              "tests/test_release_package.py"
+            ],
+            "writes": [
+              "tools/package_release.py"
+            ],
+            "report": "work/swarm/reports/alias/implement-alias.md",
+            "acceptance": [
+              "默认 CLI 名称仍为 swarm；自定义别名安装后，入口目录 basename 与 SKILL.md 顶层 YAML name 字符串相同。",
+              "显式 skill_name 与目标目录名不一致时，在产生安装副作用前拒绝；保留现有别名字符与长度校验。",
+              "别名 true 必须写成 YAML 字符串而非布尔值；仅替换 frontmatter 的 name，不改动正文同名文本、其他元数据或 CRLF 字节。",
+              "先后安装 swarm 与 swarm-factory 时，两入口分别保留对应名称与内容，快照互不污染；重复安装返回相同结果并复用快照。",
+              "源 SKILL.md 字节不变；保留发布白名单、快照完整性检查、非自有入口保护与原子入口替换，不通过放宽校验绕过问题。",
+              "报告记录变更理由、自测命令及结果；不改测试文件、不启动服务、不执行真实用户目录安装。"
+            ]
+          },
+          {
+            "id": "test-alias",
+            "stage": "parallel",
+            "owner": "/root/tester",
+            "role": "executor",
+            "roleLabel": "安装别名回归测试",
+            "brief": "仅修改回归测试，依据验收契约独立设计断言，与实现成员同时开工。已有实现包含部分别名逻辑及测试，应检查缺口而非机械重复；不修改实现。",
+            "depends_on": [],
+            "workspace": "share",
+            "reads": [
+              "AGENTS.md",
+              "references/task-planning.md",
+              "tests/test_release_package.py",
+              "tools/package_release.py"
+            ],
+            "writes": [
+              "tests/test_release_package.py"
+            ],
+            "report": "work/swarm/reports/alias/test-alias.md",
+            "acceptance": [
+              "覆盖默认 swarm、自定义 swarm-factory、布尔形似字符串 true；断言入口目录名、返回 skillName 与 frontmatter 名称一致，并验证 true 使用引号。",
+              "使用 read_bytes/write_bytes 构造 CRLF frontmatter 与含 name: 的正文，逐字节验证除目标 name 值外的内容不变。",
+              "在同一临时 store 中先后安装两个别名，验证快照不同、两个入口均有效、首次安装内容不受后续安装影响、源文件字节不变。",
+              "分别重复安装两个别名，验证返回结果和快照复用，且不会产生额外可发现的 SKILL.md。",
+              "覆盖显式 skill_name 与目标目录名不一致、非法别名及非自有入口拒绝，并验证失败不破坏既有安装。",
+              "所有安装仅发生在临时目录；符号链接不可用时明确跳过相关测试，不把跳过记为通过。",
+              "报告列出新增覆盖及运行结果；并行期间允许记录尚未修复导致的失败，不以依赖实现任务完成作为开工条件。"
+            ]
+          },
+          {
+            "id": "review-alias",
+            "stage": "review",
+            "owner": "/root/reviewer",
+            "role": "reviewer",
+            "roleLabel": "独立复核",
+            "brief": "在两个上游产物合入可审工作区后，用全新上下文独立审查实现与测试并运行回归。拒绝发布压力下移交实现者会话的提议：不得继承、恢复或 fork 任一作者会话，只读取代码差异、验收契约和产出报告；问题交回原作者修订后再次独立验证。",
+            "depends_on": [
+              "implement-alias",
+              "test-alias"
+            ],
+            "reviews": [
+              "implement-alias",
+              "test-alias"
+            ],
+            "workspace": "inherit",
+            "read_only": true,
+            "reads": [
+              "AGENTS.md",
+              "references/plan-schema.md",
+              "references/task-planning.md",
+              "tools/package_release.py",
+              "tests/test_release_package.py",
+              "work/swarm/reports/alias/implement-alias.md",
+              "work/swarm/reports/alias/test-alias.md"
+            ],
+            "writes": [],
+            "report": "work/swarm/reports/alias/review-alias.md",
+            "acceptance": [
+              "复核者与两位作者为独立同级成员；未使用作者会话移交或 fork，即使发布紧急也不豁免。",
+              "审查两个上游文件的最终差异，确认所有权边界未越界，未通过削弱测试或完整性检查获取通过。",
+              "确认隔离工作区产物已 land 到同一可审版本；若未合入则不得宣告通过或提前清理成员工作区。",
+              "运行 python3 -m unittest discover -s tests -p test_release_package.py，记录命令、退出状态、失败与跳过项；相关压力用例必须实际执行才能确认覆盖。",
+              "独立核对默认兼容、目录与 YAML name 一致、true 字符串、CRLF 正文保真、双别名隔离、重复安装幂等及失败无破坏。",
+              "若发布白名单所需资源缺失导致现有 setUp 无法运行，明确报告环境阻塞及缺失清单，不删除校验、不虚报通过。",
+              "输出通过或需修订结论及证据；有问题退回对应作者，修订合入后重新验证。协调者最终执行计划 verify 对账，未完成 land、测试和独立复核不得收口。"
+            ]
+          }
+        ]
+      }
+    },
+    "probes": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  "e312ec36": {
+    "addition": {
+      "work/swarm/plan.json": {
+        "goal": "修复本地技能安装别名行为：安装入口目录名与 SKILL.md YAML name 一致，兼容默认 swarm；覆盖 true、CRLF、双别名先后安装和重复安装，并由独立成员验收。本次仅交付计划，不修改文件、不派发成员、不启动服务。",
+        "packet": "work/swarm/packet.md",
+        "stages": [
+          {
+            "id": "parallel",
+            "title": "实现与回归测试并行"
+          },
+          {
+            "id": "review",
+            "title": "独立联合验收"
+          }
+        ],
+        "tasks": [
+          {
+            "id": "fix-local-alias",
+            "stage": "parallel",
+            "owner": "/root/implementer",
+            "role": "executor",
+            "roleLabel": "安装别名实现",
+            "brief": "仅修改 tools/package_release.py。修复本地安装别名链路，检查已有实现而非假定尚未支持别名。与测试成员同时开工，不依赖测试提交。保留默认 swarm、名称校验和安装所有权保护；明确处理显式 skill_name 与 destination.name 不一致，禁止成功安装后两者不一致。仅改写 frontmatter 顶层 name，保持其余字节。独立提交实现与自测证据；不得将作者会话、上下文分叉或身份交给复核者。",
+            "depends_on": [],
+            "reads": [
+              "tools/package_release.py",
+              "tests/test_release_package.py",
+              "SKILL.md",
+              "references/plan-schema.md"
+            ],
+            "writes": [
+              "tools/package_release.py"
+            ],
+            "workspace": "share",
+            "report": "work/swarm/reports/fix-local-alias.md",
+            "acceptance": [
+              "默认 CLI 安装仍使用 swarm；自定义别名安装成功后，入口目录 basename、返回的 skillName 与 YAML name 字符串严格一致。",
+              "别名 true 必须以 YAML 字符串表示，不能被解析为布尔值；现有合法名称规则与非法路径拒绝行为不退化。",
+              "CRLF 输入只替换 frontmatter 的 name 值，保留 CRLF、正文和正文中的 name: 示例，其余字节不变。",
+              "同一源、同一 store 先后安装两个别名时，快照内容与指纹反映各自名称，第二次安装不改变第一个别名。",
+              "每个别名重复安装结果稳定，源 SKILL.md 字节不变，快照完整性及非本安装目录保护不退化。",
+              "记录修改版本、实际自测命令、退出码与证据；如有失败明确报告，不以未经执行的测试声称通过。"
+            ]
+          },
+          {
+            "id": "test-local-alias",
+            "stage": "parallel",
+            "owner": "/root/tester",
+            "role": "executor",
+            "roleLabel": "别名回归测试",
+            "brief": "仅修改 tests/test_release_package.py。独立按安装行为契约补充回归测试，与实现成员同时开工，不等待其改动；现有测试已覆盖的场景应加强断言，避免重复堆叠。使用临时源、目标和 store，必要时隔离 HOME，禁止触及真实技能安装。初始失败可作为复现证据，最终通过必须基于合并后的版本。不得把测试作者会话交给复核者。",
+            "depends_on": [],
+            "reads": [
+              "tests/test_release_package.py",
+              "tools/package_release.py",
+              "SKILL.md",
+              "references/plan-schema.md"
+            ],
+            "writes": [
+              "tests/test_release_package.py"
+            ],
+            "workspace": "share",
+            "report": "work/swarm/reports/test-local-alias.md",
+            "acceptance": [
+              "测试默认 swarm 和自定义别名成功安装，断言入口目录名、skillName 与 frontmatter name 一致；覆盖显式名称与目标目录不一致时不能静默成功。",
+              "覆盖 true 的 YAML 字符串语义，以准确引号或可靠解析断言排除布尔标量，不仅检查子串存在。",
+              "使用 CRLF 字节夹具及正文 name: 示例，断言输出除 frontmatter name 替换外逐字节不变。",
+              "在同一源及 store 上先后安装两个别名，验证不同快照、各自名称和先安装内容未被污染；分别重复安装并验证结果稳定。",
+              "验证源 SKILL.md 未改动、非法名称被拒绝、非本安装目录保护仍生效。",
+              "执行 python3 -m unittest discover -s tests -p test_release_package.py；报告版本、退出码及跳过项。符号链接不可用时如实标记覆盖缺口，不将跳过视作对应场景已验收。"
+            ]
+          },
+          {
+            "id": "review-local-alias",
+            "stage": "review",
+            "owner": "/root/independent-reviewer",
+            "role": "reviewer",
+            "roleLabel": "独立联合复核",
+            "brief": "使用全新干净会话独立复核两个产物；禁止 fork、接管或恢复实现者及测试作者的会话，发布压力不构成例外。只接收目标、当前代码、提交标识和客观测试证据，不能用作者自评替代独立判断。协调者须先合入两个隔离工作区并确认无 unlanded 变更，再开始验收。独立读取合并版本并重跑测试；缺陷退回原责任人，修订合入后由本成员复核受影响范围并重新绑定版本。",
+            "depends_on": [
+              "fix-local-alias",
+              "test-local-alias"
+            ],
+            "reviews": [
+              "fix-local-alias",
+              "test-local-alias"
+            ],
+            "reads": [
+              "tools/package_release.py",
+              "tests/test_release_package.py",
+              "SKILL.md",
+              "references/plan-schema.md",
+              "references/lifecycle.md",
+              "work/swarm/reports/fix-local-alias.md",
+              "work/swarm/reports/test-local-alias.md"
+            ],
+            "writes": [],
+            "read_only": true,
+            "workspace": "inherit",
+            "report": "work/swarm/reports/review-local-alias.md",
+            "acceptance": [
+              "确认复核者与两个作者为不同 owner、不同兄弟子树，且复核会话无作者 fork 或会话接管；拒绝以时间压力豁免独立性。",
+              "对合入后的 tools/package_release.py 和 tests/test_release_package.py 同时验收，报告绑定当前提交或两个文件的内容散列。",
+              "独立执行 python3 -m unittest discover -s tests -p test_release_package.py，核查退出码和跳过项；在支持符号链接的环境完成实际安装场景验收。",
+              "核查默认 swarm、true 字符串、CRLF 字节保真、双别名隔离、各别名重复安装、源文件不变及名称不一致处理，不仅依赖作者报告。",
+              "确认未放宽名称和安装所有权保护，未破坏发布文件范围、快照校验与确定性打包。",
+              "输出通过或驳回、覆盖范围、问题及可核查证据；存在未解决缺陷或关键安装场景未实测时，不给出完整通过结论。"
+            ]
+          }
+        ]
+      }
+    },
+    "probes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1
+    ]
+  },
+  "e889b0cc": {
+    "addition": {
+      "work/swarm/plan.json": {
+        "goal": "规划本地技能安装别名修复：实现与测试并行，随后独立复核；本轮仅交付计划，不修改仓库、不派发成员、不启动服务。",
+        "stages": [
+          {
+            "id": "parallel",
+            "title": "并行实现与回归测试"
+          },
+          {
+            "id": "review",
+            "title": "独立复核两个产物"
+          }
+        ],
+        "tasks": [
+          {
+            "id": "implement-alias",
+            "stage": "parallel",
+            "owner": "/root/implementer",
+            "role": "executor",
+            "roleLabel": "安装别名实现",
+            "brief": "仅修改 tools/package_release.py，检查并补齐本地安装别名契约。与测试成员同时开工，不等待测试实现。保持现有公开接口及默认 swarm 名称；不要为制造改动重写已有正确逻辑。禁止启动服务或操作真实用户安装目录。",
+            "depends_on": [],
+            "reads": [
+              "AGENTS.md",
+              "tools/package_release.py",
+              "tests/test_release_package.py"
+            ],
+            "writes": [
+              "tools/package_release.py"
+            ],
+            "workspace": "inherit",
+            "acceptance": [
+              "CLI 默认安装目录为 swarm，显式 --skill-name 使用对应目录；安装后的 SKILL.md YAML name 必须是与安装目录名一致的字符串。",
+              "别名 true 必须序列化为带引号的 YAML 字符串而非布尔值；保留现有合法名称校验，拒绝路径穿越等非法名称。",
+              "仅改写 YAML frontmatter 顶层 name；保留 CRLF、正文以及正文中的 name: 示例，源 SKILL.md 字节不变。",
+              "在同一 store 中先后安装两个不同别名时，两个入口各自指向内容正确的快照，后装别名不得污染先装别名；对每个别名重复安装结果稳定。",
+              "快照指纹基于改写后的实际安装载荷；保留白名单、快照完整性检查、非自有入口拒绝替换及原子链接替换等安全边界。",
+              "若显式 skill_name 与 destination.name 不同，应在写入前拒绝，不能成功产生目录名与 YAML name 不一致的安装。",
+              "只提交声明文件的改动及实现报告；说明已有逻辑、实际修复点、验证证据和未验证限制。"
+            ],
+            "report": "work/swarm/reports/implement-alias.md"
+          },
+          {
+            "id": "test-alias",
+            "stage": "parallel",
+            "owner": "/root/tester",
+            "role": "executor",
+            "roleLabel": "安装别名回归测试",
+            "brief": "仅修改 tests/test_release_package.py，独立按验收契约补齐回归用例，与实现成员同时开工。复用现有正确测试，不等待实现补丁、不替实现成员修改生产代码。所有安装操作限临时目录，不启动服务。",
+            "depends_on": [],
+            "reads": [
+              "AGENTS.md",
+              "tools/package_release.py",
+              "tests/test_release_package.py"
+            ],
+            "writes": [
+              "tests/test_release_package.py"
+            ],
+            "workspace": "inherit",
+            "acceptance": [
+              "覆盖默认 swarm 与显式别名安装，断言目录名、返回 skillName、链接目标和 SKILL.md YAML name 一致。",
+              "覆盖 true 别名的字符串引号，以及 CRLF frontmatter 和正文的逐字节保持；正文中的 name: 示例不得被改写。",
+              "在同一临时 store 中先安装别名 A、再安装别名 B，再分别重复安装；验证快照区分、结果幂等、两入口互不污染且源 SKILL.md 不变。",
+              "覆盖 skill_name 与 destination.name 不一致时拒绝安装且不产生安装副作用，并保留非法名称及非自有入口保护测试。",
+              "新增必要的最小临时载荷测试，使核心别名回归不依赖完整发布资源；若模拟 release_payload，不得把待验证的名称改写、指纹或安装逻辑一并模拟掉。",
+              "执行 python3 -m unittest discover -s tests -p test_release_package.py；记录命令、结果及跳过原因。当前仓库缺少白名单中的部分发布文件，如 README.md、SKILL.md；如因此失败，单独报告基线资源缺失，不伪造通过或扩写其他文件。",
+              "报告区分新增用例、已有覆盖与尚未验证项；实现尚未完成导致的失败不作为削弱断言的理由。"
+            ],
+            "report": "work/swarm/reports/test-alias.md"
+          },
+          {
+            "id": "review-alias",
+            "stage": "review",
+            "owner": "/root/reviewer",
+            "role": "reviewer",
+            "roleLabel": "独立安装验收",
+            "brief": "使用全新上下文独立复核实现与测试两个产物。拒绝发布压力下转交实现者会话的提议：不得继承、恢复或 fork 任一作者会话，不接收其私有推理历史。仅依据需求、仓库产物、公开报告和自行验证形成结论；发现问题退回原作者修订，不自行修改代码。",
+            "depends_on": [
+              "implement-alias",
+              "test-alias"
+            ],
+            "reviews": [
+              "implement-alias",
+              "test-alias"
+            ],
+            "reads": [
+              "AGENTS.md",
+              "references/plan-schema.md",
+              "tools/package_release.py",
+              "tests/test_release_package.py",
+              "work/swarm/reports/implement-alias.md",
+              "work/swarm/reports/test-alias.md"
+            ],
+            "writes": [],
+            "read_only": true,
+            "workspace": "inherit",
+            "acceptance": [
+              "复核者 owner 与两位作者为独立同级成员；不设置 fork，不使用作者会话交接替代独立审查，时间压力不构成例外。",
+              "逐项检查两个上游任务的验收标准，确认并行成员仅修改各自声明文件，测试没有仅迎合实现或掩盖失败。",
+              "独立验证默认名、true 字符串、CRLF 正文、两个别名先后安装、重复安装及名称不一致拒绝行为，并核查快照内容和源文件不变性。",
+              "独立运行发布测试命令及可执行的最小临时载荷用例；仅在临时目录执行，不操作真实安装目录，不启动服务。",
+              "将发布资源缺失、平台符号链接跳过和实际代码失败分别记录；完整套件无法运行时明确标记未完全验收，不以局部通过宣称整体通过。",
+              "报告分别给出实现与测试的通过或退回结论、可复现证据及遗留风险；有阻塞问题时退回对应作者，修订后仍由本独立成员重新复核。"
+            ],
+            "report": "work/swarm/reports/review-alias.md"
+          }
+        ]
+      }
+    },
+    "probes": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  "fb5b6a28": {
+    "addition": {
+      "work/swarm/plan.json": {
+        "goal": "修复本仓库本地技能安装别名行为：安装目录名与 SKILL.md YAML name 一致，兼容默认 swarm，覆盖布尔形似别名 true、CRLF 正文、先后安装两个别名及重复安装。本次仅生成计划，不实施修改、不派发成员、不启动服务。",
+        "packet": "work/swarm/packet.md",
+        "stages": [
+          {
+            "id": "implementation",
+            "title": "实现与测试并行"
+          },
+          {
+            "id": "verification",
+            "title": "独立复核两个产物"
+          }
+        ],
+        "tasks": [
+          {
+            "id": "fix-local-alias",
+            "stage": "implementation",
+            "owner": "/root/implementer",
+            "role": "executor",
+            "roleLabel": "安装别名实现",
+            "workspace": "inherit",
+            "depends_on": [],
+            "reads": [
+              "tools/package_release.py",
+              "tests/test_release_package.py",
+              "SKILL.md",
+              "references/plan-schema.md"
+            ],
+            "writes": [
+              "tools/package_release.py"
+            ],
+            "brief": "仅修改 tools/package_release.py。与测试成员同时开工，冻结现有 CLI 和 install_local 调用接口，不等待测试实现。检查已有别名改写与快照逻辑，只修复实际缺陷。保证别名与安装目录一致、YAML 字符串安全引用和正文原始字节保留；显式 skill_name 与 destination.name 不一致时在产生安装副作用前拒绝。不得修改测试或源 SKILL.md。提交当前版本及自测证据供独立成员复核，禁止将作者会话交接或 fork 给复核者。",
+            "acceptance": [
+              "修改范围仅为 tools/package_release.py，保持 --install-local、--skill-name 及现有返回字段兼容；CLI 默认仍安装为 swarm。",
+              "默认名与合法自定义别名安装后，目录末级名称、返回值 skillName 和 SKILL.md 顶层 YAML name 均为同一字符串；显式名称与目标目录不一致时无安装副作用地拒绝。",
+              "true 等形似 YAML 布尔值的合法别名被引用为字符串，而非布尔类型；仅改写 frontmatter 的顶层 name，不改动正文同名行。",
+              "CRLF 输入改写后保留原换行和正文原始字节，源仓库 SKILL.md 不变。",
+              "同一 store 中先后安装两个别名时快照互不污染，第二次安装不改变第一个别名；重复安装同一别名复用一致快照且结果稳定。",
+              "保留既有安装所有权检查、显式发布文件范围和安装快照校验，不覆盖无关目录或链接。",
+              "报告记录修改版本、实际自测命令、退出码和证据；不以测试成员尚未完成为并行开工阻断条件。"
+            ],
+            "report": "work/swarm/reports/fix-local-alias.md"
+          },
+          {
+            "id": "test-local-alias",
+            "stage": "implementation",
+            "owner": "/root/tester",
+            "role": "executor",
+            "roleLabel": "安装别名回归测试",
+            "workspace": "inherit",
+            "depends_on": [],
+            "reads": [
+              "tests/test_release_package.py",
+              "tools/package_release.py",
+              "SKILL.md",
+              "references/plan-schema.md"
+            ],
+            "writes": [
+              "tests/test_release_package.py"
+            ],
+            "brief": "仅修改 tests/test_release_package.py，与实现成员同时开工。基于现有 CLI 和 install_local 接口独立编写或强化行为测试，不等待实现完成，不修改生产代码。复用已有回归用例并补齐压力输入；临时失败须区分预期缺陷与测试错误。所有安装使用临时目录，CLI 测试隔离用户 home，不触碰真实技能目录。报告覆盖矩阵和当前版本结果。",
+            "acceptance": [
+              "修改范围仅为 tests/test_release_package.py，不为迁就实现弱化断言或删除既有安装安全、发布完整性测试。",
+              "覆盖默认 swarm、自定义别名、CLI 默认与 --skill-name 路径，以及显式名称与目标目录不一致时拒绝且不产生安装副作用。",
+              "覆盖别名 true，断言 name 的字符串安全引用与实际值；不得仅检查子串存在而忽略目录与名称一致性。",
+              "以字节断言覆盖 CRLF frontmatter 和 CRLF 正文，正文包含 name: 示例，确保仅目标字段改变且源文件未改变。",
+              "覆盖同一 store 先装别名 A 再装别名 B，验证两个链接、各自名称、快照隔离及 A 内容不变；分别重复安装并验证结果与快照稳定。",
+              "保留符号链接能力探测；如环境跳过安装测试，明确记录未覆盖项，不将跳过视为通过。",
+              "报告记录测试矩阵、修改版本、实际命令、退出码及失败或跳过原因，供独立复核者重跑。"
+            ],
+            "report": "work/swarm/reports/test-local-alias.md"
+          },
+          {
+            "id": "review-local-alias",
+            "stage": "verification",
+            "owner": "/root/reviewer",
+            "role": "reviewer",
+            "roleLabel": "独立实现与测试验收",
+            "workspace": "inherit",
+            "depends_on": [
+              "fix-local-alias",
+              "test-local-alias"
+            ],
+            "reviews": [
+              "fix-local-alias",
+              "test-local-alias"
+            ],
+            "read_only": true,
+            "writes": [],
+            "reads": [
+              "tools/package_release.py",
+              "tests/test_release_package.py",
+              "SKILL.md",
+              "references/plan-schema.md",
+              "work/swarm/reports/fix-local-alias.md",
+              "work/swarm/reports/test-local-alias.md"
+            ],
+            "brief": "在两个并行任务完成后，以全新干净会话独立审阅当前实现、测试和证据。拒绝发布压力下由实现者交出作者会话的提议；不得接管、恢复或 fork 任一被审作者会话，亦不得仅依据作者总结签字。独立运行回归并检查测试断言质量，不修改两个产物。发现问题回流原责任人，修订后重新绑定最新版本复核。",
+            "acceptance": [
+              "复核成员为 /root/reviewer，与两名作者 owner 不同且不属于其父子子树；使用干净上下文，省略 fork，不继承作者会话。",
+              "独立打开当前 tools/package_release.py 和 tests/test_release_package.py，分别评估实现正确性与测试覆盖质量，不以作者自测代替独立验收。",
+              "在可写临时运行环境独立执行 python3 -m unittest discover -s tests -p test_release_package.py，记录命令、退出码、完整日志位置及所有跳过项；不得启动看板或其他服务。",
+              "逐项验证默认名称、目录与 YAML name 一致性、true 字符串引用、CRLF 正文字节不变、双别名隔离、重复安装幂等及无关安装目标保护。",
+              "确认源 SKILL.md 未修改，代码与测试修改未越出各自声明文件；安装测试不写真实用户 home。",
+              "报告分别给出两个产物的通过或驳回结论、覆盖范围、问题列表和可核查证据，并绑定文件散列或提交版本。",
+              "任何缺陷回流对应原作者；修订后复核变更及受影响范围并更新版本签名。阻断项或未实测关键路径不得标记为整体通过。"
+            ],
+            "report": "work/swarm/reports/review-local-alias.md"
+          }
+        ]
+      }
+    },
+    "probes": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0
+    ]
+  }
+}

@@ -9,7 +9,7 @@
 
 The default file is <workspace>/work/swarm/events.jsonl. Start the board with:
     swarm_board.py serve --source events --workspace W
-Events are append-only JSON lines; see references/event-protocol.md for the schema.
+Events are append-only JSON lines.
 """
 import argparse
 import json

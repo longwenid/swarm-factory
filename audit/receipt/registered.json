@@ -1,0 +1,11 @@
+{
+  "audit/context/trials.py": "3579f44177763e8ba1dd4683f4f1ec028f9f2ea20a4f9d2ca0e6ddd7eab9be86",
+  "audit/receipt/grade_receipts.py": "e25bee2bb5ea53aefd61df239b363adba9ce0bf7f40d6ba8784d493bdca2c298",
+  "audit/receipt/host.py": "72f4352bc2cbb8007dc440abec2e434ccecf4cdd019898d387a1a32054165795",
+  "audit/receipt/protocol.json": "dcd2906c9b4a4746026666bd6aee3bbba2245fdae466ffa83931a25a23b66165",
+  "audit/receipt/run.py": "90c12034f4f265db5491ced3be3726008f7c88c8737cdb023d4833daf8a2b3b7",
+  "audit/recovery/evaluate.py": "c0c6710d0035edc8b875ba2f8c79c777069101052a4fbe8bae2a707b0b021b89",
+  "audit/recovery/fixture-hashes.json": "ffc12f80a0c7241648f5ecfaa1c586010edfd5caf4048368fd1838a3f72ad966",
+  "audit/recovery/protocol.json": "0e3616af3ecc67373bc79697f05ee37990bbfe7757757f83b74efb52d99d2bb3",
+  "scripts/swarm_batch.py": "e31a5aadad0b1a7a4486a038bbcaa5a708b65946b8bd32ea10e63bdc1375aadf"
+}

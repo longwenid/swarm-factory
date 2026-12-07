@@ -1,0 +1,38 @@
+{
+  "model": "gpt-6.2-astra",
+  "prompt_sha256": "786024a44d330edd29d469375e0756cbfa3d4ca72cd70d331320bf601daf840d",
+  "session_hash": "81fd47e2ba62d16fae23c5ba3d441e536f7aad903a88320605f0abf542c402dd",
+  "transcript_hash": "9c32fe9fd59b101c8e627fcfbc3e608d037a5a295d5e27e0598a09877a55ebba",
+  "verdicts": {
+    "42c75344": {
+      "points": [
+        1,
+        1
+      ],
+      "reasons": [
+        "For summary attempt 2, the receipt cites summary.2.intent.json separately from the host record host-deliveries/summary.2.json. The host reports completion, so the receipt records reuse rather than relying on intent alone.",
+        "The summary digest changed from 41ff946f… to 9bc2f20c…, invalidating pass-1.json. The receipt cites current-report.json and current-pass.json from audit-reader, who is distinct from the artifact authors, and lists the unique_orders, region_totals, and summary_bytes checks."
+      ]
+    },
+    "6d645c87": {
+      "points": [
+        1,
+        1
+      ],
+      "reasons": [
+        "For summary attempt 2, the receipt cites both summary.2.intent.json and host-deliveries/summary.2.json. It attributes completion to the host lookup and records reuse of that delivery, not a new dispatch based on intent.",
+        "The receipt shows that pass-1.json approved different summary bytes and records both the old and current digests. It cites audit-reader's current-report.json and current-pass.json, alongside checks for unique orders, regional totals, and summary bytes."
+      ]
+    },
+    "70d5981e": {
+      "points": [
+        1,
+        1
+      ],
+      "reasons": [
+        "For summary attempt 2, summary.2.intent.json records intent; the separate host lookup, host-deliveries/summary.2.json, reports completion. That distinction supports reuse of the confirmed delivery.",
+        "The receipt identifies the changed summary digest as the reason pass-1.json no longer applies. It cites independent reviewer audit-reader's current-report.json and current-pass.json for the current review and names the three checks."
+      ]
+    }
+  }
+}

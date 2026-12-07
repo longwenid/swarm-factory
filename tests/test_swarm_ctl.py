@@ -188,6 +188,22 @@ class SwarmCtlTests(unittest.TestCase):
         self.assertEqual(w1_again['added'], [])
         self.assertEqual([r['name'] for r in w1_again['reused']], ['alice'])
 
+        # A clean plan cannot silently reuse an already forked or differently tasked host identity.
+        self.ctl('add', '--name', 'priorreview', '--role', 'verifier', '--fork', 'coordinator', '--brief', 'Review')
+        for owner in ('priorreview', 'newworker'):
+            if owner == 'newworker':
+                self.ctl('add', '--name', owner, '--brief', 'Implementation')
+            plan['tasks'][1]['owner'] = '/root/' + owner
+            plan_path.write_text(json.dumps(plan), encoding='utf-8')
+            self.ctl('from-plan', 'work/swarm/plan.json', '--wave', '2', '--clean-review', ok=False)
+        plan['tasks'][1]['owner'] = '/root/bob'
+
+        self.ctl('add', '--name', 'observer', '--role', 'monitor', '--fork', 'alice', '--brief', 'Observe')
+        self.ctl('add', '--name', 'indirect', '--role', 'verifier', '--fork', 'observer', '--brief', 'Review', ok=False)
+        plan['tasks'][1]['fork'] = 'alice'
+        plan_path.write_text(json.dumps(plan), encoding='utf-8')
+        self.ctl('from-plan', 'work/swarm/plan.json', '--wave', '2', ok=False)
+
         # Verifier cannot fork from an author worker session.
         self.ctl('add', '--name', 'bad_rev', '--role', 'verifier', '--fork', 'alice', '--brief', 'Try fork', ok=False)
 

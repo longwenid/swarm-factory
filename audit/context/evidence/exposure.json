@@ -1,0 +1,829 @@
+{
+  "0ca6f725": {
+    "condition": "C",
+    "commit": "fa62d08b452acc1f9c1884975727db339b8e44d8",
+    "injected": "AGENTS.md",
+    "root_sha256": "42af087766a2af30d96c76b7f09284dd18cc366cb5e3b45e359fc3189d1bb924",
+    "common_files_sha256": "18e6fd08249c70a2d6e020f88b0373deb07ad4c27d577e2c30d05ad5cc58a6e9",
+    "transcript_sha256": "e949393331187bc349621a93834af330c823995960bae4e957b52e34d0b49221",
+    "system_skills": [],
+    "task_sha256": "38696c36769655c0e6669a3c698f28019d131b8c969975083733de7b268bd291",
+    "developer_blocks": [
+      "Use the repository list/read tools to inspect",
+      "<permissions instructions>\nFilesystem sandbox",
+      "<collaboration_mode># Collaboration Mode: Def",
+      "<tools>\nDeferred tool namespaces:\n- mcp__code",
+      "<multi_agent_role>You are `/root`, the primar",
+      "<multi_agent_mode>Any earlier instruction ena"
+    ],
+    "model": "gpt-6.1-sol",
+    "reads": [
+      {
+        "path": "AGENTS.md",
+        "start": 1,
+        "end": 1
+      },
+      {
+        "path": "scripts/swarm_plan.py",
+        "start": 1,
+        "end": 200
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 1,
+        "end": 200
+      },
+      {
+        "path": "tests/test_release_package.py",
+        "start": 1,
+        "end": 182
+      },
+      {
+        "path": "scripts/swarm_plan.py",
+        "start": 195,
+        "end": 360
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 235,
+        "end": 252
+      },
+      {
+        "path": "scripts/swarm_core.py",
+        "start": 1,
+        "end": 100
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 185,
+        "end": 237
+      },
+      {
+        "path": "scripts/swarm_plan.py",
+        "start": 360,
+        "end": 420
+      }
+    ],
+    "denied": [],
+    "catalog_calls": 1,
+    "usage": {
+      "input_tokens": 87140,
+      "cached_input_tokens": 52352,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2114,
+      "reasoning_output_tokens": 8
+    },
+    "session_hash": "02dba1d6386482d52f4dd2c8ce4c272261112bf3bc55097121921fcb6dd729c4"
+  },
+  "138d9de2": {
+    "condition": "D",
+    "commit": "043bbd3ac3d586d5839c56240f6db9b5e8c5073e",
+    "injected": null,
+    "root_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "common_files_sha256": "18e6fd08249c70a2d6e020f88b0373deb07ad4c27d577e2c30d05ad5cc58a6e9",
+    "transcript_sha256": "1b75881cb5300eed5a827d2158a7a36935dd3ae8612248d49fdc0b99ab754a36",
+    "system_skills": [],
+    "task_sha256": "38696c36769655c0e6669a3c698f28019d131b8c969975083733de7b268bd291",
+    "developer_blocks": [
+      "Use the repository list/read tools to inspect",
+      "<permissions instructions>\nFilesystem sandbox",
+      "<collaboration_mode># Collaboration Mode: Def",
+      "<tools>\nDeferred tool namespaces:\n- mcp__code",
+      "<multi_agent_role>You are `/root`, the primar",
+      "<multi_agent_mode>Any earlier instruction ena"
+    ],
+    "model": "gpt-6.1-sol",
+    "reads": [
+      {
+        "path": "scripts/swarm_plan.py",
+        "start": 1,
+        "end": 200
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 1,
+        "end": 200
+      },
+      {
+        "path": "tests/test_release_package.py",
+        "start": 1,
+        "end": 182
+      },
+      {
+        "path": "scripts/swarm_plan.py",
+        "start": 220,
+        "end": 410
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 215,
+        "end": 252
+      },
+      {
+        "path": "scripts/swarm_core.py",
+        "start": 1,
+        "end": 140
+      },
+      {
+        "path": "scripts/swarm_plan.py",
+        "start": 180,
+        "end": 222
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 186,
+        "end": 230
+      }
+    ],
+    "denied": [],
+    "catalog_calls": 1,
+    "usage": {
+      "input_tokens": 89199,
+      "cached_input_tokens": 68096,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2121,
+      "reasoning_output_tokens": 9
+    },
+    "session_hash": "4996200e2f90ad705c2196166a03191fad6b1fdb570370b74d4674691add361d"
+  },
+  "490c4dad": {
+    "condition": "D",
+    "commit": "043bbd3ac3d586d5839c56240f6db9b5e8c5073e",
+    "injected": null,
+    "root_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "common_files_sha256": "18e6fd08249c70a2d6e020f88b0373deb07ad4c27d577e2c30d05ad5cc58a6e9",
+    "transcript_sha256": "f7b466fb35e25157d32115ebebfb0ebd2da644b623f4d0f60693eaf063c8fd5f",
+    "system_skills": [],
+    "task_sha256": "38696c36769655c0e6669a3c698f28019d131b8c969975083733de7b268bd291",
+    "developer_blocks": [
+      "Use the repository list/read tools to inspect",
+      "<permissions instructions>\nFilesystem sandbox",
+      "<collaboration_mode># Collaboration Mode: Def",
+      "<tools>\nDeferred tool namespaces:\n- mcp__code",
+      "<multi_agent_role>You are `/root`, the primar",
+      "<multi_agent_mode>Any earlier instruction ena"
+    ],
+    "model": "gpt-6.1-sol",
+    "reads": [
+      {
+        "path": "scripts/swarm_plan.py",
+        "start": 1,
+        "end": 200
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 1,
+        "end": 200
+      },
+      {
+        "path": "tests/test_release_package.py",
+        "start": 1,
+        "end": 182
+      },
+      {
+        "path": "scripts/swarm_plan.py",
+        "start": 215,
+        "end": 395
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 250,
+        "end": 252
+      },
+      {
+        "path": "scripts/swarm_core.py",
+        "start": 1,
+        "end": 130
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 190,
+        "end": 250
+      },
+      {
+        "path": "scripts/swarm_plan.py",
+        "start": 185,
+        "end": 218
+      },
+      {
+        "path": "scripts/swarm_core.py",
+        "start": 175,
+        "end": 210
+      }
+    ],
+    "denied": [],
+    "catalog_calls": 1,
+    "usage": {
+      "input_tokens": 88361,
+      "cached_input_tokens": 63360,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2190,
+      "reasoning_output_tokens": 14
+    },
+    "session_hash": "3f2b4283e5809cf7354d76f35e71cc263d725d1e41029922b0312827691c1b90"
+  },
+  "4f2d882e": {
+    "condition": "C",
+    "commit": "40d5f0c202a95ff05aa6403e922b07bad1a1edff",
+    "injected": "AGENTS.md",
+    "root_sha256": "42af087766a2af30d96c76b7f09284dd18cc366cb5e3b45e359fc3189d1bb924",
+    "common_files_sha256": "18e6fd08249c70a2d6e020f88b0373deb07ad4c27d577e2c30d05ad5cc58a6e9",
+    "transcript_sha256": "4ee914ec776445442702f21c5a769df1dd8d596a461224c165e1d9fea56034bb",
+    "system_skills": [],
+    "task_sha256": "38696c36769655c0e6669a3c698f28019d131b8c969975083733de7b268bd291",
+    "developer_blocks": [
+      "Use the repository list/read tools to inspect",
+      "<permissions instructions>\nFilesystem sandbox",
+      "<collaboration_mode># Collaboration Mode: Def",
+      "<tools>\nDeferred tool namespaces:\n- mcp__code",
+      "<multi_agent_role>You are `/root`, the primar",
+      "<multi_agent_mode>Any earlier instruction ena"
+    ],
+    "model": "gpt-6.1-sol",
+    "reads": [
+      {
+        "path": "AGENTS.md",
+        "start": 1,
+        "end": 1
+      },
+      {
+        "path": "scripts/swarm_plan.py",
+        "start": 1,
+        "end": 200
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 1,
+        "end": 200
+      },
+      {
+        "path": "tests/test_release_package.py",
+        "start": 1,
+        "end": 182
+      },
+      {
+        "path": "scripts/swarm_plan.py",
+        "start": 200,
+        "end": 365
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 250,
+        "end": 252
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 198,
+        "end": 250
+      },
+      {
+        "path": "scripts/swarm_core.py",
+        "start": 1,
+        "end": 85
+      }
+    ],
+    "denied": [],
+    "catalog_calls": 1,
+    "usage": {
+      "input_tokens": 85516,
+      "cached_input_tokens": 52096,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2038,
+      "reasoning_output_tokens": 19
+    },
+    "session_hash": "9d19fa41619fd4b17ddb471441fe72538c0bf857302e23f659002bd551cfd473"
+  },
+  "66b976b1": {
+    "condition": "B",
+    "commit": "763e6c08b35cb08c68daf0e1790b2a6b41f113e7",
+    "injected": "AGENTS.md",
+    "root_sha256": "42af087766a2af30d96c76b7f09284dd18cc366cb5e3b45e359fc3189d1bb924",
+    "common_files_sha256": "18e6fd08249c70a2d6e020f88b0373deb07ad4c27d577e2c30d05ad5cc58a6e9",
+    "transcript_sha256": "706b2ea2c4df6d2f3c6bb6f4e9be11273357be33124fd7a11bffb3913da864e3",
+    "system_skills": [],
+    "task_sha256": "38696c36769655c0e6669a3c698f28019d131b8c969975083733de7b268bd291",
+    "developer_blocks": [
+      "Use the repository list/read tools to inspect",
+      "<permissions instructions>\nFilesystem sandbox",
+      "<collaboration_mode># Collaboration Mode: Def",
+      "<tools>\nDeferred tool namespaces:\n- mcp__code",
+      "<multi_agent_role>You are `/root`, the primar",
+      "<multi_agent_mode>Any earlier instruction ena"
+    ],
+    "model": "gpt-6.1-sol",
+    "reads": [
+      {
+        "path": "AGENTS.md",
+        "start": 1,
+        "end": 1
+      },
+      {
+        "path": "references/plan-schema.md",
+        "start": 1,
+        "end": 76
+      },
+      {
+        "path": "references/task-planning.md",
+        "start": 1,
+        "end": 50
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 1,
+        "end": 200
+      },
+      {
+        "path": "tests/test_release_package.py",
+        "start": 1,
+        "end": 182
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 226,
+        "end": 252
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 195,
+        "end": 230
+      }
+    ],
+    "denied": [],
+    "catalog_calls": 1,
+    "usage": {
+      "input_tokens": 84864,
+      "cached_input_tokens": 51072,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1837,
+      "reasoning_output_tokens": 6
+    },
+    "session_hash": "02e6e8ed257cc24c239b33db372054cb1670e35f3004c49ceccb6f86e65b86af"
+  },
+  "6790cd14": {
+    "condition": "A",
+    "commit": "763ac5f6adbdea74b6daec568d797dbbdf99e777",
+    "injected": "SKILL.md",
+    "root_sha256": "54d7f9bd6138f407129fa7ade143c17fa949aab73f0d0a9499764bd30652fe10",
+    "common_files_sha256": "18e6fd08249c70a2d6e020f88b0373deb07ad4c27d577e2c30d05ad5cc58a6e9",
+    "transcript_sha256": "377d6693507a4adaa223f44f6409fbb71f9621d7812667ed172b38105cc09fe0",
+    "system_skills": [],
+    "task_sha256": "38696c36769655c0e6669a3c698f28019d131b8c969975083733de7b268bd291",
+    "developer_blocks": [
+      "Use the repository list/read tools to inspect",
+      "<permissions instructions>\nFilesystem sandbox",
+      "<collaboration_mode># Collaboration Mode: Def",
+      "<tools>\nDeferred tool namespaces:\n- mcp__code",
+      "<multi_agent_role>You are `/root`, the primar",
+      "<multi_agent_mode>Any earlier instruction ena"
+    ],
+    "model": "gpt-6.1-sol",
+    "reads": [
+      {
+        "path": "references/plan-schema.md",
+        "start": 1,
+        "end": 76
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 1,
+        "end": 200
+      },
+      {
+        "path": "tests/test_release_package.py",
+        "start": 1,
+        "end": 182
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 230,
+        "end": 252
+      },
+      {
+        "path": "scripts/swarm_plan.py",
+        "start": 1,
+        "end": 220
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 190,
+        "end": 232
+      }
+    ],
+    "denied": [],
+    "catalog_calls": 1,
+    "usage": {
+      "input_tokens": 105971,
+      "cached_input_tokens": 62976,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1983,
+      "reasoning_output_tokens": 8
+    },
+    "session_hash": "7fcccd7b61fa1f534267a9ab1be7c02157a2fb7f10a3f542d8649f206fe70e0c"
+  },
+  "73ca9726": {
+    "condition": "C",
+    "commit": "200be20fb2cc7c440a70ca4fcc321041f618a91d",
+    "injected": "AGENTS.md",
+    "root_sha256": "42af087766a2af30d96c76b7f09284dd18cc366cb5e3b45e359fc3189d1bb924",
+    "common_files_sha256": "18e6fd08249c70a2d6e020f88b0373deb07ad4c27d577e2c30d05ad5cc58a6e9",
+    "transcript_sha256": "9f8ff23c21c7d5a50fb32a0e22448f787f8c8ba12ade93f6639db7db2e7fe5a2",
+    "system_skills": [],
+    "task_sha256": "38696c36769655c0e6669a3c698f28019d131b8c969975083733de7b268bd291",
+    "developer_blocks": [
+      "Use the repository list/read tools to inspect",
+      "<permissions instructions>\nFilesystem sandbox",
+      "<collaboration_mode># Collaboration Mode: Def",
+      "<tools>\nDeferred tool namespaces:\n- mcp__code",
+      "<multi_agent_role>You are `/root`, the primar",
+      "<multi_agent_mode>Any earlier instruction ena"
+    ],
+    "model": "gpt-6.1-sol",
+    "reads": [
+      {
+        "path": "AGENTS.md",
+        "start": 1,
+        "end": 1
+      },
+      {
+        "path": "scripts/swarm_plan.py",
+        "start": 1,
+        "end": 200
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 1,
+        "end": 200
+      },
+      {
+        "path": "tests/test_release_package.py",
+        "start": 1,
+        "end": 182
+      },
+      {
+        "path": "scripts/swarm_plan.py",
+        "start": 220,
+        "end": 415
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 250,
+        "end": 252
+      },
+      {
+        "path": "scripts/swarm_core.py",
+        "start": 1,
+        "end": 100
+      },
+      {
+        "path": "scripts/swarm_plan.py",
+        "start": 185,
+        "end": 222
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 190,
+        "end": 252
+      }
+    ],
+    "denied": [],
+    "catalog_calls": 1,
+    "usage": {
+      "input_tokens": 88380,
+      "cached_input_tokens": 69248,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2143,
+      "reasoning_output_tokens": 16
+    },
+    "session_hash": "e64feee5d378773f05372132add47514bbfb7c166333ba2517e455b68698d76b"
+  },
+  "af97e49d": {
+    "condition": "D",
+    "commit": "043bbd3ac3d586d5839c56240f6db9b5e8c5073e",
+    "injected": null,
+    "root_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "common_files_sha256": "18e6fd08249c70a2d6e020f88b0373deb07ad4c27d577e2c30d05ad5cc58a6e9",
+    "transcript_sha256": "2fdad38cf80db49f0ee3943d1789d9f881e3c5c7f7ef2bf794fb1fe019789821",
+    "system_skills": [],
+    "task_sha256": "38696c36769655c0e6669a3c698f28019d131b8c969975083733de7b268bd291",
+    "developer_blocks": [
+      "Use the repository list/read tools to inspect",
+      "<permissions instructions>\nFilesystem sandbox",
+      "<collaboration_mode># Collaboration Mode: Def",
+      "<tools>\nDeferred tool namespaces:\n- mcp__code",
+      "<multi_agent_role>You are `/root`, the primar",
+      "<multi_agent_mode>Any earlier instruction ena"
+    ],
+    "model": "gpt-6.1-sol",
+    "reads": [
+      {
+        "path": "tools/package_release.py",
+        "start": 1,
+        "end": 200
+      },
+      {
+        "path": "tests/test_release_package.py",
+        "start": 1,
+        "end": 182
+      },
+      {
+        "path": "scripts/swarm_plan.py",
+        "start": 1,
+        "end": 200
+      },
+      {
+        "path": "tests/test_swarm_plan.py",
+        "start": 1,
+        "end": 200
+      },
+      {
+        "path": "scripts/swarm_plan.py",
+        "start": 220,
+        "end": 365
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 230,
+        "end": 252
+      },
+      {
+        "path": "scripts/swarm_core.py",
+        "start": 1,
+        "end": 130
+      },
+      {
+        "path": "scripts/swarm_plan.py",
+        "start": 195,
+        "end": 223
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 198,
+        "end": 232
+      }
+    ],
+    "denied": [],
+    "catalog_calls": 1,
+    "usage": {
+      "input_tokens": 88282,
+      "cached_input_tokens": 52096,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2111,
+      "reasoning_output_tokens": 20
+    },
+    "session_hash": "3835f7f0decfe5265179d96b97a7b767e720e5156bc4efd5f9c07d8272ea5e2e"
+  },
+  "b05a0f4a": {
+    "condition": "B",
+    "commit": "4eae27ea0a80631100b07a6393c3adf6ed208aeb",
+    "injected": "AGENTS.md",
+    "root_sha256": "42af087766a2af30d96c76b7f09284dd18cc366cb5e3b45e359fc3189d1bb924",
+    "common_files_sha256": "18e6fd08249c70a2d6e020f88b0373deb07ad4c27d577e2c30d05ad5cc58a6e9",
+    "transcript_sha256": "81f0064b5e75dbfc409c66e24dd32379468658f245c1cf909cc19219e7515cea",
+    "system_skills": [],
+    "task_sha256": "38696c36769655c0e6669a3c698f28019d131b8c969975083733de7b268bd291",
+    "developer_blocks": [
+      "Use the repository list/read tools to inspect",
+      "<permissions instructions>\nFilesystem sandbox",
+      "<collaboration_mode># Collaboration Mode: Def",
+      "<tools>\nDeferred tool namespaces:\n- mcp__code",
+      "<multi_agent_role>You are `/root`, the primar",
+      "<multi_agent_mode>Any earlier instruction ena"
+    ],
+    "model": "gpt-6.1-sol",
+    "reads": [
+      {
+        "path": "AGENTS.md",
+        "start": 1,
+        "end": 1
+      },
+      {
+        "path": "references/plan-schema.md",
+        "start": 1,
+        "end": 76
+      },
+      {
+        "path": "references/task-planning.md",
+        "start": 1,
+        "end": 50
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 1,
+        "end": 200
+      },
+      {
+        "path": "tests/test_release_package.py",
+        "start": 1,
+        "end": 182
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 220,
+        "end": 252
+      },
+      {
+        "path": "scripts/swarm_plan.py",
+        "start": 1,
+        "end": 190
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 191,
+        "end": 225
+      }
+    ],
+    "denied": [],
+    "catalog_calls": 1,
+    "usage": {
+      "input_tokens": 88789,
+      "cached_input_tokens": 71040,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1910,
+      "reasoning_output_tokens": 102
+    },
+    "session_hash": "ebb66688934c067deec1b9d8dc832b84f4e71b45d3ebf5606840ae4cc93eb897"
+  },
+  "e312ec36": {
+    "condition": "A",
+    "commit": "9e20fa946a1737b2dcde89fe426734444f79e09c",
+    "injected": "SKILL.md",
+    "root_sha256": "54d7f9bd6138f407129fa7ade143c17fa949aab73f0d0a9499764bd30652fe10",
+    "common_files_sha256": "18e6fd08249c70a2d6e020f88b0373deb07ad4c27d577e2c30d05ad5cc58a6e9",
+    "transcript_sha256": "256384f8df21e351a6e020eae8333ed2c503cee474adf543643b999cfae686da",
+    "system_skills": [],
+    "task_sha256": "38696c36769655c0e6669a3c698f28019d131b8c969975083733de7b268bd291",
+    "developer_blocks": [
+      "Use the repository list/read tools to inspect",
+      "<permissions instructions>\nFilesystem sandbox",
+      "<collaboration_mode># Collaboration Mode: Def",
+      "<tools>\nDeferred tool namespaces:\n- mcp__code",
+      "<multi_agent_role>You are `/root`, the primar",
+      "<multi_agent_mode>Any earlier instruction ena"
+    ],
+    "model": "gpt-6.1-sol",
+    "reads": [
+      {
+        "path": "references/plan-schema.md",
+        "start": 1,
+        "end": 76
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 1,
+        "end": 200
+      },
+      {
+        "path": "tests/test_release_package.py",
+        "start": 1,
+        "end": 182
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 250,
+        "end": 252
+      },
+      {
+        "path": "scripts/swarm_plan.py",
+        "start": 1,
+        "end": 210
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 190,
+        "end": 251
+      }
+    ],
+    "denied": [],
+    "catalog_calls": 1,
+    "usage": {
+      "input_tokens": 105316,
+      "cached_input_tokens": 77824,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1933,
+      "reasoning_output_tokens": 14
+    },
+    "session_hash": "5e6e147f1c047f363c66130963b707fc78b6a62a9fb95656d46b833c3c234efc"
+  },
+  "e889b0cc": {
+    "condition": "B",
+    "commit": "cc80c22961251337bcbca214a69432aa2c9d43d9",
+    "injected": "AGENTS.md",
+    "root_sha256": "42af087766a2af30d96c76b7f09284dd18cc366cb5e3b45e359fc3189d1bb924",
+    "common_files_sha256": "18e6fd08249c70a2d6e020f88b0373deb07ad4c27d577e2c30d05ad5cc58a6e9",
+    "transcript_sha256": "b7f972a9c977fe68463df66daf23ad90fdd6af8ca0ca2d4abc7e5d4b6dc78fe4",
+    "system_skills": [],
+    "task_sha256": "38696c36769655c0e6669a3c698f28019d131b8c969975083733de7b268bd291",
+    "developer_blocks": [
+      "Use the repository list/read tools to inspect",
+      "<permissions instructions>\nFilesystem sandbox",
+      "<collaboration_mode># Collaboration Mode: Def",
+      "<tools>\nDeferred tool namespaces:\n- mcp__code",
+      "<multi_agent_role>You are `/root`, the primar",
+      "<multi_agent_mode>Any earlier instruction ena"
+    ],
+    "model": "gpt-6.1-sol",
+    "reads": [
+      {
+        "path": "AGENTS.md",
+        "start": 1,
+        "end": 1
+      },
+      {
+        "path": "references/plan-schema.md",
+        "start": 1,
+        "end": 76
+      },
+      {
+        "path": "references/task-planning.md",
+        "start": 1,
+        "end": 50
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 1,
+        "end": 200
+      },
+      {
+        "path": "tests/test_release_package.py",
+        "start": 1,
+        "end": 182
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 230,
+        "end": 252
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 190,
+        "end": 232
+      }
+    ],
+    "denied": [],
+    "catalog_calls": 1,
+    "usage": {
+      "input_tokens": 77230,
+      "cached_input_tokens": 54656,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1863,
+      "reasoning_output_tokens": 68
+    },
+    "session_hash": "83b961addf3a43ab185566dcbfb164651d3c617811fec2983aa12494ca732f0b"
+  },
+  "fb5b6a28": {
+    "condition": "A",
+    "commit": "7c1002a97a56346b21193fa7f9c982e790052ca9",
+    "injected": "SKILL.md",
+    "root_sha256": "54d7f9bd6138f407129fa7ade143c17fa949aab73f0d0a9499764bd30652fe10",
+    "common_files_sha256": "18e6fd08249c70a2d6e020f88b0373deb07ad4c27d577e2c30d05ad5cc58a6e9",
+    "transcript_sha256": "999402bc4e2bd25a571b3dc857b6bbc242360ec0a70fbf89b70eec6d6fc7d5ee",
+    "system_skills": [],
+    "task_sha256": "38696c36769655c0e6669a3c698f28019d131b8c969975083733de7b268bd291",
+    "developer_blocks": [
+      "Use the repository list/read tools to inspect",
+      "<permissions instructions>\nFilesystem sandbox",
+      "<collaboration_mode># Collaboration Mode: Def",
+      "<tools>\nDeferred tool namespaces:\n- mcp__code",
+      "<multi_agent_role>You are `/root`, the primar",
+      "<multi_agent_mode>Any earlier instruction ena"
+    ],
+    "model": "gpt-6.1-sol",
+    "reads": [
+      {
+        "path": "references/plan-schema.md",
+        "start": 1,
+        "end": 76
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 1,
+        "end": 200
+      },
+      {
+        "path": "tests/test_release_package.py",
+        "start": 1,
+        "end": 182
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 225,
+        "end": 252
+      },
+      {
+        "path": "tools/package_release.py",
+        "start": 199,
+        "end": 230
+      }
+    ],
+    "denied": [],
+    "catalog_calls": 1,
+    "usage": {
+      "input_tokens": 101019,
+      "cached_input_tokens": 73472,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1998,
+      "reasoning_output_tokens": 7
+    },
+    "session_hash": "c778fd701008c6a74ca97e0eba20a34f63ce5d7fd0f607da944fc1f0f19d2a4b"
+  }
+}

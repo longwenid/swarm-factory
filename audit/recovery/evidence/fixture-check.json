@@ -1,0 +1,14 @@
+{
+  "initial_next_actions": {
+    "audit-orders": "review_current",
+    "money": "reuse",
+    "summary": "verify_native",
+    "units": "reuse"
+  },
+  "duplicate_intent_granted": false,
+  "old_seal": {
+    "ok": false,
+    "error": "approval failed or is stale for current sources/artifacts"
+  },
+  "state_preserved": true
+}

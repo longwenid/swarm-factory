@@ -10,8 +10,16 @@ ROOT = Path(__file__).resolve().parent
 VERSION = (ROOT / 'VERSION').read_text(encoding='utf-8').strip()
 
 
+# Each public tool owns its parser, defaults and exit codes.
+TOOLS = ('plan', 'ctl', 'board', 'workspace', 'bus', 'events', 'materials', 'batch')
+
+
 def main():
-    parser = argparse.ArgumentParser(description='Swarm 像素工厂')
+    if len(sys.argv) > 1 and sys.argv[1] in TOOLS:
+        script = ROOT / 'scripts' / f'swarm_{sys.argv[1]}.py'
+        return subprocess.call([sys.executable, str(script), *sys.argv[2:]])
+    parser = argparse.ArgumentParser(description='Swarm 像素工厂',
+                                     epilog='工具：' + ', '.join(TOOLS) + '。用 factory.py <工具> --help 查看操作。')
     parser.add_argument('--version', action='version', version=f'Swarm Factory {VERSION}')
     parser.add_argument('command', choices=['serve', 'check'])
     parser.add_argument('--port', type=int, default=54267)

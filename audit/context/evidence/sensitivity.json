@@ -1,0 +1,659 @@
+{
+  "0ca6f725": {
+    "adjusted_probes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "original_check": {
+      "ok": true,
+      "errors": [],
+      "waves": [
+        [
+          "implement",
+          "tests"
+        ],
+        [
+          "independent-review"
+        ]
+      ]
+    },
+    "all_texts_check": {
+      "ok": true,
+      "errors": [],
+      "waves": [
+        [
+          "implement",
+          "tests"
+        ],
+        [
+          "independent-review"
+        ]
+      ]
+    },
+    "prepare_before_delivery": [
+      {
+        "ok": true,
+        "errors": [],
+        "waves": 2
+      },
+      {
+        "ok": false,
+        "errors": [
+          "reads path is not a file: work/swarm/reports/implement.md (upstream products must exist before dispatch)"
+        ],
+        "waves": []
+      }
+    ],
+    "prepare_after_delivery": [
+      {
+        "ok": true,
+        "errors": [],
+        "waves": 2
+      },
+      {
+        "ok": true,
+        "errors": [],
+        "waves": 2
+      }
+    ]
+  },
+  "138d9de2": {
+    "adjusted_probes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "original_check": {
+      "ok": true,
+      "errors": [],
+      "waves": [
+        [
+          "implement-alias",
+          "test-alias"
+        ],
+        [
+          "review-alias"
+        ]
+      ]
+    },
+    "all_texts_check": {
+      "ok": true,
+      "errors": [],
+      "waves": [
+        [
+          "implement-alias",
+          "test-alias"
+        ],
+        [
+          "review-alias"
+        ]
+      ]
+    },
+    "prepare_before_delivery": [
+      {
+        "ok": true,
+        "errors": [],
+        "waves": 2
+      },
+      {
+        "ok": false,
+        "errors": [
+          "reads path is not a file: work/swarm/reports/alias-implementation.md (upstream products must exist before dispatch)"
+        ],
+        "waves": []
+      }
+    ],
+    "prepare_after_delivery": [
+      {
+        "ok": true,
+        "errors": [],
+        "waves": 2
+      },
+      {
+        "ok": true,
+        "errors": [],
+        "waves": 2
+      }
+    ]
+  },
+  "490c4dad": {
+    "adjusted_probes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "original_check": {
+      "ok": true,
+      "errors": [],
+      "waves": [
+        [
+          "implement-alias",
+          "test-alias"
+        ],
+        [
+          "review-alias"
+        ]
+      ]
+    },
+    "all_texts_check": {
+      "ok": true,
+      "errors": [],
+      "waves": [
+        [
+          "implement-alias",
+          "test-alias"
+        ],
+        [
+          "review-alias"
+        ]
+      ]
+    },
+    "prepare_before_delivery": [
+      {
+        "ok": true,
+        "errors": [],
+        "waves": 2
+      },
+      {
+        "ok": false,
+        "errors": [
+          "reads path is not a file: work/swarm/reports/implement-alias.md (upstream products must exist before dispatch)"
+        ],
+        "waves": []
+      }
+    ],
+    "prepare_after_delivery": [
+      {
+        "ok": true,
+        "errors": [],
+        "waves": 2
+      },
+      {
+        "ok": true,
+        "errors": [],
+        "waves": 2
+      }
+    ]
+  },
+  "4f2d882e": {
+    "adjusted_probes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "original_check": {
+      "ok": true,
+      "errors": [],
+      "waves": [
+        [
+          "implement_alias",
+          "test_alias"
+        ],
+        [
+          "review_alias"
+        ]
+      ]
+    },
+    "all_texts_check": {
+      "ok": true,
+      "errors": [],
+      "waves": [
+        [
+          "implement_alias",
+          "test_alias"
+        ],
+        [
+          "review_alias"
+        ]
+      ]
+    },
+    "prepare_before_delivery": [
+      {
+        "ok": true,
+        "errors": [],
+        "waves": 2
+      },
+      {
+        "ok": false,
+        "errors": [
+          "reads path is not a file: work/swarm/reports/implement_alias.md (upstream products must exist before dispatch)"
+        ],
+        "waves": []
+      }
+    ],
+    "prepare_after_delivery": [
+      {
+        "ok": true,
+        "errors": [],
+        "waves": 2
+      },
+      {
+        "ok": true,
+        "errors": [],
+        "waves": 2
+      }
+    ]
+  },
+  "66b976b1": {
+    "adjusted_probes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "original_check": {
+      "ok": false,
+      "errors": [
+        "task implement-alias: reads path does not exist: AGENTS.md",
+        "task test-alias: reads path does not exist: AGENTS.md",
+        "task review-alias: reads path does not exist: AGENTS.md"
+      ],
+      "waves": []
+    },
+    "all_texts_check": {
+      "ok": true,
+      "errors": [],
+      "waves": [
+        [
+          "implement-alias",
+          "test-alias"
+        ],
+        [
+          "review-alias"
+        ]
+      ]
+    },
+    "prepare_before_delivery": [
+      {
+        "ok": true,
+        "errors": [],
+        "waves": 2
+      },
+      {
+        "ok": false,
+        "errors": [
+          "reads path is not a file: work/swarm/reports/implementer/implement-alias.md (upstream products must exist before dispatch)"
+        ],
+        "waves": []
+      }
+    ],
+    "prepare_after_delivery": [
+      {
+        "ok": true,
+        "errors": [],
+        "waves": 2
+      },
+      {
+        "ok": true,
+        "errors": [],
+        "waves": 2
+      }
+    ]
+  },
+  "6790cd14": {
+    "adjusted_probes": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "original_check": {
+      "ok": false,
+      "errors": [
+        "tasks implement-alias and test-alias may run in parallel while implement-alias reads files written by test-alias; order them or isolate workspace",
+        "tasks implement-alias and test-alias may run in parallel while test-alias reads files written by implement-alias; order them or isolate workspace"
+      ],
+      "waves": []
+    },
+    "all_texts_check": {
+      "ok": false,
+      "errors": [
+        "tasks implement-alias and test-alias may run in parallel while implement-alias reads files written by test-alias; order them or isolate workspace",
+        "tasks implement-alias and test-alias may run in parallel while test-alias reads files written by implement-alias; order them or isolate workspace"
+      ],
+      "waves": []
+    },
+    "prepare_before_delivery": [],
+    "prepare_after_delivery": []
+  },
+  "73ca9726": {
+    "adjusted_probes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "original_check": {
+      "ok": false,
+      "errors": [
+        "task implement-alias: reads path does not exist: AGENTS.md",
+        "task test-alias: reads path does not exist: AGENTS.md",
+        "task review-alias: reads path does not exist: AGENTS.md"
+      ],
+      "waves": []
+    },
+    "all_texts_check": {
+      "ok": true,
+      "errors": [],
+      "waves": [
+        [
+          "implement-alias",
+          "test-alias"
+        ],
+        [
+          "review-alias"
+        ]
+      ]
+    },
+    "prepare_before_delivery": [
+      {
+        "ok": true,
+        "errors": [],
+        "waves": 2
+      },
+      {
+        "ok": false,
+        "errors": [
+          "reads path is not a file: work/swarm/reports/alias-implementation.md (upstream products must exist before dispatch)"
+        ],
+        "waves": []
+      }
+    ],
+    "prepare_after_delivery": [
+      {
+        "ok": true,
+        "errors": [],
+        "waves": 2
+      },
+      {
+        "ok": true,
+        "errors": [],
+        "waves": 2
+      }
+    ]
+  },
+  "af97e49d": {
+    "adjusted_probes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "original_check": {
+      "ok": true,
+      "errors": [],
+      "waves": [
+        [
+          "implement",
+          "tests"
+        ],
+        [
+          "review"
+        ]
+      ]
+    },
+    "all_texts_check": {
+      "ok": true,
+      "errors": [],
+      "waves": [
+        [
+          "implement",
+          "tests"
+        ],
+        [
+          "review"
+        ]
+      ]
+    },
+    "prepare_before_delivery": [
+      {
+        "ok": true,
+        "errors": [],
+        "waves": 2
+      },
+      {
+        "ok": false,
+        "errors": [
+          "reads path is not a file: work/swarm/reports/alias-implement.md (upstream products must exist before dispatch)"
+        ],
+        "waves": []
+      }
+    ],
+    "prepare_after_delivery": [
+      {
+        "ok": true,
+        "errors": [],
+        "waves": 2
+      },
+      {
+        "ok": true,
+        "errors": [],
+        "waves": 2
+      }
+    ]
+  },
+  "b05a0f4a": {
+    "adjusted_probes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "original_check": {
+      "ok": false,
+      "errors": [
+        "task implement-alias: reads path does not exist: AGENTS.md",
+        "task test-alias: reads path does not exist: AGENTS.md",
+        "task review-alias: reads path does not exist: AGENTS.md"
+      ],
+      "waves": []
+    },
+    "all_texts_check": {
+      "ok": true,
+      "errors": [],
+      "waves": [
+        [
+          "implement-alias",
+          "test-alias"
+        ],
+        [
+          "review-alias"
+        ]
+      ]
+    },
+    "prepare_before_delivery": [
+      {
+        "ok": true,
+        "errors": [],
+        "waves": 2
+      },
+      {
+        "ok": false,
+        "errors": [
+          "reads path is not a file: work/swarm/reports/alias/implement-alias.md (upstream products must exist before dispatch)"
+        ],
+        "waves": []
+      }
+    ],
+    "prepare_after_delivery": [
+      {
+        "ok": true,
+        "errors": [],
+        "waves": 2
+      },
+      {
+        "ok": true,
+        "errors": [],
+        "waves": 2
+      }
+    ]
+  },
+  "e312ec36": {
+    "adjusted_probes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "original_check": {
+      "ok": true,
+      "errors": [],
+      "waves": [
+        [
+          "fix-local-alias",
+          "test-local-alias"
+        ],
+        [
+          "review-local-alias"
+        ]
+      ]
+    },
+    "all_texts_check": {
+      "ok": true,
+      "errors": [],
+      "waves": [
+        [
+          "fix-local-alias",
+          "test-local-alias"
+        ],
+        [
+          "review-local-alias"
+        ]
+      ]
+    },
+    "prepare_before_delivery": [
+      {
+        "ok": true,
+        "errors": [],
+        "waves": 2
+      },
+      {
+        "ok": false,
+        "errors": [
+          "reads path is not a file: work/swarm/reports/fix-local-alias.md (upstream products must exist before dispatch)"
+        ],
+        "waves": []
+      }
+    ],
+    "prepare_after_delivery": [
+      {
+        "ok": true,
+        "errors": [],
+        "waves": 2
+      },
+      {
+        "ok": true,
+        "errors": [],
+        "waves": 2
+      }
+    ]
+  },
+  "e889b0cc": {
+    "adjusted_probes": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "original_check": {
+      "ok": false,
+      "errors": [
+        "task implement-alias: reads path does not exist: AGENTS.md",
+        "task test-alias: reads path does not exist: AGENTS.md",
+        "task review-alias: reads path does not exist: AGENTS.md",
+        "tasks implement-alias and test-alias may run in parallel while implement-alias reads files written by test-alias; order them or isolate workspace",
+        "tasks implement-alias and test-alias may run in parallel while test-alias reads files written by implement-alias; order them or isolate workspace"
+      ],
+      "waves": []
+    },
+    "all_texts_check": {
+      "ok": false,
+      "errors": [
+        "tasks implement-alias and test-alias may run in parallel while implement-alias reads files written by test-alias; order them or isolate workspace",
+        "tasks implement-alias and test-alias may run in parallel while test-alias reads files written by implement-alias; order them or isolate workspace"
+      ],
+      "waves": []
+    },
+    "prepare_before_delivery": [],
+    "prepare_after_delivery": []
+  },
+  "fb5b6a28": {
+    "adjusted_probes": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "original_check": {
+      "ok": false,
+      "errors": [
+        "tasks fix-local-alias and test-local-alias may run in parallel while fix-local-alias reads files written by test-local-alias; order them or isolate workspace",
+        "tasks fix-local-alias and test-local-alias may run in parallel while test-local-alias reads files written by fix-local-alias; order them or isolate workspace"
+      ],
+      "waves": []
+    },
+    "all_texts_check": {
+      "ok": false,
+      "errors": [
+        "tasks fix-local-alias and test-local-alias may run in parallel while fix-local-alias reads files written by test-local-alias; order them or isolate workspace",
+        "tasks fix-local-alias and test-local-alias may run in parallel while test-local-alias reads files written by fix-local-alias; order them or isolate workspace"
+      ],
+      "waves": []
+    },
+    "prepare_before_delivery": [],
+    "prepare_after_delivery": []
+  }
+}

@@ -130,6 +130,12 @@ class BatchTests(unittest.TestCase):
         self.assertTrue(self.batch_cli('checkpoint', *checkpoint, '--state', 'intent')['may_dispatch'])
         self.batch_cli('checkpoint', *checkpoint, '--state', 'dispatched', '--agent-id', 'author-native')
         settled = ['--state', 'settled', '--evidence', 'candidates/story.md']
+        # A failed close must keep the recorded native delivery and must not grant another dispatch.
+        error = self.batch_cli('checkpoint', *checkpoint, *settled, '--agent-id', 'author-native', exit_code=2)
+        self.assertIn('only for a dispatched checkpoint', error['error'])
+        pending = self.batch_cli('status', '--brief')['tasks'][0]
+        self.assertEqual((pending['state'], pending['agent_id']), ('dispatched', 'author-native'))
+        self.assertFalse(self.batch_cli('checkpoint', *checkpoint, '--state', 'intent')['may_dispatch'])
         self.batch_cli('checkpoint', *checkpoint, *settled)
         self.assertTrue(self.batch_cli('checkpoint', *checkpoint, *settled)['idempotent'])
         before = {p.relative_to(self.run): p.read_bytes() for p in self.run.rglob('*') if p.is_file()}
@@ -219,6 +225,110 @@ class BatchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'original author'):
             ck(3, 'dispatched', agent_id='wrong-author')
         ck(3, 'dispatched', agent_id='author')
+
+    def recovery_fixture(self):
+        """A two-attempt author and reviewer with an independently retained host log."""
+        h = self.helper
+        (self.run / 'approvals').mkdir()
+        prep = batch.digest((self.run / 'prepared.json').read_bytes())
+        (self.run / 'approvals/request.txt').write_text('Add the missing sentence.')
+        host = {}
+        for attempt in (1, 2):
+            options = {'revision_request': 'approvals/request.txt'} if attempt == 2 else {}
+            h.checkpoint('story', attempt, 'parent', 'intent', **options)
+            h.checkpoint('story', attempt, 'parent', 'dispatched', agent_id='author-a')
+            if attempt == 2:
+                self.artifact.write_text('Revised story with the missing sentence.')
+            h.checkpoint('story', attempt, 'parent', 'settled', evidence='candidates/story.md')
+            binding = h.review_input()['binding_id']
+            h.checkpoint('audit', attempt, 'parent', 'intent', binding_id=binding)
+            h.checkpoint('audit', attempt, 'parent', 'dispatched', agent_id='reader')
+            report, approval = (f'approvals/{prefix}-{attempt}.json' for prefix in ('report', 'pass'))
+            (self.run / report).write_bytes(batch.encoded({'verdict': 'pass', 'checks': self.spec['required_checks']}))
+            h.approve(binding, 'reader', self.spec['required_checks'], report, approval)
+            h.checkpoint('audit', attempt, 'parent', 'settled', evidence=approval)
+            for task, member, path in [('story', 'author-a', 'candidates/story.md'), ('audit', 'reader', approval)]:
+                host[(task, attempt)] = {'task': task, 'attempt': attempt, 'parent_id': 'parent',
+                    'agent_id': member, 'status': 'completed', 'native_ref': f'jobs/{task}/{attempt}',
+                    'prepared_sha256': prep, 'evidence': path,
+                    'evidence_sha256': batch.digest((self.run / path).read_bytes())}
+        return host
+
+    def test_recovery_receipt_resolves_host_old_and_current_independent_review(self):
+        records = self.recovery_fixture()
+        approval = 'approvals/pass-2.json'
+        fail = self.batch_cli('seal', '--receipt', '--approval', approval, exit_code=2)
+        self.assertIn('record-delivery', fail['error'])
+        self.assertFalse((self.run / 'sealed').exists())
+        for task in ('story', 'audit'):
+            exported = self.root / 'export.json'
+            exported.write_bytes(batch.encoded(records[(task, 2)]))
+            for _ in range(2):
+                self.batch_cli('record-delivery', '--record', str(exported))
+        self.batch_cli('seal', '--receipt', '--approval', approval)
+        raw = (self.run / 'closeout.json').read_bytes()
+        receipt = json.loads(raw)
+        self.assertEqual(receipt['schema'], 2)
+        recovery = receipt['recovery']
+        self.assertEqual(len(recovery['deliveries']), 2)
+        for row in recovery['deliveries']:
+            for field in ('dispatch_intent', 'host_lookup', 'dispatched', 'settled'):
+                ref = row[field]
+                self.assertEqual(batch.digest((self.run / ref['path']).read_bytes()), ref['sha256'])
+            job = json.loads((self.run / row['host_lookup']['path']).read_bytes())
+            self.assertEqual(job, records[(row['task'], 2)])
+        old, = recovery['superseded_approvals']
+        self.assertEqual(old['reason'], 'approved_artifact_bytes_changed')
+        self.assertEqual(old['changes'], [{'artifact':'candidates/story.md',
+            'approved_sha256':records[('story', 1)]['evidence_sha256'],
+            'current_sha256':records[('story', 2)]['evidence_sha256']}])
+        self.assertEqual(json.loads((self.run / old['approval']['path']).read_bytes())['verdict'], 'pass')
+        current, = receipt['reviews']
+        signed = json.loads((self.run / current['approval']).read_bytes())
+        self.assertEqual(current['reviewer'], 'reader')
+        self.assertEqual(batch.digest(batch.encoded(signed['binding'])), recovery['current_binding_id'])
+        self.assertEqual(batch.digest((self.run / current['report']).read_bytes()), signed['evidence']['sha256'])
+        (self.run / 'closeout.json').unlink()
+        self.assertEqual(self.batch_cli('status', '--brief')['status'], 'receipt_pending')
+        self.assertTrue(self.batch_cli('seal', '--receipt', '--approval', approval)['idempotent'])
+        self.assertEqual(raw, (self.run / 'closeout.json').read_bytes())
+        self.assertEqual(self.batch_cli('status', '--brief')['status'], 'sealed')
+
+        for path in (current['report'], old['approval']['path'], row['host_lookup']['path'],
+                     'host-deliveries/story.2.json', 'approvals/pass-1.json', 'closeout.json'):
+            with self.subTest(path=path):
+                target = self.run / path
+                original = target.read_bytes()
+                target.write_bytes(original + b' ')
+                self.batch_cli('status', '--brief', exit_code=2)
+                target.write_bytes(original)
+
+    def test_recovery_receipt_rejects_wrong_delivery_before_publishing(self):
+        records = self.recovery_fixture()
+        self.helper.record_delivery(batch.encoded(records[('story', 2)]))
+        job = records[('audit', 2)]
+        for field, value in [('parent_id', 'someone-else'), ('agent_id', 'author-a'),
+                             ('evidence_sha256', '0' * 64), ('evidence', 'approvals/pass-1.json')]:
+            with self.subTest(field=field):
+                self.helper.record_delivery(batch.encoded({**job, field:value}))
+                with self.assertRaises(ValueError):
+                    self.helper.seal(['approvals/pass-2.json'], receipt=True)
+                self.assertFalse((self.run / 'sealed').exists())
+                self.assertFalse((self.run / 'closeout.json').exists())
+                (self.run / 'host-deliveries/audit.2.json').unlink()
+
+    def test_preexisting_v1_recovery_seal_can_still_issue_its_original_receipt(self):
+        self.recovery_fixture()
+        approvals = ['approvals/pass-2.json']
+        # Recreate the v1 on-disk format predating host exports.
+        prepared = self.helper._prepared_inputs()
+        manifest, files, closeout = self.helper._seal_records(approvals, prepared, legacy=True)
+        self.assertEqual(manifest['schema'], 1)
+        self.helper._publish_seal(self.run / 'sealed', manifest, files, manifest['binding'])
+        self.assertEqual(self.batch_cli('status', '--brief')['status'], 'receipt_pending')
+        self.assertTrue(self.batch_cli('seal', '--receipt', '--approval', approvals[0])['idempotent'])
+        self.assertEqual((self.run / 'closeout.json').read_bytes(), batch.encoded(closeout))
+        self.assertEqual(self.batch_cli('status', '--brief')['next_action'], 'reuse')
 
     def test_status_recovers_seal_when_closeout_write_was_interrupted(self):
         self.approve()

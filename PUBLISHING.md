@@ -18,21 +18,9 @@ Preserve the bundled Three.js MIT license and third-party notices regardless of 
 
 ### Validate the source / 验证源码
 
-Install Python 3.10+ and Git. Node.js is required for the layout check. On Windows use `python` in place of `python3`. Run these commands from the directory containing `SKILL.md`.
+Python 3.10+, Git and Node.js are used by the [repository checks](.github/workflows/check.yml).
 
-安装 Python 3.10+ 和 Git。布局检查另需 Node.js。Windows 上用 `python` 代替 `python3`。在 `SKILL.md` 所在目录运行以下命令。
-
-```sh
-python3 factory.py --version
-python3 factory.py check
-python3 tools/package_release.py --check
-python3 -m unittest discover -s tests -p 'test_*.py'
-node tests/office-layout.mjs
-```
-
-These checks cover source completeness, release metadata, batch consistency, stage assignment, task-plan validation and office geometry. Symlink tests are skipped on systems that cannot create symlinks without extra privileges. Native delivery still needs evidence from actual execution. Check the README links and the screenshot when preparing the source handoff: the pixel office shows only stage names and member states.
-
-检查覆盖源码完整性、版本元数据、批次一致性、环节归属、任务计划校验和看板布局。无法免特权创建符号链接的系统会跳过符号链接测试。原生派发与接收以实际执行记录为准。准备交接时也检查 README 链接和截图：像素公司只显示环节名与成员状态。
+自动检查覆盖 Python 测试、发布清单和看板布局。[CI 配置](.github/workflows/check.yml)
 
 ### Build archives / 生成压缩包
 

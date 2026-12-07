@@ -513,7 +513,105 @@ class Batch:
             write_identical_or_new(confined(self.run, approval), encoded(entry))
             return {'ok': True, 'approval': approval}
 
-    def _seal_records(self, approvals, prepared):
+    def record_delivery(self, raw):
+        """Import one completed job from the host's independent lookup/export."""
+        entry = parsed(raw)
+        task, attempt = entry['task'], entry['attempt']
+        if (not TASK_ID.fullmatch(task) or type(attempt) is not int or attempt < 1
+                or entry['status'] != 'completed' or not valid_hash(entry['evidence_sha256'])
+                or any(not isinstance(entry[k], str) or not entry[k].strip()
+                       for k in ('parent_id', 'agent_id', 'native_ref'))):
+            raise ValueError('expected a completed host job with identity, native_ref and evidence hash')
+        relative(entry['evidence'])
+        with self.lock():
+            prepared = self._prepared_inputs()
+            if entry['prepared_sha256'] != digest(prepared[3]['preparation.json']):
+                raise ValueError('host record belongs to different prepared inputs')
+            name = f'host-deliveries/{task}.{attempt}.json'
+            path = confined(self.run, name)
+            if not path.exists() and confined(self.run, 'sealed').exists():
+                raise ValueError('cannot add host records after sealing')
+            path.parent.mkdir(exist_ok=True)
+            write_identical_or_new(path, raw)
+            return {'ok': True, 'host_record': name}
+
+    def _recovery_receipt(self, histories, binding, approvals, snapshots):
+        """Build citations from verified bytes and include their targets in the seal."""
+        deliveries, superseded, reviewed = [], [], set()
+        binding_id = digest(encoded(binding))
+
+        def preserve(name):
+            raw = confined(self.run, name).read_bytes()
+            key = 'recovery/' + name
+            snapshots[key] = raw
+            return {'path': 'sealed/files/' + key, 'sha256': digest(raw)}, parsed(raw)
+
+        for task, attempts in sorted(histories.items()):
+            number = max(attempts)
+            states = attempts[number]
+            for n, prior in sorted(attempts.items()):
+                settled = prior.get('settled', {})
+                previous_id = settled.get('binding_id')
+                if not previous_id or previous_id == binding_id:
+                    continue
+                prior_ref, previous = preserve(settled['evidence']['path'])
+                if (prior_ref['sha256'] != settled['evidence']['sha256']
+                        or previous.get('verdict') != 'pass' or previous.get('reviewer') != settled['agent_id']
+                        or digest(encoded(previous['binding'])) != previous_id):
+                    raise ValueError('superseded review checkpoint must resolve to its bound approval')
+                old = previous['binding']
+                if (old['spec_sha256'] != binding['spec_sha256'] or old['sources'] != binding['sources']
+                        or old['artifacts'].keys() != binding['artifacts'].keys()):
+                    raise ValueError('old approval has different prepared inputs')
+                changes = [{'artifact': p, 'approved_sha256': old['artifacts'][p], 'current_sha256': h}
+                           for p, h in binding['artifacts'].items() if old['artifacts'][p] != h]
+                if not changes:
+                    raise ValueError('old binding has no changed artifact')
+                superseded.append({'task': task, 'attempt': n, 'approval': prior_ref,
+                                   'binding_id': previous_id, 'reason': 'approved_artifact_bytes_changed',
+                                   'changes': changes})
+
+            host_path = f'host-deliveries/{task}.{number}.json'
+            if number == 1 and 'binding_id' not in states['intent'] and not confined(self.run, host_path).exists():
+                continue
+            if 'settled' not in states or 'cleared' in states or 'dispatched' not in states:
+                raise ValueError(f'{task}.{number}: reconcile the outstanding attempt before sealing')
+            prefix = f'checkpoints/{task}.{number}.'
+            intent_ref, intent = preserve(prefix + 'intent.json')
+            dispatch_ref, dispatched = preserve(prefix + 'dispatched.json')
+            settled_ref, settled = preserve(prefix + 'settled.json')
+            if not confined(self.run, host_path).is_file():
+                raise ValueError(f'{host_path} missing: import the original completed host lookup using record-delivery')
+            host_ref, host = preserve(host_path)
+            evidence = settled['evidence']
+            parent, member = intent['parent_id'], dispatched['agent_id']
+            if (host['task'] != task or type(host['attempt']) is not int or host['attempt'] != number
+                    or host['status'] != 'completed' or not host['native_ref']
+                    or host['prepared_sha256'] != intent['prepared_sha256']
+                    or host['parent_id'] != parent or host['agent_id'] != member or parent == member
+                    or dispatched['parent_id'] != parent or settled['parent_id'] != parent
+                    or settled['agent_id'] != member or host['evidence'] != evidence['path']
+                    or host['evidence_sha256'] != evidence['sha256']
+                    or not self._checkpoint_evidence_matches(settled)):
+                raise ValueError(f'{task}.{number}: host delivery and checkpoint evidence differ')
+            review_id = intent.get('binding_id')
+            if review_id:
+                if (review_id != binding_id or settled.get('binding_id') != binding_id
+                        or dispatched.get('binding_id') != binding_id or evidence['path'] not in approvals
+                        or parsed(snapshots['evidence/' + evidence['path']])['reviewer'] != member):
+                    raise ValueError('delivered independent review does not match the current sealed approval')
+                reviewed.add(evidence['path'])
+            elif evidence['sha256'] != binding['artifacts'].get(evidence['path']):
+                raise ValueError('delivered author evidence does not match a sealed candidate')
+            deliveries.append({'task': task, 'attempt': number, 'parent': parent, 'member': member,
+                               'dispatch_intent': intent_ref, 'host_lookup': host_ref, 'native_ref': host['native_ref'],
+                               'host_status': 'completed', 'dispatched': dispatch_ref, 'settled': settled_ref,
+                               'evidence': evidence, 'disposition': 'reuse_confirmed_delivery'})
+        if reviewed != set(approvals):
+            raise ValueError('recovery requires settled host delivery for every current independent approval')
+        return {'deliveries': deliveries, 'superseded_approvals': superseded, 'current_binding_id': binding_id}
+
+    def _seal_records(self, approvals, prepared, *, legacy=False):
         binding, snapshots, spec = self._inspect_candidates(prepared)
         authors = {item['author'] for item in spec['artifacts']}
         if not approvals or len(set(approvals)) != len(approvals):
@@ -547,12 +645,21 @@ class Batch:
             snapshots['evidence/' + report_name] = report
             reviews.append({'reviewer': reviewer, 'approval': 'sealed/files/evidence/' + name,
                             'report': 'sealed/files/evidence/' + report_name})
+        recovery = None
+        if not legacy:
+            histories = self._checkpoint_history(digest(prepared[3]['preparation.json']))
+            if (any(max(attempts) > 1 for attempts in histories.values())
+                    or any(confined(self.run, 'host-deliveries').glob('*.json'))):
+                recovery = self._recovery_receipt(histories, binding, approvals, snapshots)
         manifest = {'schema': 1, 'binding': binding, 'approvals': sorted(approvals),
                     'files': {name: digest(data) for name, data in sorted(snapshots.items())}}
         summary = {'schema': 1, 'status': 'sealed', 'manifest': 'sealed/manifest.json',
                    'manifest_sha256': digest(encoded(manifest)), 'reviews': reviews,
                    'checks': list(spec['required_checks']),
                    'artifacts': ['sealed/files/artifacts/' + a['path'] for a in spec['artifacts']]}
+        if recovery is not None:
+            manifest['schema'] = summary['schema'] = 2
+            summary.update(recovery=recovery, manifest_sha256=digest(encoded(manifest)))
         return manifest, snapshots, summary
 
     def _seal_status(self, prepared):
@@ -563,7 +670,7 @@ class Batch:
                 raise ValueError('closeout exists without a seal')
             return {}
         manifest = parsed(confined(target, 'manifest.json').read_bytes())
-        verified, _, summary = self._seal_records(manifest['approvals'], prepared)
+        verified, _, summary = self._seal_records(manifest['approvals'], prepared, legacy=manifest['schema'] == 1)
         self.verify_seal(target, verified)
         if not receipt.exists():
             return {'status': 'receipt_pending', 'next_action': 'seal_receipt',
@@ -574,9 +681,10 @@ class Batch:
 
     def seal(self, approvals, receipt=False):
         with self.lock():
-            manifest, snapshots, summary = self._seal_records(approvals, self._prepared_inputs())
             target = confined(self.run, 'sealed')
             existing = target.exists()
+            legacy = existing and parsed(confined(target, 'manifest.json').read_bytes())['schema'] == 1
+            manifest, snapshots, summary = self._seal_records(approvals, self._prepared_inputs(), legacy=legacy)
             if existing:
                 self.verify_seal(target, manifest)
             else:
@@ -770,7 +878,7 @@ def capture(output, command):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
-    for name in ('prepare', 'check', 'review-input', 'approve', 'seal', 'checkpoint', 'status'):
+    for name in ('prepare', 'check', 'review-input', 'approve', 'seal', 'checkpoint', 'status', 'record-delivery'):
         p = sub.add_parser(name)
         p.add_argument('--workspace', required=True)
         p.add_argument('--run-dir', required=True)
@@ -779,6 +887,9 @@ def main(argv=None):
             p.add_argument('--handoff', action='store_true', help='Write a small first-dispatch packet in a fresh batch')
             p.add_argument('--dispatch', action='store_true', help='Prepare a fresh batch and return its frozen assignment spec to the incoming coordinator')
             p.add_argument('--brief', help='Optional workspace-relative task brief listed in spec.sources')
+        if name == 'record-delivery':
+            p.add_argument('--record', required=True, help='Host job JSON export, or - for stdin. Required fields: '
+                           'task, attempt, parent_id, agent_id, status, native_ref, evidence, evidence_sha256, prepared_sha256')
         if name == 'seal':
             p.add_argument('--approval', action='append', required=True)
             p.add_argument('--receipt', action='store_true', help='Write the delivery ledger from the verified seal')
@@ -839,6 +950,9 @@ def main(argv=None):
                 result = batch.review_input(args.since_binding, args.include)
             elif args.command == 'approve':
                 result = batch.approve(args.binding_id, args.reviewer, args.passed, args.report, args.approval)
+            elif args.command == 'record-delivery':
+                raw = sys.stdin.buffer.read() if args.record == '-' else Path(args.record).read_bytes()
+                result = batch.record_delivery(raw)
             elif args.command == 'seal':
                 result = batch.seal(args.approval, args.receipt)
             elif args.command == 'checkpoint':

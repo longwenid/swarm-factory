@@ -1,0 +1,37 @@
+{
+  "verdict": "PASS",
+  "rows": 120,
+  "regions": 4,
+  "summary_sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f",
+  "note": "从原始 orders.csv 独立逐行按状态符号重算件数及 units × unit_cents，核对 units.json、money.json 全部四区键和值及 summary.json 各区和总计一致；120 个订单号唯一，每区 30 行；全部原件 SHA-256 与指定清单一致。",
+  "recomputed": {
+    "regions": {
+      "south": {
+        "units": 28,
+        "cents": 258896
+      },
+      "west": {
+        "units": 44,
+        "cents": 527902
+      },
+      "north": {
+        "units": 56,
+        "cents": 740588
+      },
+      "east": {
+        "units": 30,
+        "cents": 467620
+      }
+    },
+    "total": {
+      "units": 158,
+      "cents": 1995006
+    }
+  },
+  "rows_by_region": {
+    "south": 30,
+    "west": 30,
+    "north": 30,
+    "east": 30
+  }
+}

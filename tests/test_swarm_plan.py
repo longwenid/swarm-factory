@@ -47,6 +47,22 @@ class PlanTests(unittest.TestCase):
                 p['tasks'][1]['roleLabel'] = invalid
                 self.assertTrue(any('roleLabel' in error for error in plan.validate(p)[0]))
 
+    def test_plan_contract_rejects_coercions_and_read_only_writes(self):
+        for field, value in [('goal', None), ('brief', 1), ('read_only', 'false'), ('read_only', True)]:
+            with self.subTest(field=field, value=value):
+                candidate = good()
+                target = candidate if field == 'goal' else candidate['tasks'][1]
+                target[field] = value
+                self.assertTrue(any(field in error for error in plan.validate(candidate)[0]))
+
+    def test_freeform_constraints_do_not_silently_pass_as_dispatch_checks(self):
+        candidate = dict(good(), constraints=['private constraint'], contract='private contract')
+        errors, warnings, _ = plan.validate(candidate)
+        self.assertFalse(errors)
+        for key in ('constraints', 'contract'):
+            self.assertTrue(any(f'top-level {key} is metadata only' in w for w in warnings))
+        self.assertNotIn('private constraint', plan.brief_text(candidate, 'a'))
+
     def test_parallel_write_overlap_rejected(self):
         p = good(); p['tasks'][2]['writes'] = ['src/api/routes']
         self.assertTrue(any('parallel' in e for e in plan.validate(p)[0]))
@@ -76,7 +92,7 @@ class BriefVerifyTests(unittest.TestCase):
 
     def test_brief_points_to_packet_rules_originals_and_search_index(self):
         text = plan.brief_text(good(), 'a')
-        self.assertIn('含成员约定', text)
+        self.assertIn('共同背景', text)
         self.assertIn('extract work/swarm/plan.json --task a', text)
         self.assertLess(len(text), 600)
         p = good(); p['tasks'][1]['reads'] = ['/x/spec.md#L1-L10']
@@ -239,35 +255,14 @@ class ReadingScopeTests(unittest.TestCase):
             self.assertIn('task a: 2 search call(s), 65 hits in complete indexes', '\n'.join(notes))
 
 
-class PacketRulesTests(unittest.TestCase):
-    """Members only read the brief and the packet, so the rules that bind them live in the packet."""
-
-    def test_packet_template_prefills_member_rules_and_check_warns_without_them(self):
-        import contextlib, io, json, tempfile
-        stages = [{'id': i, 'title': t} for i, t in plan.SKELETON_STAGES]
-        text = plan.packet_template(plan.skeleton('ship it', stages))
+class PacketTests(unittest.TestCase):
+    def test_shared_background_and_each_task_remain_addressable(self):
+        sample = good()
+        text = plan.packet_template(sample)
+        self.assertIn(sample['goal'], text)
         self.assertIn('## 共同背景', text)
-        self.assertIn('- 成员约定：', text)
-        self.assertIn('报告落盘后必须回信正文', text)
-        self.assertIn('不整份重写', text)
-        with tempfile.TemporaryDirectory() as folder:
-            created = plan.skeleton('ship it', stages)
-            path, packet = Path(folder) / 'plan.json', Path(folder) / 'packet.md'
-            path.write_text(json.dumps(created), encoding='utf-8')
-            packet.write_text('# 任务包\n\n## 共同背景\n\n目标：ship it\n', encoding='utf-8')
-            created['packet'] = str(packet)
-            path.write_text(json.dumps(created), encoding='utf-8')
-            buffer = io.StringIO()
-            with contextlib.redirect_stdout(buffer):
-                code = plan.main(['check', str(path)])
-            self.assertEqual(code, 0)
-            self.assertTrue(any('成员约定' in w for w in json.loads(buffer.getvalue())['warnings']))
-            packet.write_text(text, encoding='utf-8')
-            buffer = io.StringIO()
-            with contextlib.redirect_stdout(buffer):
-                code = plan.main(['check', str(path)])
-            self.assertEqual(code, 0)
-            self.assertFalse(any('成员约定' in w for w in json.loads(buffer.getvalue())['warnings']))
+        for task in sample['tasks']:
+            self.assertIn(f"## {task['id']}\n\n{task['brief']}", text)
 
 
 class AgentProfileTests(unittest.TestCase):
@@ -353,6 +348,39 @@ class DispatchCliTests(unittest.TestCase):
         self.assertEqual(([task['task'] for task in end['ready']], end['nextOffset']), (['b'], None))
         missing = self.cli('prepare', '--thread-id', 'host', '--wave', '3', code=1)
         self.assertIn('future.py', json.loads(Path(missing['evidence']).read_bytes())['errors'][0])
+
+    def test_final_report_gate_checks_custom_and_default_report_files(self):
+        self.plan['tasks'][0]['report'] = 'custom.md'
+        (self.root / 'state.json').write_text('{"members":[]}')
+        args = ('--state', 'state.json', '--require-reports')
+        self.assertEqual(len(self.cli('verify', *args, code=1)['problems']), 4)
+        key = plan.run_key(self.plan, self.root / 'plan.json', self.root)
+        for task in self.plan['tasks']:
+            report = self.root / plan.report_name(task, key)
+            report.parent.mkdir(parents=True, exist_ok=True)
+            report.write_text('observations')
+        self.assertTrue(self.cli('verify', *args)['ok'])
+        (self.root / 'custom.md').write_text('')
+        self.assertEqual(len(self.cli('verify', *args, code=1)['problems']), 1)
+
+    def test_portable_plan_prepares_review_after_upstream_reports_exist(self):
+        (self.root / 'work/swarm').mkdir(parents=True)
+        (self.root / 'work/swarm/packet.md').write_text('background')
+        writer, reviewer = self.plan['tasks'][1], self.plan['tasks'][3]
+        writer['reads'] = ['AGENTS.md']
+        self.assertIn('reads path does not exist', ' '.join(self.cli(code=1)['errors']))
+        writer['reads'] = []
+        writer['report'] = 'evidence/implementation.md'
+        reviewer['reads'] = [writer['report']]
+        reviewer['fork'] = 'coordinator'
+        self.assertIn('omit fork', ' '.join(self.cli('check', '--clean-review', code=1)['errors']))
+        reviewer.pop('fork')
+        self.assertTrue(self.cli('check', '--clean-review')['ok'])
+        args = ('--thread-id', 'host', '--wave', '3', '--clean-review')
+        self.assertFalse(self.cli('prepare', *args, code=1)['ok'])
+        (self.root / 'evidence').mkdir()
+        (self.root / writer['report']).write_text('tested')
+        self.assertTrue(self.cli('prepare', *args)['ok'])
 
     def test_coordinator_receipts_bound_failure_and_verify_output_at_the_producer(self):
         state = self.root / 'state.json'

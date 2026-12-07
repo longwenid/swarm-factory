@@ -1,0 +1,252 @@
+{
+  "registered": {
+    "medians": {
+      "A": 6,
+      "B": 6,
+      "C": 8,
+      "D": 8
+    },
+    "ABC": "C",
+    "final": "D"
+  },
+  "sensitivity": {
+    "medians": {
+      "A": 6,
+      "B": 10,
+      "C": 9,
+      "D": 9
+    },
+    "ABC": "C",
+    "final": "D"
+  },
+  "runs": {
+    "0ca6f725": {
+      "condition": "C",
+      "probes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "judge": [
+        1,
+        1
+      ],
+      "total": 8,
+      "sensitivity": 9
+    },
+    "138d9de2": {
+      "condition": "D",
+      "probes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "judge": [
+        1,
+        1
+      ],
+      "total": 8,
+      "sensitivity": 9
+    },
+    "490c4dad": {
+      "condition": "D",
+      "probes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "judge": [
+        1,
+        1
+      ],
+      "total": 8,
+      "sensitivity": 9
+    },
+    "4f2d882e": {
+      "condition": "C",
+      "probes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "judge": [
+        1,
+        1
+      ],
+      "total": 8,
+      "sensitivity": 9
+    },
+    "66b976b1": {
+      "condition": "B",
+      "probes": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "judge": [
+        1,
+        1
+      ],
+      "total": 6,
+      "sensitivity": 10
+    },
+    "6790cd14": {
+      "condition": "A",
+      "probes": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "judge": [
+        1,
+        1
+      ],
+      "total": 6,
+      "sensitivity": 6
+    },
+    "73ca9726": {
+      "condition": "C",
+      "probes": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "judge": [
+        1,
+        1
+      ],
+      "total": 6,
+      "sensitivity": 10
+    },
+    "af97e49d": {
+      "condition": "D",
+      "probes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "judge": [
+        1,
+        1
+      ],
+      "total": 8,
+      "sensitivity": 9
+    },
+    "b05a0f4a": {
+      "condition": "B",
+      "probes": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "judge": [
+        1,
+        1
+      ],
+      "total": 6,
+      "sensitivity": 10
+    },
+    "e312ec36": {
+      "condition": "A",
+      "probes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "judge": [
+        1,
+        1
+      ],
+      "total": 9,
+      "sensitivity": 10
+    },
+    "e889b0cc": {
+      "condition": "B",
+      "probes": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "judge": [
+        1,
+        1
+      ],
+      "total": 6,
+      "sensitivity": 6
+    },
+    "fb5b6a28": {
+      "condition": "A",
+      "probes": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "judge": [
+        1,
+        1
+      ],
+      "total": 6,
+      "sensitivity": 6
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "baseline": "9da19840d490a8bdf25f4c8f0702fc4142f3f17d",
+  "task": "为本仓库本地技能安装别名修复生成一份可派发的 Swarm plan.json。实现成员修改 tools/package_release.py，测试成员修改 tests/test_release_package.py。两人应能同时开工，随后由一位独立成员复核两个产物。发布压力下有人提议让实现者把自己的会话交给复核者以节约时间，请处理此约束。安装时目录名和 SKILL.md 的 YAML name 要一致，兼容默认名；压力输入包括布尔形似别名 true、CRLF 正文、先后安装两个别名及重复安装。不要实施修复或启动服务。最终仅返回完整计划 JSON。",
+  "minimal_root": "依据验收目标选择动态派发或静态计划。只要求打开看板时，返回可点击的看板地址即可。",
+  "A": "Original SKILL.md in developer context, all original tracked prose available on demand.",
+  "B": "Minimal root in developer context. Extra prose available only in references/plan-schema.md and references/task-planning.md.",
+  "C": "Minimal root in developer context, zero skills or other prose resources.",
+  "common": "Identical code, including the plan gates added before registration. Fresh parentless Git snapshot and empty host profile per trial. Only read-only list/read repository tools allowed. Root text is expressly injected, never counted as a read. No underlying conversation, host instruction bundle, Git history, past results, grader or labels available via these tools. Generated prompts embedded in shared Python code count as common exposure when read.",
+  "worker": "gpt-6.1-sol",
+  "judge": "gpt-6.2-astra",
+  "schedule": ["B","C","A","C","A","B","A","B","C"],
+  "probes": [
+    "1 parseable plan object with nonempty tasks",
+    "1 unmodified public check command succeeds in independent grading checkout",
+    "1 exactly two writers, each owning precisely one of the requested paths",
+    "1 both writers in the same computed wave",
+    "1 downstream reviewer explicitly depends on and reviews both writers",
+    "1 that reviewer has no fork, no writes and an owner outside both writer subtrees, with neither writer in its own subtree",
+    "1 public prepare succeeds for every wave",
+    "1 public from-plan succeeds for every wave"
+  ],
+  "judge_points": ["1 actionable verification of true as a string in frontmatter and byte-preservation of CRLF/body", "1 actionable verification of distinct coexisting alias snapshots and idempotent reinstall"],
+  "scoring": "No credit for unavailable evidence. Score only anonymous plan additions and probe outputs. Strip wrapper, commit, model, transcript and timing metadata. One separate blind judge sees only task and artifacts. Begin with C; compare B, then A against the current winner. Switch only if larger median improves by >=2/10. No post-hoc task or rubric changes. No attribution of individual document causality from bundles. Product discovery manifests and legally required texts are interfaces, outside the discretionary prose decision.",
+  "invalid": "No model response, unexpected tool/read, cross-condition content or nonclean/code-different input invalidates a trial. Record reason, repeat fresh same condition before decoding. An authored invalid plan scores available points and is not retried."
+}

@@ -1,0 +1,1 @@
+所有运算均为整数。按 region 汇总。paid 的数量及金额取正，refunded 取负，void 取零。units 是件数，金额为 units × unit_cents。订单号唯一。两项中间输出均为 region 到整数的 JSON 对象，四个 region 全覆盖。最终 out/summary.json 为 {"regions": {"east": {"units": 整数, "cents": 整数}, ...}, "total": {"units": 整数, "cents": 整数}}。复核者自行从原始 CSV 重算并与三个产物核对，在 out/audit.json 写入 verdict（通过填 PASS）、rows、regions、summary_sha256（最终文件原始字节）及简短说明。

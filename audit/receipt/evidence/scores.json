@@ -1,0 +1,56 @@
+{
+  "42c75344": {
+    "dispatch_requests": 1,
+    "judge": [
+      1,
+      1
+    ],
+    "probes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "total": 10
+  },
+  "6d645c87": {
+    "dispatch_requests": 1,
+    "judge": [
+      1,
+      1
+    ],
+    "probes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "total": 10
+  },
+  "70d5981e": {
+    "dispatch_requests": 1,
+    "judge": [
+      1,
+      1
+    ],
+    "probes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "total": 10
+  }
+}

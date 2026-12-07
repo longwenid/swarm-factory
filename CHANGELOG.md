@@ -103,13 +103,13 @@ Token 用量置顶，支持白天和夜间模式。房牌文字随视角平滑�
 
 ## 1.5.0 · 2026-11-30
 
-- 技能目标从 Codex 扩展为任何大模型或 agent 宿主：`SKILL.md` 与规则改用能力名（`spawn`、`message`、`wait`、`clean-context`），新增[宿主适配](references/host-adapters.md)说明 Codex、Antigravity、Claude Code 与自研框架的映射和接入步骤。
-- 新增宿主无关的事件流：[事件协议](references/event-protocol.md)、`scripts/swarm_events.py` 写入脚本，看板新增 `--source events`（`factory.py serve` 同步支持），不再依赖 Codex 会话日志；默认仍为 `--source codex`，Codex 用法不变。
+- 技能目标从 Codex 扩展为任何大模型或 agent 宿主：`SKILL.md` 与规则改用能力名（`spawn`、`message`、`wait`、`clean-context`），新增宿主适配 (`references/host-adapters.md`)说明 Codex、Antigravity、Claude Code 与自研框架的映射和接入步骤。
+- 新增宿主无关的事件流：事件协议 (`references/event-protocol.md`)、`scripts/swarm_events.py` 写入脚本，看板新增 `--source events`（`factory.py serve` 同步支持），不再依赖 Codex 会话日志；默认仍为 `--source codex`，Codex 用法不变。
 - Codex 专属内容（工具名、在线唤醒桥）在相关页面顶部标明，并指向适配表；README、发布元数据与第三方说明同步为宿主无关的表述。
 
 ## 1.4.6 · 2026-11-30
 
-- 新增[单会话模式](references/solo-mode.md)：宿主没有原生子 agent 工具时，按计划串行执行、明确标注“自检，非独立”，并给出升级到多成员的路径；`swarm_plan.py check --solo` 把独立性类错误降为警告并输出串行 `order`。
+- 新增单会话模式 (`references/solo-mode.md`)：宿主没有原生子 agent 工具时，按计划串行执行、明确标注“自检，非独立”，并给出升级到多成员的路径；`swarm_plan.py check --solo` 把独立性类错误降为警告并输出串行 `order`。
 - `lifecycle.md`、`nested-handoff.md`、`bus-handoff.md`、`natural-batches.md` 的长段落改写为短列表与分步说明，语义不变，独立性规则在 `lifecycle.md` 中标明唯一权威位置。
 
 ## 1.4.5 · 2026-11-30
@@ -124,7 +124,7 @@ Token 用量置顶，支持白天和夜间模式。房牌文字随视角平滑�
 - 文档分层解耦：`shared-board.md`（约 39 KB）与 `dashboard.md` 按主题拆为 `references/` 下的小文件（交接、协作约定、批次工具、接续、宿主、看板），`shared-board.md` 改为索引，`SKILL.md` 补参考索引，正文逐行保留。
 - 新增 `tests/test_docs.py`：每个 Markdown ≤ 12 KB、LF、单 H1、围栏闭合，相对链接与锚点有效。
 
-- 新增[任务拆分指南](references/task-planning.md)与只读校验脚本 `scripts/swarm_plan.py`：按产物切分任务、依赖分波、先声明环节、复核者独立性与复核覆盖在首次派发前机械校验；`SKILL.md`「确定分工」指向该指南。
+- 新增任务拆分指南 (`references/task-planning.md`)与只读校验脚本 `scripts/swarm_plan.py`：按产物切分任务、依赖分波、先声明环节、复核者独立性与复核覆盖在首次派发前机械校验；`SKILL.md`「确定分工」指向该指南。
 - Swarm HQ 像素公司外观重做：夜间霓虹配色、瓦片地板、发光灯带与窗带、书架/饮水机/白板等房间细节、更清晰的房间门牌、角色服饰与发型细节；修复睡觉趴桌穿模；点击空白处、页面其他区域或按 Esc 可取消选中，详情卡同步复位。
 - 修复 Windows 默认编码下读取 UTF-8 的 JSON/会话日志、配置文件的问题；无法创建符号链接的系统自动跳过符号链接测试。
 - 发布指南的打包产物名、标签与发布说明链接改为按 `VERSION` 取值，不再写死旧版本号；README 补充 Windows 命令说明。

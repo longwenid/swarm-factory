@@ -60,7 +60,6 @@ from swarm_core import (  # noqa: E402
 from swarm_materials import materials  # noqa: E402
 
 SKILL_DIR = Path(__file__).resolve().parents[1]
-MEMBER_RULES_HEADING = '成员约定'
 ROUTE_FIELD_BYTES = 160
 
 
@@ -132,15 +131,18 @@ def waves(tasks):
     return layers, []
 
 
-def validate(plan, solo=False, workspace=None, plan_path=DEFAULT_PLAN):
+def validate(plan, solo=False, workspace=None, plan_path=DEFAULT_PLAN, *, clean_review=False):
     """Return (errors, warnings, waves). With solo=True independence/coverage/parallel-write
     problems are warnings, because one session runs the tasks serially and cannot be independent."""
     errors, warnings = [], []
     soft = []
     if not isinstance(plan, dict):
         return ['plan must be a JSON object'], [], []
-    if not str(plan.get('goal', '')).strip():
+    if not isinstance(plan.get('goal'), str) or not plan['goal'].strip():
         errors.append('goal is required')
+    for key in ('constraints', 'contract'):
+        if key in plan:
+            warnings.append(f'top-level {key} is metadata only; dispatched checks come from task acceptance')
     profiles = plan.get('profiles') or {}
     if not isinstance(profiles, dict):
         errors.append('profiles must map role names to member profile names')
@@ -217,7 +219,7 @@ def validate(plan, solo=False, workspace=None, plan_path=DEFAULT_PLAN):
         if not isinstance(acceptance, list) or not acceptance or any(
                 not isinstance(item, str) or not item.strip() for item in acceptance):
             errors.append(f'{label}: acceptance criteria are required (non-empty list of strings)')
-        if not str(task.get('brief', '')).strip():
+        if not isinstance(task.get('brief'), str) or not task['brief'].strip():
             errors.append(f'{label}: brief is required (<=500 chars shown on the board)')
         elif len(str(task['brief'])) > 500:
             warnings.append(f'{label}: brief exceeds 500 chars and will be truncated on the board')
@@ -234,9 +236,15 @@ def validate(plan, solo=False, workspace=None, plan_path=DEFAULT_PLAN):
         if 'reads' in task and (not isinstance(task['reads'], list) or
                                 any(not isinstance(item, str) or not item.strip() for item in task['reads'])):
             errors.append(f'{label}: reads must be a list')
+        if not isinstance(task.get('read_only', False), bool):
+            errors.append(f'{label}: read_only must be a boolean')
+        elif task.get('read_only') and task.get('writes'):
+            errors.append(f'{label}: read_only task cannot declare product writes')
         if role == 'executor' and not task.get('writes') and not task.get('read_only'):
             errors.append(f'{label}: executor must declare writes, or set read_only: true')
         if role == 'reviewer':
+            if clean_review and task.get('fork'):
+                errors.append(f'{label}: clean review requires a fresh context (omit fork)')
             if task.get('writes'):
                 errors.append(f'{label}: reviewers do not write product files')
             reviews = task.get('reviews')
@@ -314,7 +322,11 @@ def validate(plan, solo=False, workspace=None, plan_path=DEFAULT_PLAN):
                     errors.append(f'task {tid}: reads range L{start}-L{end} exceeds {path} ({total} lines)')
     # Independence: a reviewer may not own, or sit downstream of, anything it reviews.
     for tid, other in review_contributors(tasks, below):
-        if same_or_descendant(owner_path(tasks[tid]['owner']), owner_path(tasks[other]['owner'])):
+        contributor = owner_path(tasks[other]['owner'])
+        source_name = 'coordinator' if contributor == '/root' else contributor.rsplit('/', 1)[-1]
+        if tasks[tid].get('fork') == source_name:
+            soft.append(f'task {tid}: reviewer cannot fork from contributor {source_name}')
+        if same_or_descendant(owner_path(tasks[tid]['owner']), contributor):
             soft.append(f'task {tid}: reviewer {tasks[tid]["owner"]} is not independent of {other}')
     # Parallel write and read-write safety: tasks with no ordering between them must not collide.
     ids = sorted(tasks)
@@ -382,8 +394,7 @@ def members_file(plan, thread_id):
 
 
 def brief_text(plan, task_id, plan_path=DEFAULT_PLAN, prepared_index=None, workspace=None):
-    """Compact dispatch brief: shared background and the member rules stay in the packet file,
-    referenced by path; members read the original sources for their own responsibilities."""
+    """Render the task, scoped source pointers, prerequisites and acceptance checks."""
     tasks = {t['id']: t for t in plan['tasks']}
     task = tasks[task_id]
     packet = plan.get('packet', 'work/swarm/packet.md')
@@ -391,7 +402,7 @@ def brief_text(plan, task_id, plan_path=DEFAULT_PLAN, prepared_index=None, works
     report = report_name(task, key)
     role = task.get('role', 'executor')
     lines = [f"任务 {task_id}（{role}）：{task['brief']}",
-             f'任务包：{packet}（先读「共同背景」（含成员约定）与「{task_id}」节，不要通读其他节）']
+             f'任务包：{packet}（共同背景、{task_id}）']
     profile = task_profile(plan, task)
     if profile:
         lines.append(format_profile_hint(profile, adapter=plan.get('profileAdapter', DEFAULT_PROFILE_ADAPTER)))
@@ -432,7 +443,7 @@ def brief_text(plan, task_id, plan_path=DEFAULT_PLAN, prepared_index=None, works
     if task.get('depends_on'):
         lines.append('前置：' + '、'.join(task['depends_on']) + ' 已完成后才开始')
     lines.append('验收：' + '；'.join(task['acceptance']))
-    lines.append(f'回报：完整报告写入 {report}；回信约五行：状态、产物、实测范围、证据、阻断。')
+    lines.append(f'回报：完整报告写入 {report}')
     return '\n'.join(lines)
 
 
@@ -535,18 +546,9 @@ def skeleton(goal, stages):
     }
 
 
-# Members never open SKILL.md or references/: they read the brief and this packet. So the rules
-# that bind members live here, written once in the shared background, and the brief points at it.
-MEMBER_RULES = [
-    '- 成员约定：（swarm 预填；成员只读得到简报与任务包，改写时保留）',
-    '  - 轮次：相互独立的读取与检索在同一次请求里取齐，或写成脚本一次取回；宿主的进度工具若要用，与其他工具调用同批发，收到清单提醒时随下一次工具调用一并更新，不单独占一轮；报告落盘后必须回信正文，不得只落盘不回信。',
-    '  - 读取与写入：按简报完整读取职责所需原件或指定完整行段与关联全文，检索回执给计数与完整索引路径，引用前核对原件；长报告分节写入、定点修改，不整份重写；不回读自己刚写的产物自检，用脚本核对；批量产物全部写完后再运行一次综合校验脚本，按清单一次性合并修复，禁止逐处碎片修改与反复重跑脚本。',
-]
-
-
 def packet_template(plan):
     lines = ['# 任务包', '', '## 共同背景', '', f"目标：{plan['goal']}", '', '- 约束：（在这里写共同适用的约束、术语和已定约定）']
-    lines += MEMBER_RULES + ['']
+    lines.append('')
     for task in plan['tasks']:
         lines += [f"## {task['id']}", '', task['brief'], '', '- 详细要求：（补充）', '- 材料指针：（绝对路径）', '']
     return '\n'.join(lines).rstrip('\n') + '\n'
@@ -701,6 +703,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument('--solo', action='store_true', help='single-session mode: independence problems become warnings')
+    common.add_argument('--clean-review', action='store_true', help='require reviewers to start without a context fork')
     common.add_argument('--workspace', default='.', help='project workspace root')
     sub = parser.add_subparsers(dest='command', required=True)
     init = sub.add_parser('init', help='write a plan.json skeleton and a task packet template')
@@ -729,6 +732,7 @@ def main(argv=None):
     ver = sub.add_parser('verify', parents=[common])
     ver.add_argument('plan')
     ver.add_argument('--state', required=True, help='board URL (uses /api/state?brief=1) or a saved state JSON file')
+    ver.add_argument('--require-reports', action='store_true', help='also require a nonempty report file for every task')
     ver.add_argument('--receipt', action='store_true', help='save all diagnostics and print counts and at most two issues')
     agents = sub.add_parser('agents', help='install member profiles (swarm-executor, swarm-reviewer); reopen the session afterwards')
     agents.add_argument('--workspace', default='.', help='project folder; profiles go to the workspace adapter directory unless --scope user')
@@ -758,7 +762,8 @@ def main(argv=None):
         return 0
     plan_path = workspace_path(args.plan, args.workspace)
     plan = load(plan_path)
-    errors, warnings, layers = validate(plan, solo=args.solo, workspace=args.workspace, plan_path=plan_path)
+    errors, warnings, layers = validate(plan, solo=args.solo, workspace=args.workspace, plan_path=plan_path,
+                                       clean_review=args.clean_review)
     compact = args.command == 'prepare' or (args.command == 'verify' and args.receipt)
     if compact:
         directory = workspace_path(MATERIALS_DIR, args.workspace) / run_key(plan, plan_path, args.workspace) / 'coordinator'
@@ -768,11 +773,6 @@ def main(argv=None):
             result = compact_result(directory, 'check', result, 'errors', 'warnings')
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 1
-    if args.command != 'brief':
-        packet = workspace_path(plan.get('packet', 'work/swarm/packet.md'), args.workspace)
-        if packet.is_file() and MEMBER_RULES_HEADING not in packet.read_text(encoding='utf-8'):
-            warnings.append(f'packet {packet.as_posix()} has no "{MEMBER_RULES_HEADING}" in its shared background; '
-                            'members only read the brief and the packet, so the round and write rules never reach them')
     result = {'ok': True, 'warnings': warnings, 'waves': layers}
     if args.solo:
         result['order'] = [tid for layer in layers for tid in layer]
@@ -803,6 +803,12 @@ def main(argv=None):
             if not isinstance(state, dict) or not isinstance(state.get('members'), list):
                 raise ValueError('board state must contain a members array')
             problems, notes = verify(plan, state, plan_path, args.solo, workspace=args.workspace)
+            if args.require_reports:
+                key = run_key(plan, plan_path, args.workspace)
+                for task in plan['tasks']:
+                    report = workspace_path(report_name(task, key), args.workspace)
+                    if not report.is_file() or report.stat().st_size == 0:
+                        problems.append(f"task {task['id']}: missing or empty report {report}")
         except (OSError, ValueError) as error:
             problems, notes = [str(error)], []
         result = {'ok': not problems, 'problems': problems, 'notes': notes}

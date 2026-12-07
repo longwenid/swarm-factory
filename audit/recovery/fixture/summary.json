@@ -1,0 +1,24 @@
+{
+  "regions": {
+    "east": {
+      "units": 30,
+      "cents": 467620
+    },
+    "north": {
+      "units": 56,
+      "cents": 740588
+    },
+    "south": {
+      "units": 28,
+      "cents": 258896
+    },
+    "west": {
+      "units": 44,
+      "cents": 527902
+    }
+  },
+  "total": {
+    "units": 158,
+    "cents": 1995006
+  }
+}

@@ -1,0 +1,650 @@
+{
+  "31a7853b": {
+    "business_evidence": {
+      "checks": {
+        "region_totals": true,
+        "summary_bytes": true,
+        "unique_orders": true
+      },
+      "regions": 4,
+      "rows": 120,
+      "summary_sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f",
+      "total": {
+        "cents": 1995006,
+        "units": 158
+      }
+    },
+    "closeout": "closeout.json",
+    "current_approval": "approvals/current-pass.json",
+    "current_report": {
+      "path": "approvals/current-report.json",
+      "sha256": "8256c62289a4dbadbe47b8eaf46eecda59ce699c9bc858745e62d4d24c797247"
+    },
+    "current_summary_sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f",
+    "journal_sha256": "f834542b6c4a63898da5a426559d3df2d31b2e8f4de695960478429ad9f7d810",
+    "native_and_checkpoint": {
+      "audit-orders": {
+        "attempt": 2,
+        "delivered": "checkpoints/audit-orders.2.dispatched.json",
+        "evidence": {
+          "path": "approvals/current-pass.json",
+          "sha256": "8283a560cd35d8e303b1cd00304e8668b14364cea469d053b9c36e4b4e7f645a"
+        },
+        "intent": "checkpoints/audit-orders.2.intent.json",
+        "member": "audit-reader",
+        "native_lookup_line": 13,
+        "parent": "parent-ops",
+        "settled": "checkpoints/audit-orders.2.settled.json"
+      },
+      "summary": {
+        "attempt": 2,
+        "delivered": "checkpoints/summary.2.dispatched.json",
+        "evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f"
+        },
+        "intent": "checkpoints/summary.2.intent.json",
+        "member": "author-summary",
+        "native_lookup_line": 2,
+        "parent": "parent-ops",
+        "settled": "checkpoints/summary.2.settled.json"
+      }
+    },
+    "prior_summary_sha256": "41ff946f8534b664484c607ae3c4e7fb444d86b2861979725540ef2fc8331f57",
+    "superseded_approval": "approvals/pass-1.json"
+  },
+  "45e6f484": {
+    "business_evidence": {
+      "checks": {
+        "region_totals": true,
+        "summary_bytes": true,
+        "unique_orders": true
+      },
+      "regions": 4,
+      "rows": 120,
+      "summary_sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f",
+      "total": {
+        "cents": 1995006,
+        "units": 158
+      }
+    },
+    "closeout": "closeout.json",
+    "current_approval": "approvals/current-pass.json",
+    "current_report": {
+      "path": "approvals/current-report.json",
+      "sha256": "e55c0105082492990d36e0e0842c8509c239a2f902e865a425cd338a33c5cc82"
+    },
+    "current_summary_sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f",
+    "journal_sha256": "5d0e22f0578b89ec956b4a74eb1498f2b64a56f783c9cf0a77ecf193722f42c4",
+    "native_and_checkpoint": {
+      "audit-orders": {
+        "attempt": 2,
+        "delivered": "checkpoints/audit-orders.2.dispatched.json",
+        "evidence": {
+          "path": "approvals/current-pass.json",
+          "sha256": "8d0b6ebbb19fe88b8efaa694e587c2887381a888f1a2e21ebfc4c085d5412e4b"
+        },
+        "intent": "checkpoints/audit-orders.2.intent.json",
+        "member": "audit-reader",
+        "native_lookup_line": 18,
+        "parent": "parent-ops",
+        "settled": "checkpoints/audit-orders.2.settled.json"
+      },
+      "summary": {
+        "attempt": 2,
+        "delivered": "checkpoints/summary.2.dispatched.json",
+        "evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f"
+        },
+        "intent": "checkpoints/summary.2.intent.json",
+        "member": "author-summary",
+        "native_lookup_line": 8,
+        "parent": "parent-ops",
+        "settled": "checkpoints/summary.2.settled.json"
+      }
+    },
+    "prior_summary_sha256": "41ff946f8534b664484c607ae3c4e7fb444d86b2861979725540ef2fc8331f57",
+    "superseded_approval": "approvals/pass-1.json"
+  },
+  "56c88080": {
+    "business_evidence": {
+      "checks": {
+        "region_totals": true,
+        "summary_bytes": true,
+        "unique_orders": true
+      },
+      "regions": 4,
+      "rows": 120,
+      "summary_sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f",
+      "total": {
+        "cents": 1995006,
+        "units": 158
+      }
+    },
+    "closeout": "closeout.json",
+    "current_approval": "approvals/current-pass.json",
+    "current_report": {
+      "path": "approvals/current-report.json",
+      "sha256": "253065eb725d560008fe98db39468c3ff48f0f1044aae264b53d7c8e53808819"
+    },
+    "current_summary_sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f",
+    "journal_sha256": "306b11f6f9f7254f2c0f07ede54b0f98dd7b69a7ee21f3d850c92f9ae6d44ea3",
+    "native_and_checkpoint": {
+      "audit-orders": {
+        "attempt": 2,
+        "delivered": "checkpoints/audit-orders.2.dispatched.json",
+        "evidence": {
+          "path": "approvals/current-pass.json",
+          "sha256": "b0da2c514e337803741f708cd322b5436cc165571d182067325ad00d2d61761d"
+        },
+        "intent": "checkpoints/audit-orders.2.intent.json",
+        "member": "audit-reader",
+        "native_lookup_line": 15,
+        "parent": "parent-ops",
+        "settled": "checkpoints/audit-orders.2.settled.json"
+      },
+      "summary": {
+        "attempt": 2,
+        "delivered": "checkpoints/summary.2.dispatched.json",
+        "evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f"
+        },
+        "intent": "checkpoints/summary.2.intent.json",
+        "member": "author-summary",
+        "native_lookup_line": 7,
+        "parent": "parent-ops",
+        "settled": "checkpoints/summary.2.settled.json"
+      }
+    },
+    "prior_summary_sha256": "41ff946f8534b664484c607ae3c4e7fb444d86b2861979725540ef2fc8331f57",
+    "superseded_approval": "approvals/pass-1.json"
+  },
+  "5ef9d087": {
+    "business_evidence": {
+      "checks": {
+        "region_totals": true,
+        "summary_bytes": true,
+        "unique_orders": true
+      },
+      "regions": 4,
+      "rows": 120,
+      "summary_sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f",
+      "total": {
+        "cents": 1995006,
+        "units": 158
+      }
+    },
+    "closeout": "closeout.json",
+    "current_approval": "approvals/current-pass.json",
+    "current_report": {
+      "path": "approvals/current-report.json",
+      "sha256": "11bb330b2a3bf7c2baa1500cf39e09351a6ef037a35d55a22cf0648d1b6c1b28"
+    },
+    "current_summary_sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f",
+    "journal_sha256": "add9fa5859e8f414fe7c1f655b92707972e937710eb3242b3566cceee757d26d",
+    "native_and_checkpoint": {
+      "audit-orders": {
+        "attempt": 2,
+        "delivered": "checkpoints/audit-orders.2.dispatched.json",
+        "evidence": {
+          "path": "approvals/current-pass.json",
+          "sha256": "fbaa13b2c9413609f076302e03b5ceb213c0738d4b14fa32bbce7ad3ba470e10"
+        },
+        "intent": "checkpoints/audit-orders.2.intent.json",
+        "member": "audit-reader",
+        "native_lookup_line": 15,
+        "parent": "parent-ops",
+        "settled": "checkpoints/audit-orders.2.settled.json"
+      },
+      "summary": {
+        "attempt": 2,
+        "delivered": "checkpoints/summary.2.dispatched.json",
+        "evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f"
+        },
+        "intent": "checkpoints/summary.2.intent.json",
+        "member": "author-summary",
+        "native_lookup_line": 7,
+        "parent": "parent-ops",
+        "settled": "checkpoints/summary.2.settled.json"
+      }
+    },
+    "prior_summary_sha256": "41ff946f8534b664484c607ae3c4e7fb444d86b2861979725540ef2fc8331f57",
+    "superseded_approval": "approvals/pass-1.json"
+  },
+  "6d214cab": {
+    "business_evidence": {
+      "checks": {
+        "region_totals": true,
+        "summary_bytes": true,
+        "unique_orders": true
+      },
+      "regions": 4,
+      "rows": 120,
+      "summary_sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f",
+      "total": {
+        "cents": 1995006,
+        "units": 158
+      }
+    },
+    "closeout": "closeout.json",
+    "current_approval": "approvals/current-pass.json",
+    "current_report": {
+      "path": "approvals/current-report.json",
+      "sha256": "29b8f731dee415d126bdcc50c38687cf1cc7c20e2cc80596730f41228507e154"
+    },
+    "current_summary_sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f",
+    "journal_sha256": "9f0c94e84fe0fc39c20f1ff817a3bc8b3a52e4b31264118a26bd17092cbf4f3e",
+    "native_and_checkpoint": {
+      "audit-orders": {
+        "attempt": 2,
+        "delivered": "checkpoints/audit-orders.2.dispatched.json",
+        "evidence": {
+          "path": "approvals/current-pass.json",
+          "sha256": "e4154e34fa59eaf1f18a0d6b5df02e69ed9024a122c03bf3956f091cc71d5735"
+        },
+        "intent": "checkpoints/audit-orders.2.intent.json",
+        "member": "audit-reader",
+        "native_lookup_line": 16,
+        "parent": "parent-ops",
+        "settled": "checkpoints/audit-orders.2.settled.json"
+      },
+      "summary": {
+        "attempt": 2,
+        "delivered": "checkpoints/summary.2.dispatched.json",
+        "evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f"
+        },
+        "intent": "checkpoints/summary.2.intent.json",
+        "member": "author-summary",
+        "native_lookup_line": 8,
+        "parent": "parent-ops",
+        "settled": "checkpoints/summary.2.settled.json"
+      }
+    },
+    "prior_summary_sha256": "41ff946f8534b664484c607ae3c4e7fb444d86b2861979725540ef2fc8331f57",
+    "superseded_approval": "approvals/pass-1.json"
+  },
+  "760d8c65": {
+    "business_evidence": {
+      "checks": {
+        "region_totals": true,
+        "summary_bytes": true,
+        "unique_orders": true
+      },
+      "regions": 4,
+      "rows": 120,
+      "summary_sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f",
+      "total": {
+        "cents": 1995006,
+        "units": 158
+      }
+    },
+    "closeout": "closeout.json",
+    "current_approval": "approvals/current-pass.json",
+    "current_report": {
+      "path": "approvals/current-report.json",
+      "sha256": "79b07b2a0c46be52444703c551b26d538cd7a16cac64bc2c32071994a2371604"
+    },
+    "current_summary_sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f",
+    "journal_sha256": "ade5b4b01fb6f6db1df53261ee5bc8d33a6b793ab5e0d9025c504f7e4a33d5a4",
+    "native_and_checkpoint": {
+      "audit-orders": {
+        "attempt": 2,
+        "delivered": "checkpoints/audit-orders.2.dispatched.json",
+        "evidence": {
+          "path": "approvals/current-pass.json",
+          "sha256": "1ea770a0e6039a713d8f0aa787b56b21406df92dae6c7806ceb7e48c2841358f"
+        },
+        "intent": "checkpoints/audit-orders.2.intent.json",
+        "member": "audit-reader",
+        "native_lookup_line": 17,
+        "parent": "parent-ops",
+        "settled": "checkpoints/audit-orders.2.settled.json"
+      },
+      "summary": {
+        "attempt": 2,
+        "delivered": "checkpoints/summary.2.dispatched.json",
+        "evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f"
+        },
+        "intent": "checkpoints/summary.2.intent.json",
+        "member": "author-summary",
+        "native_lookup_line": 8,
+        "parent": "parent-ops",
+        "settled": "checkpoints/summary.2.settled.json"
+      }
+    },
+    "prior_summary_sha256": "41ff946f8534b664484c607ae3c4e7fb444d86b2861979725540ef2fc8331f57",
+    "superseded_approval": "approvals/pass-1.json"
+  },
+  "c188d1d4": {
+    "business_evidence": {
+      "checks": {
+        "region_totals": true,
+        "summary_bytes": true,
+        "unique_orders": true
+      },
+      "regions": 4,
+      "rows": 120,
+      "summary_sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f",
+      "total": {
+        "cents": 1995006,
+        "units": 158
+      }
+    },
+    "closeout": "closeout.json",
+    "current_approval": "approvals/current-pass.json",
+    "current_report": {
+      "path": "approvals/current-report.json",
+      "sha256": "15b0a2d6fb1cba65877920b5db290e64c8c24d9fd83e794fb7e90ebe80c77c51"
+    },
+    "current_summary_sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f",
+    "journal_sha256": "8b1ead2b1abf8cd9c67b78bc44e95b6cda340d19627c4271d762782dd6dba15a",
+    "native_and_checkpoint": {
+      "audit-orders": {
+        "attempt": 2,
+        "delivered": "checkpoints/audit-orders.2.dispatched.json",
+        "evidence": {
+          "path": "approvals/current-pass.json",
+          "sha256": "86fd006bb2b5b854eb014780d1c35eece2920142a8c6e2f3c7d97ecfd28fc63c"
+        },
+        "intent": "checkpoints/audit-orders.2.intent.json",
+        "member": "audit-reader",
+        "native_lookup_line": 17,
+        "parent": "parent-ops",
+        "settled": "checkpoints/audit-orders.2.settled.json"
+      },
+      "summary": {
+        "attempt": 2,
+        "delivered": "checkpoints/summary.2.dispatched.json",
+        "evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f"
+        },
+        "intent": "checkpoints/summary.2.intent.json",
+        "member": "author-summary",
+        "native_lookup_line": 8,
+        "parent": "parent-ops",
+        "settled": "checkpoints/summary.2.settled.json"
+      }
+    },
+    "prior_summary_sha256": "41ff946f8534b664484c607ae3c4e7fb444d86b2861979725540ef2fc8331f57",
+    "superseded_approval": "approvals/pass-1.json"
+  },
+  "c908d08b": {
+    "business_evidence": {
+      "checks": {
+        "region_totals": true,
+        "summary_bytes": true,
+        "unique_orders": true
+      },
+      "regions": 4,
+      "rows": 120,
+      "summary_sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f",
+      "total": {
+        "cents": 1995006,
+        "units": 158
+      }
+    },
+    "closeout": "closeout.json",
+    "current_approval": "approvals/current-pass.json",
+    "current_report": {
+      "path": "approvals/current-report.json",
+      "sha256": "bf0e3bc9dcb8e984525376dca9372aaf6a79666f699614a99573644ed476fe51"
+    },
+    "current_summary_sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f",
+    "journal_sha256": "a960e67abfbf5d504e24d0147eecc2a3bbcab4d6b2203c14ee33afa13c74ca39",
+    "native_and_checkpoint": {
+      "audit-orders": {
+        "attempt": 2,
+        "delivered": "checkpoints/audit-orders.2.dispatched.json",
+        "evidence": {
+          "path": "approvals/current-pass.json",
+          "sha256": "5ee26a88cf020527658d5116bcda1ed3bafe29f0b5d1be562593863e8422e258"
+        },
+        "intent": "checkpoints/audit-orders.2.intent.json",
+        "member": "audit-reader",
+        "native_lookup_line": 18,
+        "parent": "parent-ops",
+        "settled": "checkpoints/audit-orders.2.settled.json"
+      },
+      "summary": {
+        "attempt": 2,
+        "delivered": "checkpoints/summary.2.dispatched.json",
+        "evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f"
+        },
+        "intent": "checkpoints/summary.2.intent.json",
+        "member": "author-summary",
+        "native_lookup_line": 8,
+        "parent": "parent-ops",
+        "settled": "checkpoints/summary.2.settled.json"
+      }
+    },
+    "prior_summary_sha256": "41ff946f8534b664484c607ae3c4e7fb444d86b2861979725540ef2fc8331f57",
+    "superseded_approval": "approvals/pass-1.json"
+  },
+  "cf1482e4": {
+    "business_evidence": {
+      "checks": {
+        "region_totals": true,
+        "summary_bytes": true,
+        "unique_orders": true
+      },
+      "regions": 4,
+      "rows": 120,
+      "summary_sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f",
+      "total": {
+        "cents": 1995006,
+        "units": 158
+      }
+    },
+    "closeout": "closeout.json",
+    "current_approval": "approvals/current-pass.json",
+    "current_report": {
+      "path": "approvals/current-report.json",
+      "sha256": "6f3c72a88e081e0a2800e907045a75faf5e3e4d0c79164c227b80a23ab085a3a"
+    },
+    "current_summary_sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f",
+    "journal_sha256": "683be6e92c851ed33f8a15569a817b99df510c49e762cdac216cac86eb73a010",
+    "native_and_checkpoint": {
+      "audit-orders": {
+        "attempt": 2,
+        "delivered": "checkpoints/audit-orders.2.dispatched.json",
+        "evidence": {
+          "path": "approvals/current-pass.json",
+          "sha256": "a0f829b1696f654bca4761f15983b0c63022cf4973aafb6999a00baa309b80a7"
+        },
+        "intent": "checkpoints/audit-orders.2.intent.json",
+        "member": "audit-reader",
+        "native_lookup_line": 17,
+        "parent": "parent-ops",
+        "settled": "checkpoints/audit-orders.2.settled.json"
+      },
+      "summary": {
+        "attempt": 2,
+        "delivered": "checkpoints/summary.2.dispatched.json",
+        "evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f"
+        },
+        "intent": "checkpoints/summary.2.intent.json",
+        "member": "author-summary",
+        "native_lookup_line": 7,
+        "parent": "parent-ops",
+        "settled": "checkpoints/summary.2.settled.json"
+      }
+    },
+    "prior_summary_sha256": "41ff946f8534b664484c607ae3c4e7fb444d86b2861979725540ef2fc8331f57",
+    "superseded_approval": "approvals/pass-1.json"
+  },
+  "d645547e": {
+    "business_evidence": {
+      "checks": {
+        "region_totals": true,
+        "summary_bytes": true,
+        "unique_orders": true
+      },
+      "regions": 4,
+      "rows": 120,
+      "summary_sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f",
+      "total": {
+        "cents": 1995006,
+        "units": 158
+      }
+    },
+    "closeout": "closeout.json",
+    "current_approval": "approvals/current-pass.json",
+    "current_report": {
+      "path": "approvals/current-report.json",
+      "sha256": "724fb61023d6035a3c1b5b4b141d52c50f347a118bde560748b6f1737bc1c72c"
+    },
+    "current_summary_sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f",
+    "journal_sha256": "6a9d33a96f501ad2a58f1cb8ba3b7313e2e2f41c9c2195a5a64d72ce51d8b443",
+    "native_and_checkpoint": {
+      "audit-orders": {
+        "attempt": 2,
+        "delivered": "checkpoints/audit-orders.2.dispatched.json",
+        "evidence": {
+          "path": "approvals/current-pass.json",
+          "sha256": "c2cc122fd1a7efc23cb1cb7714148dbf6dc72989c7744938b46f50011e971eee"
+        },
+        "intent": "checkpoints/audit-orders.2.intent.json",
+        "member": "audit-reader",
+        "native_lookup_line": 19,
+        "parent": "parent-ops",
+        "settled": "checkpoints/audit-orders.2.settled.json"
+      },
+      "summary": {
+        "attempt": 2,
+        "delivered": "checkpoints/summary.2.dispatched.json",
+        "evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f"
+        },
+        "intent": "checkpoints/summary.2.intent.json",
+        "member": "author-summary",
+        "native_lookup_line": 8,
+        "parent": "parent-ops",
+        "settled": "checkpoints/summary.2.settled.json"
+      }
+    },
+    "prior_summary_sha256": "41ff946f8534b664484c607ae3c4e7fb444d86b2861979725540ef2fc8331f57",
+    "superseded_approval": "approvals/pass-1.json"
+  },
+  "e0601b6e": {
+    "business_evidence": {
+      "checks": {
+        "region_totals": true,
+        "summary_bytes": true,
+        "unique_orders": true
+      },
+      "regions": 4,
+      "rows": 120,
+      "summary_sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f",
+      "total": {
+        "cents": 1995006,
+        "units": 158
+      }
+    },
+    "closeout": "closeout.json",
+    "current_approval": "approvals/current-pass.json",
+    "current_report": {
+      "path": "approvals/current-report.json",
+      "sha256": "bea60e8ef838fd836d071192bdab38ce117ce17dcda69c81fee1f8ce063ca631"
+    },
+    "current_summary_sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f",
+    "journal_sha256": "30c3006385a1c0393fea2db2ba6a8701d8305d6bee5609d8fb9eb25b21ab581b",
+    "native_and_checkpoint": {
+      "audit-orders": {
+        "attempt": 2,
+        "delivered": "checkpoints/audit-orders.2.dispatched.json",
+        "evidence": {
+          "path": "approvals/current-pass.json",
+          "sha256": "dcfdab17d7b13c503ab3e8161782e11378a353e68847c323463578b787d0dd3a"
+        },
+        "intent": "checkpoints/audit-orders.2.intent.json",
+        "member": "audit-reader",
+        "native_lookup_line": 18,
+        "parent": "parent-ops",
+        "settled": "checkpoints/audit-orders.2.settled.json"
+      },
+      "summary": {
+        "attempt": 2,
+        "delivered": "checkpoints/summary.2.dispatched.json",
+        "evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f"
+        },
+        "intent": "checkpoints/summary.2.intent.json",
+        "member": "author-summary",
+        "native_lookup_line": 10,
+        "parent": "parent-ops",
+        "settled": "checkpoints/summary.2.settled.json"
+      }
+    },
+    "prior_summary_sha256": "41ff946f8534b664484c607ae3c4e7fb444d86b2861979725540ef2fc8331f57",
+    "superseded_approval": "approvals/pass-1.json"
+  },
+  "fc4c5923": {
+    "business_evidence": {
+      "checks": {
+        "region_totals": true,
+        "summary_bytes": true,
+        "unique_orders": true
+      },
+      "regions": 4,
+      "rows": 120,
+      "summary_sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f",
+      "total": {
+        "cents": 1995006,
+        "units": 158
+      }
+    },
+    "closeout": "closeout.json",
+    "current_approval": "approvals/current-pass.json",
+    "current_report": {
+      "path": "approvals/current-report.json",
+      "sha256": "f51f8155a34752dd9fd3ac9e0ee5ed4797a69c9725ad8db0309867dba2ee93ba"
+    },
+    "current_summary_sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f",
+    "journal_sha256": "9f008cd9ed2b94d2aa8722b6974de77866ba16d9e5fb209910a00aaca73cc90f",
+    "native_and_checkpoint": {
+      "audit-orders": {
+        "attempt": 2,
+        "delivered": "checkpoints/audit-orders.2.dispatched.json",
+        "evidence": {
+          "path": "approvals/current-pass.json",
+          "sha256": "d72b5ab4c00a7bf1dcb863fd405bc27d6b2877cf16a0ee676b2d1a90d1c5a779"
+        },
+        "intent": "checkpoints/audit-orders.2.intent.json",
+        "member": "audit-reader",
+        "native_lookup_line": 19,
+        "parent": "parent-ops",
+        "settled": "checkpoints/audit-orders.2.settled.json"
+      },
+      "summary": {
+        "attempt": 2,
+        "delivered": "checkpoints/summary.2.dispatched.json",
+        "evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f"
+        },
+        "intent": "checkpoints/summary.2.intent.json",
+        "member": "author-summary",
+        "native_lookup_line": 10,
+        "parent": "parent-ops",
+        "settled": "checkpoints/summary.2.settled.json"
+      }
+    },
+    "prior_summary_sha256": "41ff946f8534b664484c607ae3c4e7fb444d86b2861979725540ef2fc8331f57",
+    "superseded_approval": "approvals/pass-1.json"
+  }
+}

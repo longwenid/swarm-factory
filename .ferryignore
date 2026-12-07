@@ -2,6 +2,9 @@
 # Keep runtime data, credentials, build outputs and archives excluded.
 *
 !/.ferryignore
+!/.github/
+!/.github/workflows/
+!/.github/workflows/check.yml
 !/agents/
 !/assets/
 !/docs/
@@ -51,13 +54,10 @@
 !/docs/releases/v1.4.4.md
 !/docs/releases/v1.4.5.md
 !/docs/releases/v1.4.6.md
-!/references/solo-mode.md
 !/docs/releases/v1.5.0.md
 !/docs/releases/v1.5.1.md
 !/docs/releases/v1.5.2.md
 !/docs/releases/v1.5.3.md
-!/references/host-adapters.md
-!/references/event-protocol.md
 !/scripts/swarm_events.py
 !/tests/test_events_source.py
 !/tests/test_delta_push.py
@@ -65,9 +65,7 @@
 !/tests/test_zcode_usage.py
 !/docs/changelog-archive.md
 !/factory.py
-!/references/dashboard.md
 !/references/host-wake-bridge.js
-!/references/shared-board.md
 !/scripts/swarm_board.py
 !/scripts/swarm_bus.py
 !/scripts/swarm_dispatch.py
@@ -85,20 +83,8 @@
 !/scripts/swarm_batch.py
 !/tests/test_swarm_batch.py
 !/tests/test_runtime_recovery.py
-!/references/task-planning.md
-!/references/plan-schema.md
 !/scripts/swarm_plan.py
 !/tests/test_swarm_plan.py
-!/references/bus-handoff.md
-!/references/long-tasks.md
-!/references/lifecycle.md
-!/references/batch-scripts.md
-!/references/batch-review.md
-!/references/natural-batches.md
-!/references/nested-handoff.md
-!/references/host-bridge.md
-!/references/hq-office.md
-!/references/hq-stages.md
 !/tests/test_docs.py
 !/agents/zcode/
 !/agents/zcode/swarm-executor.md
@@ -106,7 +92,6 @@
 !/scripts/swarm_materials.py
 !/tests/test_swarm_materials.py
 !/docs/releases/v1.6.0.md
-!/references/reading-scope.md
 !/docs/releases/v1.6.1.md
 !/docs/releases/v1.7.0.md
 !/docs/releases/v1.7.1.md
@@ -123,7 +108,6 @@
 !/docs/releases/v2.1.0.md
 !/scripts/swarm_workspace.py
 !/scripts/swarm_ctl.py
-!/references/swarm-runtime.md
 !/tests/test_swarm_workspace.py
 !/tests/test_swarm_ctl.py
 !/scripts/swarm_core.py
