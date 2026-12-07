@@ -2,6 +2,7 @@
 import copy
 import importlib.util
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -64,6 +65,9 @@ class CaptureTests(unittest.TestCase):
 
 class BatchTests(unittest.TestCase):
     def setUp(self):
+        session_env = patch.dict(os.environ, SWARM_BATCH_SESSION='test-attachment')
+        session_env.start()
+        self.addCleanup(session_env.stop)
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         # resolve handles the platform's temporary-directory alias, not user paths.
@@ -389,11 +393,72 @@ class BatchTests(unittest.TestCase):
             self.assertIn(f"sealed/files/recovery/host-deliveries/{key}.json", line)
             self.assertIn(f"checkpoints/{key}.intent.json", line)
             self.assertIn('sealed/files/evidence/' + job['evidence'], line)
+        with self.assertRaisesRegex(ValueError, 'current review delivery'):
+            h.submit_handoff(audit['native_ref'].encode())
+        self.assertFalse((self.run/'final-handoff.txt').exists())
+        self.assertTrue(h.submit_handoff(handoff.encode())['ok'])
         self.assertNotIn(jobs['story', 2]['native_ref'], handoff)
         self.assertNotIn(jobs['audit', 1]['native_ref'], handoff)
         copy = self.run / f'sealed/files/recovery/host-deliveries/{task}.1.json'
         copy.write_bytes(copy.read_bytes() + b' ')
         self.assertNotIn('handoff', self.batch_cli('status', '--brief', exit_code=2))
+
+    def test_checkpoint_needs_successful_status_in_this_attachment(self):
+        self.helper.checkpoint('story', 1, 'parent', 'intent')
+        ck = ['checkpoint', '--task-id', 'story', '--attempt', '1', '--parent-id', 'parent',
+              '--state', 'dispatched', '--agent-id', 'author-a']
+        target = self.run/'checkpoints/story.1.dispatched.json'
+        self.batch_cli('status', '--brief', '--session', 'old')
+        self.batch_cli('prepare', '--spec', 'work/batch/spec.json', '--session', 'new')
+        self.assertIn('read status', self.batch_cli(*ck, '--session', 'new', exit_code=2)['error'])
+        self.assertFalse(target.exists())
+        source = self.root/'inputs/source.md'
+        original = source.read_bytes()
+        source.write_bytes(b'changed')
+        self.batch_cli('status', '--brief', '--session', 'new', exit_code=2)
+        source.write_bytes(original)
+        self.batch_cli(*ck, '--session', 'new', exit_code=2)
+        self.assertFalse(target.exists())
+        with patch.dict(os.environ, SWARM_BATCH_SESSION=''):
+            token = self.batch_cli('status', '--brief')['session']
+            self.batch_cli(*ck, exit_code=2)
+            self.assertTrue(self.batch_cli(*ck, '--session', token)['ok'])
+        self.assertTrue(target.is_file())
+
+    def test_final_submission_checks_current_host_ref_before_publishing_exact_bytes(self):
+        jobs = self.recovery_fixture()
+        for task in ('audit', 'story'):
+            self.helper.record_delivery(batch.encoded(jobs[task, 2]))
+        dest = self.run/'final-handoff.txt'
+        cmd = [sys.executable, str(PROJECT/'factory.py'), 'batch', 'submit-handoff',
+               '--workspace', str(self.root), '--run-dir', 'work/batch']
+        def submit(body, *flags):
+            return subprocess.run([*cmd, *flags], input=body, capture_output=True, timeout=15)
+        self.assertNotEqual(submit(b'jobs/audit/2').returncode, 0)
+        self.helper.seal(['approvals/pass-2.json'], receipt=True)
+        for wrong in ('closeout.json', 'jobs/story/2', 'jobs/audit/1', 'jobs/audit/20',
+                      'bad/jobs/audit/2', 'jobs/audit/2.bak', 'checkpoints/audit.2.intent.json'):
+            with self.subTest(wrong=wrong):
+                self.assertNotEqual(submit(wrong.encode()).returncode, 0)
+                blocked = submit(batch.encoded({'hook_event_name':'Stop', 'last_assistant_message':wrong}),
+                                 '--stop-hook')
+                self.assertEqual(json.loads(blocked.stdout)['decision'], 'block')
+                self.assertFalse(dest.exists())
+        body = '{"交接":"复核已送达","来源":"jobs/audit/2"}'.encode()
+        accepted = submit(batch.encoded({'hook_event_name':'Stop', 'last_assistant_message':body.decode()}),
+                          '--stop-hook')
+        self.assertEqual(json.loads(accepted.stdout), {})
+        self.assertEqual(dest.read_bytes(), body)
+        self.assertEqual(json.loads(submit(body).stdout)['sha256'], batch.digest(body))
+        self.assertNotEqual(submit(body + b' ').returncode, 0)
+        self.assertEqual(dest.read_bytes(), body)
+        dest.unlink()
+        export = b'work/batch/sealed/files/recovery/host-deliveries/audit.2.json'
+        self.assertEqual(submit(export).returncode, 0)
+        dest.unlink()
+        (self.run/'sealed/files/recovery/host-deliveries/audit.2.json').write_bytes(b'{}')
+        self.assertNotEqual(submit(export).returncode, 0)
+        self.assertFalse(dest.exists())
 
     def test_recovery_receipt_rejects_wrong_delivery_before_publishing(self):
         records = self.recovery_fixture()
