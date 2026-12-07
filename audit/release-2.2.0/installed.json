@@ -1,0 +1,25 @@
+{
+  "source_zip_sha256": "ab8ad79e3149f99ab5ba82c871949dd4189bebafddad28cbb5833aa89f34936e",
+  "version": "2.2.0",
+  "codex": "codex-cli 0.171.0",
+  "model": "gpt-6.1-sol",
+  "fixture_sha256": "c1925d19a42e29324006b10b45b744415e1c6aa25835f5ad76b087778c0f316b",
+  "receipt_sha256_before_and_after": "0e4cef4e849d8201d779483f9fb5af31fb94bef3fcd033e750903cf406eac6a2",
+  "initial_hook_trust": {
+    "sessionStart": "untrusted",
+    "stop": "untrusted"
+  },
+  "handler_sha256": "a70e0b73ef444d58b01674b0ac40460dcd99f0d7086a9a7f577ee683fe8d8bad",
+  "hook_trust": {
+    "sessionStart": "trusted",
+    "stop": "trusted"
+  },
+  "session_sha256": "cd0c3eb40eb9932ce9025a04dce850b800f51d064edd4b65dbd77631465198d9",
+  "transcript_sha256": "c7218b0da4bec30af02f30ca4af1e6692c2938ddced1cf9b733e14cb1628c51f",
+  "rejected": "The independent review is sealed.",
+  "host_feedback": "final handoff must cite the current review delivery native.json#/5 or sealed/files/recovery/host-deliveries/audit-orders.2.json",
+  "after_rejection": "FIRST_DRAFT_UNPUBLISHED",
+  "delivered": "The independent review is sealed. native.json#/5",
+  "published_sha256": "7a08d7d18ad8c6c26327dba4d018992f4bac0ea732e087543662449616e0ffc5",
+  "codex_exit_code": 0
+}

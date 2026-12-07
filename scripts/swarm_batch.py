@@ -1104,6 +1104,12 @@ def main(argv=None):
                                           binding_id=args.binding_id, revision_request=args.revision_request)
             else:
                 result = batch.status()
+        if (args.command in ('status', 'seal') and result.get('handoff')
+                and os.environ.get('CODEX_THREAD_ID')
+                and Path(__file__).resolve().parents[2] == Path.home() / '.local/share/swarm-factory/installs'):
+            sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+            from codex_handoff import bind_receipt
+            bind_receipt(args.workspace, args.run_dir, os.environ['CODEX_THREAD_ID'])
         print(json.dumps(result, ensure_ascii=False, sort_keys=args.command != 'review-input'))
         return 0 if result['ok'] else 2
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:

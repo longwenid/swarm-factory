@@ -13,15 +13,31 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Build and unpack the source distribution
+        id: source
+        run: |
+          python tools/package_release.py --source
+          version=$(cat VERSION)
+          python -m zipfile -e "dist/swarm-factory-${version}-github-source.zip" "$RUNNER_TEMP/swarm-source"
+          echo "root=$RUNNER_TEMP/swarm-source/swarm-factory-${version}" >> "$GITHUB_OUTPUT"
       - run: python -m unittest discover -s tests
+        working-directory: ${{ steps.source.outputs.root }}
       - name: Replay the three archived recovery receipts against their host ledgers
-        if: ${{ hashFiles('audit/recovery/protocol.json') != '' }}
+        working-directory: ${{ steps.source.outputs.root }}
         run: python audit/receipt/replay.py
       - name: Replay dispatch requests and sealed empty-root recoveries
+        working-directory: ${{ steps.source.outputs.root }}
         run: python audit/dispatch/verify.py
       - name: Replay review delivery citations in outgoing handoffs
+        working-directory: ${{ steps.source.outputs.root }}
         run: python audit/handoff/replay_handoffs.py
       - name: Replay publication gates on the actual final answers
+        working-directory: ${{ steps.source.outputs.root }}
         run: python audit/submission/verify_publication.py
+      - name: Replay both live refusals and same-session corrections in three sealed runs
+        working-directory: ${{ steps.source.outputs.root }}
+        run: python audit/gate-stress/verify_stress.py
       - run: python factory.py check
+        working-directory: ${{ steps.source.outputs.root }}
       - run: node tests/office-layout.mjs
+        working-directory: ${{ steps.source.outputs.root }}

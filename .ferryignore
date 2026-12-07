@@ -2,9 +2,6 @@
 # Keep runtime data, credentials, build outputs and archives excluded.
 *
 !/.ferryignore
-!/.github/
-!/.github/workflows/
-!/.github/workflows/check.yml
 !/agents/
 !/assets/
 !/docs/
@@ -118,3 +115,5 @@
 !/scripts/adapters/profiles.py
 !/scripts/adapters/zcode_usage.py
 !/tests/test_architecture.py
+!/tools/codex_handoff.py
+!/docs/releases/v2.2.0.md

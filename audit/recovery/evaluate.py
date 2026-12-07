@@ -13,6 +13,7 @@ from fixture import sha, write, HERE
 from run import BASE, SPEC, git, model
 from score import score, load
 from grade import parse
+from normalize import normalize
 
 
 def records(path):
@@ -99,11 +100,6 @@ def audit(out, *, stop_decisions=(), worker_task=None):
             'seed_hash':sha((out/'seed.json').read_bytes()),
             'journal_hash':sha((out/'actions.jsonl').read_bytes()),'reads':reads,'reviewer':reviewer,
             'tool_calls':len(calls),'input_tokens':events[-1]['usage']['input_tokens']}
-
-
-def normalize(value, run):
-    s=json.dumps(value,ensure_ascii=False).replace(str(run/'repository')+'/', '').replace(str(run),'[workspace]')
-    return json.loads(re.sub(r'(?i)\b[0-9a-f]{12,64}\b',lambda m:'digest-'+sha(m[0].encode())[:6],s))
 
 
 def decision(rows):

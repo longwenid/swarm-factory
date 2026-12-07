@@ -1059,7 +1059,13 @@ function startOffice() {
         report.rootHandoffCount = Number(stage.dataset.rootHandoffCount || 0); report.rootReturnCount = Number(stage.dataset.rootReturnCount || 0); report.lastRootHandoff = stage.dataset.lastRootHandoff; report.lastRootReturn = stage.dataset.lastRootReturn;
         report.lastPhone = stage.dataset.lastPhone; report.lastPickup = stage.dataset.lastPickup; report.lastCoffee = stage.dataset.lastCoffee;
         report.lastDelivery = stage.dataset.lastDelivery; report.activeMeeting = null; report.recruitmentCount = Number(stage.dataset.recruitmentCount); report.departureCount = Number(stage.dataset.departureCount); report.arriving = [...actors.values()].filter(a => a.lifecycle === 'arriving').map(a => a.id); report.leaving = [...departingActors.keys()]; report.rooms = officePlan?.rooms.length || 0; report.deskHandoffCount = Number(stage.dataset.deskHandoffCount || 0);
-        if (now - lastFlush >= 500) { report.updatedAt = new Date().toISOString(); stage.dataset.liveAudit = JSON.stringify(report); lastFlush = now; }
+        // A paused scene only renders on demand. Publish that frame before rendering stops.
+        if (paused || now - lastFlush >= 500) {
+          report.paused = paused;
+          report.updatedAt = new Date().toISOString();
+          stage.dataset.liveAudit = JSON.stringify(report);
+          lastFlush = now;
+        }
       }
     };
   })() : null;

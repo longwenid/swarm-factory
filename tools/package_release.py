@@ -21,7 +21,7 @@ RELEASE_FILES = (
     'tests/browser-support.cjs', 'tests/hq-browser.cjs', 'tests/hq-employment.cjs',
     'tests/hq-grid.cjs', 'tests/hq-grid-exit.cjs', 'tests/hq-control-route.cjs', 'tests/hq-scene-interaction.cjs',
     'VERSION', 'RELEASE.json', 'README.md', 'README.en.md', 'README.zh-CN.md', 'CHANGELOG.md',
-    '.github/workflows/check.yml', 'SKILL.md', 'factory.py', '.gitignore', 'tools/package_release.py',
+    'tools/codex_handoff.py', 'docs/releases/v2.2.0.md', 'SKILL.md', 'factory.py', '.gitignore', 'tools/package_release.py',
     'agents/openai.yaml', 'assets/board.html', 'assets/company.js',
     'assets/office-layout.js', 'assets/office-styles.js', 'assets/office-props.js', 'assets/office-actor.js', 'assets/vendor/three/three.core.js',
     'assets/vendor/three/three.module.js', 'assets/vendor/three/version.json',
@@ -44,6 +44,41 @@ RELEASE_FILES = (
 )
 
 
+# Only the GitHub source handoff carries CI and its offline replay corpus.
+REPLAY_TRIALS = {
+    'receipt': ('42c75344', '6d645c87', '70d5981e'),
+    'dispatch': ('1ded28bb', '90c07c99', 'd89544e4'),
+    'handoff': ('900ee0ec', 'c992029f', 'd70ade1c'),
+    'submission': ('03f01225', '9406aa13', 'ad0427fe'),
+    'gate-stress': ('2b7b9bcc', '4f397d40', 'a31a75f1'),
+}
+
+
+def source_check_files():
+    yield from ('.github/workflows/check.yml', 'audit/receipt/replay.py',
+                'audit/dispatch/verify.py', 'audit/handoff/replay_handoffs.py',
+                'audit/submission/verify_publication.py', 'audit/gate-stress/verify_stress.py',
+                'audit/recovery/normalize.py', 'audit/recovery/protocol.json', 'audit/gate-stress/protocol.json')
+    for stage, trials in REPLAY_TRIALS.items():
+        base = f'audit/{stage}/evidence/'
+        yield base + 'blind-receipts.json'
+        for trial in trials:
+            yield base + trial + '.zip'
+        if stage == 'receipt':
+            continue
+        for name in ('blind', 'scores', 'provenance', 'judgments', 'requests'):
+            yield base + name + '.json'
+        if stage in ('submission', 'gate-stress'):
+            yield base + 'submissions.json'
+        journals = ['client', 'host']
+        if stage == 'gate-stress':
+            yield base + 'continuations.json'
+            journals += ['checkpoint-observations', 'publication-observations']
+        for trial in trials:
+            for journal in journals:
+                yield f'{base}journals/{trial}.{journal}.jsonl.gz'
+
+
 def release_file_names(root=ROOT):
     """Accept the owner's chosen LICENSE after replacing the unadopted candidate."""
     names = list(RELEASE_FILES)
@@ -52,11 +87,11 @@ def release_file_names(root=ROOT):
     return tuple(names)
 
 
-def collect_files(root=ROOT):
+def collect_files(root=ROOT, *, source=False):
     """Require every declared resource; never recursively harvest local files."""
     root = Path(root).resolve()
     files = []
-    for name in release_file_names(root):
+    for name in (*release_file_names(root), *(source_check_files() if source else ())):
         path = root / name
         if not path.is_file() or any(p.is_symlink() for p in [path, *path.parents] if p != root.parent):
             raise ValueError(f'Required release file is missing or uses a symlink: {name}')
@@ -100,10 +135,10 @@ def validate_release(root=ROOT):
     return version, metadata, released
 
 
-def release_payload(root=ROOT):
+def release_payload(root=ROOT, *, source=False):
     version, metadata, released = validate_release(root)
     payload = {}
-    for path in collect_files(root):
+    for path in collect_files(root, source=source):
         name = path.relative_to(Path(root).resolve()).as_posix()
         data = path.read_bytes()
         if path.suffix in {'.py', '.js', '.mjs', '.md', '.html', '.json', '.yaml', '.cjs'}:
@@ -132,7 +167,7 @@ def verify_archive(output, prefix, payload):
 
 def build_release(root=ROOT, output_dir=None, source=False):
     root = Path(root).resolve()
-    version, metadata, released, payload = release_payload(root)
+    version, metadata, released, payload = release_payload(root, source=source)
     prefix = f'swarm-factory-{version}'
     target = Path(output_dir) if output_dir else root / 'dist'
     target.mkdir(parents=True, exist_ok=True)
@@ -184,7 +219,7 @@ def _rewrite_skill_name(skill_bytes, skill_name):
     return (text[:match.start(1)] + updated_body + text[match.end(1):]).encode('utf-8')
 
 
-def install_local(root, destination, store, skill_name=None):
+def install_local(root, destination, store, skill_name=None, *, codex_profile=None):
     root, destination, store = Path(root).resolve(), Path(destination), Path(store).resolve()
     resolved_name = _validate_skill_name(skill_name if skill_name is not None else destination.name)
     version, _, _, payload = release_payload(root)
@@ -217,12 +252,18 @@ def install_local(root, destination, store, skill_name=None):
     if (release_payload(snapshot)[3] != payload
             or set(snapshot.rglob('SKILL.md')) != {snapshot / 'SKILL.md'}):
         raise ValueError('installed snapshot differs from the checked skill')
+    hook_config = {}
+    if codex_profile is not None:
+        import sys
+        sys.path.insert(0, str(ROOT / 'tools'))
+        from codex_handoff import register
+        hook_config['codexHooks'] = register(snapshot, store, codex_profile)
     # Do not expose a second discoverable skill while preparing the new link.
     with tempfile.TemporaryDirectory(dir=destination.parent.parent) as temp:
         link = Path(temp) / 'entry'
         link.symlink_to(snapshot, target_is_directory=True)
         os.replace(link, destination)
-    return {'installed': str(destination), 'snapshot': str(snapshot), 'version': version, 'skillName': resolved_name}
+    return {'installed': str(destination), 'snapshot': str(snapshot), 'version': version, 'skillName': resolved_name, **hook_config}
 
 
 def main():
@@ -236,7 +277,7 @@ def main():
         skill_name = _validate_skill_name(args.skill_name)
         print(json.dumps(install_local(ROOT, Path.home() / '.agents/skills' / skill_name,
                                        Path.home() / '.local/share/swarm-factory/installs',
-                                       skill_name=skill_name), ensure_ascii=False))
+                                       skill_name=skill_name, codex_profile=Path(os.environ.get('CODEX_HOME') or Path.home() / '.codex')), ensure_ascii=False))
     elif args.check:
         version, _, _, payload = release_payload()
         print(json.dumps({'version': version, 'files': len(payload), 'ready': True}))

@@ -1,0 +1,9 @@
+{
+  "archive": "swarm-factory-2.2.0.zip",
+  "sha256": "2a63575075120624d1c375c6c3e7a89cb97c8b8ba1bd3f7ef7036193591927e0",
+  "command": "ferry skill lint .",
+  "exit": 0,
+  "output": "● 步骤 1/3: 权限与状态校验 (swarm)\n✓ 权限校验通过\n    名称: swarm | 当前可见性: public\n● 步骤 2/3: 打包预检\n    打包完成: 101 个文件，1202.10 KB\n▲ 1 个文件超出单文件大小限制（1 MB）：\n    · assets/vendor/three/three.core.js (1440.23 KB)\n● 步骤 3/3: 本地格式校验\n▲ 检测到 1 个警告：\n    · 1. 发现 1 个疑似二进制文件（含图片/压缩包等），本地仅提示，最终以后端安全合规扫描结果为准: docs/images/factory-overview.jpg\n✓ zip 包大小: 1202.10 KB（限制: 15 MB）\n✓ 预检通过",
+  "warning": "One bundled file exceeds the 1 MB single-file threshold: assets/vendor/three/three.core.js (1440.23 KB).",
+  "cli_version": "1.6.7"
+}

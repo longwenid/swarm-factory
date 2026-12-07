@@ -71,11 +71,21 @@ class ReleasePackageTests(unittest.TestCase):
         self.assertTrue(vendor_files)
         self.assertEqual(vendor_files - declared, set())
 
+    @unittest.skipUnless((PROJECT / '.github/workflows/check.yml').is_file(), 'source-distribution check')
     def test_source_handoff_name_and_outer_directory(self):
+        for name in release.source_check_files():
+            target = self.root / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(PROJECT / name, target)
         result = release.build_release(self.root, Path(self.temp.name) / 'source-export', source=True)
         self.assertTrue(result['archive'].endswith('-github-source.zip'))
         manifest = json.loads(Path(result['archive']).with_suffix('.manifest.json').read_text())
         self.assertEqual(manifest['kind'], 'github-source')
+        self.assertTrue(set(release.source_check_files()).issubset(manifest['files']))
+        missing = next((self.root / 'audit/gate-stress/evidence').glob('*.zip'))
+        missing.unlink()
+        with self.assertRaisesRegex(ValueError, 'Required release file is missing'):
+            release.build_release(self.root, Path(self.temp.name) / 'incomplete', source=True)
         with zipfile.ZipFile(result['archive']) as archive:
             self.assertTrue(all(name.startswith('swarm-factory-' + result['version'] + '/') for name in archive.namelist()))
 
@@ -117,6 +127,71 @@ class ReleasePackageTests(unittest.TestCase):
             [sys.executable, str(PROJECT / 'tools/package_release.py'), '--help'], encoding='utf-8'
         )
         self.assertIn('--skill-name', help_out)
+
+    @unittest.skipUnless(CAN_SYMLINK, 'install snapshots require symlinks')
+    def test_codex_hook_install_preserves_other_hooks_and_updates_one_pinned_pair(self):
+        base = Path(self.temp.name)
+        profile = base / 'profile'
+        profile.mkdir()
+        path = profile / 'hooks.json'
+        other = {'hooks': [{'type': 'command', 'command': 'example'}]}
+        path.write_text(json.dumps({'description': 'keep', 'hooks': {'Stop': [other]}}))
+        entry, store = base / 'agents/skills/swarm', base / 'store'
+        previous = None
+        for change in ('', '', 'updated'):
+            if change:
+                with (self.root / 'README.md').open('a') as stream:
+                    stream.write(change)
+            result = release.install_local(self.root, entry, store, codex_profile=profile)
+            data = json.loads(path.read_bytes())
+            self.assertEqual(data['description'], 'keep')
+            self.assertEqual(data['hooks']['Stop'][0], other)
+            self.assertEqual(len(data['hooks']['Stop']), 2)
+            self.assertEqual(len(data['hooks']['SessionStart']), 1)
+            for event in ('Stop', 'SessionStart'):
+                command = data['hooks'][event][-1]['hooks'][0]['command']
+                self.assertIn(result['snapshot'], command)
+            if previous:
+                self.assertEqual(previous == result['snapshot'], not change)
+            previous = result['snapshot']
+        path.write_text('{broken')
+        with self.assertRaises(ValueError):
+            release.install_local(self.root, entry, store, codex_profile=profile)
+        self.assertEqual(path.read_text(), '{broken')
+        self.assertEqual(entry.resolve(), Path(previous))
+
+    def test_only_the_attached_session_can_publish_or_retry(self):
+        import os
+        from unittest.mock import patch
+        from tools import codex_handoff as hook
+
+        workspace = Path(self.temp.name).resolve()
+        with patch.dict(os.environ, CODEX_HOME=str(workspace / 'profile')):
+            for session in ('owner', 'other'):
+                hook.handle(dict(hook_event_name='SessionStart', session_id=session, cwd=str(workspace)))
+            run = workspace / 'orders'
+            run.mkdir()
+            hook.bind_receipt(str(workspace), 'orders', 'owner')
+            hook.bind_receipt(str(workspace), 'orders', 'owner')
+            with self.assertRaisesRegex(ValueError, 'pending handoff'):
+                hook.bind_receipt(str(workspace), 'another-batch', 'owner')
+            with self.assertRaisesRegex(ValueError, 'new Codex session'):
+                hook.bind_receipt(str(workspace), 'orders', 'unknown')
+            marker = hook.pending_file(workspace, hook.session_record('owner'))
+            event = dict(hook_event_name='Stop', session_id='other', last_assistant_message='unrelated')
+            self.assertEqual(hook.handle(event), {})
+            self.assertTrue(marker.is_file())
+            event.update(session_id='owner', last_assistant_message='invalid')
+            with patch.object(hook.Batch, 'submit_handoff', side_effect=ValueError('missing reference')):
+                with self.assertRaisesRegex(ValueError, 'missing reference'):
+                    hook.handle(event)
+            self.assertTrue(marker.is_file())
+            with patch.object(hook.Batch, 'submit_handoff') as publish:
+                event.update(last_assistant_message='corrected')
+                self.assertEqual(hook.handle(event), {})
+                self.assertFalse(marker.exists())
+                self.assertEqual(hook.handle(event), {})
+                publish.assert_called_once_with(b'corrected')
 
     def test_skill_name_rewrite_preserves_crlf_and_quotes_yaml_scalars(self):
         original = b'---\r\nname: swarm\r\n---\r\nname: example\r\n'

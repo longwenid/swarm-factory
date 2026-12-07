@@ -41,9 +41,13 @@ let fixture={runId:'grid-fixture',members:[root],stages:[],posts:[],edges:[],upd
  await page.screenshot({path:output+'/control-focus.png',fullPage:true});
  await page.getByRole('button',{name:'重置视角',exact:true}).click();assert.equal(await page.locator('#officeRooms [aria-pressed="true"]').count(),0);
  await page.getByRole('button',{name:'暂停动画',exact:true}).click();
- await page.waitForTimeout(600);
- const held=(await audit()).participants.recruit.position;await page.waitForTimeout(700);
- assert.deepEqual((await audit()).participants.recruit.position,held);
+ await page.waitForFunction(()=>JSON.parse(document.querySelector('#officeStage').dataset.liveAudit).paused);
+ const held=await audit();
+ await page.waitForTimeout(700);
+ await push();
+ const later=await audit();
+ assert.ok(later.paused && later.frames>held.frames);
+ assert.deepEqual(later.participants.recruit.position,held.participants.recruit.position);
  await page.getByRole('button',{name:'继续动态',exact:true}).click();
  await page.setViewportSize({width:390,height:844});await page.waitForTimeout(300);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);

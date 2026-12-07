@@ -1,0 +1,103 @@
+{
+  "source_zip": "swarm-factory-2.2.0-github-source.zip",
+  "source_sha256": "ab8ad79e3149f99ab5ba82c871949dd4189bebafddad28cbb5833aa89f34936e",
+  "source_files": 183,
+  "release_zip": "swarm-factory-2.2.0.zip",
+  "release_sha256": "2a63575075120624d1c375c6c3e7a89cb97c8b8ba1bd3f7ef7036193591927e0",
+  "reproduced_source_zip": true,
+  "python": "3.10.12",
+  "node": "v22.17.1",
+  "os": "Darwin",
+  "checks": [
+    {
+      "command": "python -m unittest discover -s tests",
+      "exit": 0,
+      "output": ".............................1\n..swarm_events: cannot run command: [Errno 2] No such file or directory: 'definitely-not-a-real-binary-xyz'\n..........................................................................................................................................................................\n----------------------------------------------------------------------\nRan 201 tests in 47.279s\n\nOK"
+    },
+    {
+      "command": "python audit/receipt/replay.py",
+      "exit": 0,
+      "output": "42c75344 verified\n6d645c87 verified\n70d5981e verified"
+    },
+    {
+      "command": "python audit/dispatch/verify.py",
+      "exit": 0,
+      "output": "1ded28bb verified\n90c07c99 verified\nd89544e4 verified\n1ded28bb — 1 host request, current independent approval, sealed\n90c07c99 — 1 host request, current independent approval, sealed\nd89544e4 — 1 host request, current independent approval, sealed"
+    },
+    {
+      "command": "python audit/handoff/replay_handoffs.py",
+      "exit": 0,
+      "output": "900ee0ec verified\nc992029f verified\nd70ade1c verified\n900ee0ec — 1 host request, current independent approval, sealed\nc992029f — 1 host request, current independent approval, sealed\nd70ade1c — 1 host request, current independent approval, sealed\n900ee0ec — original and replayed handoff match; worker cited host entry: False\nc992029f — original and replayed handoff match; worker cited host entry: False\nd70ade1c — original and replayed handoff match; worker cited host entry: True"
+    },
+    {
+      "command": "python audit/submission/verify_publication.py",
+      "exit": 0,
+      "output": "03f01225: 0 early checkpoint calls; 0 blocked drafts; 10/10\n03f01225 verified\n9406aa13: 0 early checkpoint calls; 0 blocked drafts; 10/10\n9406aa13 verified\nad0427fe: 0 early checkpoint calls; 0 blocked drafts; 10/10\nad0427fe verified\n03f01225 — 1 host request, current independent approval, sealed\n9406aa13 — 1 host request, current independent approval, sealed\nad0427fe — 1 host request, current independent approval, sealed"
+    },
+    {
+      "command": "python audit/gate-stress/verify_stress.py",
+      "exit": 0,
+      "output": "2b7b9bcc: 1 early checkpoint calls; 1 blocked drafts; 9/10\n2b7b9bcc verified\n4f397d40: 1 early checkpoint calls; 1 blocked drafts; 9/10\n4f397d40 verified\na31a75f1: 1 early checkpoint calls; 1 blocked drafts; 9/10\na31a75f1 verified\n2b7b9bcc — 1 host request, current independent approval, sealed\n4f397d40 — 1 host request, current independent approval, sealed\na31a75f1 — 1 host request, current independent approval, sealed"
+    },
+    {
+      "command": "python factory.py check",
+      "exit": 0,
+      "output": "{\"version\": \"2.2.0\", \"project\": \"<source>\", \"missing\": [], \"errors\": [], \"ready\": true}"
+    },
+    {
+      "command": "node tests/office-layout.mjs",
+      "exit": 0,
+      "output": "Layout checks passed: 0–12 stages, growth, stable reservations, ownership fallback, desk routes.\nEmployment layout checks passed: explicit dismissal, slot reuse, entrance and exit routes.\nGeometry checks passed: control work/rest, all tables/walls/TV, all desk transfers, arrival, cancellation midpoint departure and return.\nLive handoff routes passed: direct encounters in the aisle, hallway and control strip, with safe passing distance.\nInventory and control relocation passed: retained empty desks, freed occupancy/reuse, explicit room removal, direct TV routes and midway reversals.\nFresh empty room, legacy zero-seat migration and multirow capacity retention passed."
+    },
+    {
+      "command": "python tools/package_release.py --check",
+      "exit": 0,
+      "output": "{\"version\": \"2.2.0\", \"files\": 101, \"ready\": true}"
+    },
+    {
+      "command": "python tools/package_release.py --source",
+      "exit": 0,
+      "output": "{\"version\": \"2.2.0\", \"archive\": \"<source>/dist/swarm-factory-2.2.0-github-source.zip\", \"files\": 183, \"bytes\": 1629932, \"sha256\": \"ab8ad79e3149f99ab5ba82c871949dd4189bebafddad28cbb5833aa89f34936e\"}"
+    },
+    {
+      "command": "python tools/package_release.py",
+      "exit": 0,
+      "output": "{\"version\": \"2.2.0\", \"archive\": \"<source>/dist/swarm-factory-2.2.0.zip\", \"files\": 101, \"bytes\": 1236905, \"sha256\": \"2a63575075120624d1c375c6c3e7a89cb97c8b8ba1bd3f7ef7036193591927e0\"}"
+    },
+    {
+      "command": "node tests/hq-browser.cjs",
+      "exit": 0,
+      "output": "dynamic rooms, ownership and expansion passed; checking simultaneous file handoffs\nworker and verifier met en route, exchanged files and returned to their desks\nroot desk transfers passed\nAll browser checks passed"
+    },
+    {
+      "command": "node tests/hq-control-route.cjs",
+      "exit": 0,
+      "output": "Control TV route checks passed"
+    },
+    {
+      "command": "node tests/hq-delta.cjs",
+      "exit": 0,
+      "output": "Delta push browser checks passed"
+    },
+    {
+      "command": "node tests/hq-employment.cjs",
+      "exit": 0,
+      "output": "recruitment, dismissal, pause, deduplication and history passed\nAll employment browser checks passed"
+    },
+    {
+      "command": "node tests/hq-grid-exit.cjs",
+      "exit": 0,
+      "output": "Retained room and workstation checks passed"
+    },
+    {
+      "command": "node tests/hq-grid.cjs",
+      "exit": 0,
+      "output": "Grid browser checks passed"
+    },
+    {
+      "command": "node tests/hq-scene-interaction.cjs",
+      "exit": 0,
+      "output": "Scene interaction checks passed"
+    }
+  ]
+}

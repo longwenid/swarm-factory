@@ -9,7 +9,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent/'dispatch'))
 from verify import digest, read, require, verify_dispatch
 sys.path.insert(0, str(HERE.parent/'recovery'))
-from evaluate import normalize
+from normalize import normalize
 
 
 def verify_publication(evidence, *, inspect=None):

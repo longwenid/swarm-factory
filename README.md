@@ -4,7 +4,7 @@
 
 一个**宿主无关、架构统一**的多成员（Subagent）分工协作与独立验收编排技能。核心编排只依赖五项通用能力（派发、等待、消息、隔离上下文、共享文件），通过统一事件流（`events.jsonl`）与控制面（`swarm_ctl.py`）运行，兼容 Antigravity、Claude Code、Codex、ZCode 及任意自研大模型宿主框架。**Swarm HQ 像素工厂**是配套的本机 3D 实时看板。
 
-**当前版本 · 2.1.0 · 2026-12-02。** 完成代码级 4 层单向 DAG 彻底解耦：抽取 `swarm_core.py` 基础设施层、消除 `swarm_batch`/`swarm_plan` 反向与循环依赖、将看板拆为 `scripts/adapters/` 插件层并默认开启 `--source auto`，新增 AST 静态架构守护测试。[发布说明](docs/releases/v2.1.0.md) · [版本记录](CHANGELOG.md)
+**当前版本 · 2.2.0 · 2026-12-07。** 接续批次先读状态再写检查点，最终交接核验独立复核的宿主投递引用。[发布说明](docs/releases/v2.2.0.md) · [版本记录](CHANGELOG.md)
 
 ## 安装与使用
 
@@ -18,6 +18,8 @@ python3 /path/to/skills/swarm-factory/tools/package_release.py --install-local
 # 或指定不冲突的目录名：
 python3 /path/to/skills/swarm-factory/tools/package_release.py --install-local --skill-name swarm-factory
 ```
+
+Codex 本地安装会登记 SessionStart 和 Stop 钩子。在 `/hooks` 中复核并信任这两项，然后从批次工作区开启新会话。生成或接手待交付的恢复回执后，漏引本次复核投递记录的最终答复会退回原会话修订。
 
 在宿主中调用已安装的技能：
 

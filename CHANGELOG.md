@@ -1,5 +1,9 @@
 # 版本记录 / Changelog
 
+## 2.2.0 · 2026-12-07
+
+批次恢复和独立复核新增可执行门禁，本地 Codex 安装自动登记最终交接钩子。源码包可离线重放五组回执。[发布说明](docs/releases/v2.2.0.md)
+
 ## 2.1.0 · 2026-12-02
 
 完成代码级 4 层单向 DAG 解耦：抽取 `swarm_core.py` 基础设施、消除反向与循环依赖、拆分看板为 `scripts/adapters/` 插件层并默认 `--source auto`，补充 AST 静态架构守护测试。[发布说明](docs/releases/v2.1.0.md)

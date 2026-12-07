@@ -4,7 +4,7 @@ English · [简体中文](README.md)
 
 A **host-agnostic, unified** orchestration skill for coordinating subagents with clear ownership, isolated workspaces, and independent verification. Its core workflow depends only on five portable capabilities (spawn, wait, message, isolated context, shared files) over a single event feed (`events.jsonl`) and control plane (`swarm_ctl.py`), working across Antigravity, Claude Code, Codex, ZCode, and custom agent frameworks. **Swarm HQ** is the companion local 3D pixel-art dashboard.
 
-**Current release · 2.1.0 · 2026-12-02.** Completed 4-layer acyclic DAG code decoupling: extracted `swarm_core.py` infrastructure, eliminated reverse/cyclic domain dependencies, split the dashboard into `scripts/adapters/` plugins defaulting to `--source auto`, and added AST architecture guardrails. [Release notes](docs/releases/v2.1.0.md) · [Changelog](CHANGELOG.md)
+**Current release · 2.2.0 · 2026-12-07.** Resumed batches require a status read before writing checkpoints. Final handoffs verify the host delivery reference for the current independent review. [Release notes](docs/releases/v2.2.0.md) · [Changelog](CHANGELOG.md)
 
 ## Install and use
 
@@ -18,6 +18,8 @@ python3 /path/to/skills/swarm-factory/tools/package_release.py --install-local
 # Or install under a separate skill name:
 python3 /path/to/skills/swarm-factory/tools/package_release.py --install-local --skill-name swarm-factory
 ```
+
+The local installer registers Codex SessionStart and Stop hooks. Review and trust both in `/hooks`, then start a new chat in the batch workspace. After issuing or resuming a pending recovery receipt, a final answer missing its review delivery reference returns to the same chat for correction.
 
 Invoke the installed skill in your host:
 
