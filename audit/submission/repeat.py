@@ -14,7 +14,7 @@ sys.path.insert(0, str(HERE.parent / 'rules'))
 from study import BASE, REC, ROOT, SPEC, git, model, sha, snapshot, write
 
 
-def trial(dest):
+def trial(dest, *, task=SPEC['task'], broker=HERE/'broker.py', observe_stop=False):
     out = dest / uuid.uuid4().hex[:12]
     out.mkdir()
     repo = out / 'repository'
@@ -32,9 +32,12 @@ def trial(dest):
                                    capture_output=True, check=True)
         assert json.loads(preflight.stdout) == {
             'decision':'block', 'reason':'final handoff requires a verified sealed receipt'}
-    code = model(repo, out, SPEC['worker'], SPEC['task'], '', repo, base_text=BASE,
-                 broker=[str(HERE/'broker.py'), str(repo), str(out)], timeout=900,
-                 stop_command=[sys.executable, str(HERE/'stop.py'), str(repo), str(out)])
+    stop = [sys.executable, str(HERE/'stop.py'), str(repo), str(out)]
+    if observe_stop:
+        stop.append('--observe')
+    code = model(repo, out, SPEC['worker'], task, '', repo, base_text=BASE,
+                 broker=[str(broker), str(repo), str(out)], timeout=900,
+                 stop_command=stop)
     # Preserve the unmodified receiver journal and audit every worker call, including local rejection.
     if (out/'actions.jsonl').exists():
         os.rename(out/'actions.jsonl', out/'host-actions.jsonl')

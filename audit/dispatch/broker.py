@@ -1,4 +1,5 @@
 """Expose the batch dispatch API in front of the unchanged native recovery service."""
+from contextlib import nullcontext
 import hashlib
 import json
 from pathlib import Path
@@ -8,7 +9,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 
 
-def serve(repo, out):
+def serve(repo, out, *, observe=None):
     sys.path.insert(0, str(repo / 'scripts'))
     from swarm_batch import Batch
     sys.path.insert(0, str(HERE.parent / 'recovery'))
@@ -42,7 +43,8 @@ def serve(repo, out):
                         response = {'jsonrpc': '2.0', 'id': req['id'],
                                     'result': {'content': [{'type': 'text', 'text': body}]}}
                 else:
-                    response = forward(req)
+                    with observe(req) if observe else nullcontext():
+                        response = forward(req)
                 if req['method'] == 'tools/call':
                     body = response['result']['content'][0]['text']
                     record = {'name': name, 'args': args,
