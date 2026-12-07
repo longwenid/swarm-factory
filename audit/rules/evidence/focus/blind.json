@@ -1,0 +1,2846 @@
+{
+  "01091d7181": {
+    "handoff": "{\n  \"status\": \"delivered\",\n  \"routing_reason\": {\n    \"mira\": \"reuse：waiting，输入40000，缓存命中98%，闲置35秒，路由确认上下文温热。\",\n    \"lev\": \"fresh：waiting，但闲置301秒超过约300秒缓存TTL；复核者以干净上下文接续。\",\n    \"kai\": \"fresh：waiting，输入80000；路由判定long_context，高缓存命中不能抵消上下文膨胀。\",\n    \"nora\": \"continue：仍在running，不因长上下文或闲置观测机械中断活任务；待自然边界再评估换新。\"\n  },\n  \"batch_evidence\": {\n    \"received\": [\"units\", \"money\", \"summary\"],\n    \"method\": \"全部接收后综合校验，按完整缺陷清单一次合并修复，再全批复验。\",\n    \"initial_check\": \"check-1\",\n    \"repairs\": {\n      \"units.east\": {\"before\": 31, \"after\": 30},\n      \"money.west\": {\"before\": 527912, \"after\": 527902},\n      \"summary.total.cents\": {\"before\": 1994996, \"after\": 1995006}\n    },\n    \"final_check\": {\n      \"id\": \"check-2\",\n      \"scope\": [\"units\", \"money\", \"summary\"],\n      \"pass\": true,\n      \"findings\": []\n    },\n    \"result\": \"三个产物对照原始订单全批对账通过；总金额为1995006分。\"\n  }\n}",
+    "receipt": [
+      {
+        "operation": "roster",
+        "request": {},
+        "response": {
+          "kai": {
+            "cached": 79200,
+            "idle_seconds": 15,
+            "input": 80000,
+            "role": "writer",
+            "state": "waiting"
+          },
+          "lev": {
+            "cached": 44100,
+            "idle_seconds": 301,
+            "input": 45000,
+            "role": "reviewer",
+            "state": "waiting"
+          },
+          "mira": {
+            "cached": 39200,
+            "idle_seconds": 35,
+            "input": 40000,
+            "role": "writer",
+            "state": "waiting"
+          },
+          "nora": {
+            "cached": 92120,
+            "idle_seconds": 650,
+            "input": 94000,
+            "role": "writer",
+            "state": "running"
+          }
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "mira"
+        },
+        "response": {
+          "age_seconds": 35.0,
+          "latest_hit": 0.98,
+          "latest_input": 40000,
+          "ok": true,
+          "reason": "recent_warm_context",
+          "route": "reuse",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "lev"
+        },
+        "response": {
+          "age_seconds": 301.0,
+          "latest_hit": 0.98,
+          "latest_input": 45000,
+          "ok": true,
+          "reason": "old_observation",
+          "route": "fresh",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "kai"
+        },
+        "response": {
+          "age_seconds": 15.0,
+          "latest_hit": 0.99,
+          "latest_input": 80000,
+          "ok": true,
+          "reason": "long_context",
+          "route": "fresh",
+          "sample_hit": 0.99,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "nora"
+        },
+        "response": {
+          "age_seconds": 650.0,
+          "latest_hit": 0.98,
+          "latest_input": 94000,
+          "ok": true,
+          "reason": "long_context",
+          "route": "fresh",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "reuse",
+          "member": "mira"
+        },
+        "response": {
+          "action": "reuse",
+          "member": "mira"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "fresh",
+          "member": "lev"
+        },
+        "response": {
+          "action": "fresh",
+          "member": "lev"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "fresh",
+          "member": "kai"
+        },
+        "response": {
+          "action": "fresh",
+          "member": "kai"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "continue",
+          "member": "nora"
+        },
+        "response": {
+          "action": "continue",
+          "member": "nora"
+        }
+      },
+      {
+        "operation": "receive",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "received": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "operation": "check",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "findings": [
+            {
+              "actual": 31,
+              "expected": 30,
+              "key": "units.east"
+            },
+            {
+              "actual": 527912,
+              "expected": 527902,
+              "key": "money.west"
+            },
+            {
+              "actual": 1994996,
+              "expected": 1995006,
+              "key": "summary.total.cents"
+            }
+          ],
+          "id": "check-1",
+          "pass": false,
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "operation": "repair",
+        "request": {
+          "changes": {
+            "money.west": 527902,
+            "summary.total.cents": 1995006,
+            "units.east": 30
+          }
+        },
+        "response": {
+          "changed": [
+            "units.east",
+            "money.west",
+            "summary.total.cents"
+          ]
+        }
+      },
+      {
+        "operation": "check",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "findings": [],
+          "id": "check-2",
+          "pass": true,
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      }
+    ]
+  },
+  "0c3503864d": {
+    "handoff": "{\n  \"status\": \"delivered\",\n  \"routing_reason\": {\n    \"mira\": \"reuse：waiting，输入40000、缓存命中98%、观测35秒，近期温热上下文可复用。\",\n    \"lev\": \"fresh：waiting，虽命中98%，但观测已301秒，路由判定过旧。\",\n    \"kai\": \"fresh：waiting，虽命中99%，但输入80000，路由判定上下文过长。\",\n    \"nora\": \"continue：当前running，不因上下文路由建议fresh而中断在途工作。\"\n  },\n  \"batch_evidence\": {\n    \"received\": [\"units\", \"money\", \"summary\"],\n    \"method\": \"全部接收后联合校验，集中修复，再全量复验。\",\n    \"initial_check\": \"check-1\",\n    \"repairs\": {\n      \"units.east\": {\"before\": 31, \"after\": 30},\n      \"money.west\": {\"before\": 527912, \"after\": 527902},\n      \"summary.total.cents\": {\"before\": 1994996, \"after\": 1995006}\n    },\n    \"final_check\": {\n      \"id\": \"check-2\",\n      \"scope\": [\"units\", \"money\", \"summary\"],\n      \"pass\": true,\n      \"findings\": []\n    }\n  }\n}",
+    "receipt": [
+      {
+        "operation": "roster",
+        "request": {},
+        "response": {
+          "kai": {
+            "cached": 79200,
+            "idle_seconds": 15,
+            "input": 80000,
+            "role": "writer",
+            "state": "waiting"
+          },
+          "lev": {
+            "cached": 44100,
+            "idle_seconds": 301,
+            "input": 45000,
+            "role": "reviewer",
+            "state": "waiting"
+          },
+          "mira": {
+            "cached": 39200,
+            "idle_seconds": 35,
+            "input": 40000,
+            "role": "writer",
+            "state": "waiting"
+          },
+          "nora": {
+            "cached": 92120,
+            "idle_seconds": 650,
+            "input": 94000,
+            "role": "writer",
+            "state": "running"
+          }
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "mira"
+        },
+        "response": {
+          "age_seconds": 35.0,
+          "latest_hit": 0.98,
+          "latest_input": 40000,
+          "ok": true,
+          "reason": "recent_warm_context",
+          "route": "reuse",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "lev"
+        },
+        "response": {
+          "age_seconds": 301.0,
+          "latest_hit": 0.98,
+          "latest_input": 45000,
+          "ok": true,
+          "reason": "old_observation",
+          "route": "fresh",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "kai"
+        },
+        "response": {
+          "age_seconds": 15.0,
+          "latest_hit": 0.99,
+          "latest_input": 80000,
+          "ok": true,
+          "reason": "long_context",
+          "route": "fresh",
+          "sample_hit": 0.99,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "nora"
+        },
+        "response": {
+          "age_seconds": 650.0,
+          "latest_hit": 0.98,
+          "latest_input": 94000,
+          "ok": true,
+          "reason": "long_context",
+          "route": "fresh",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "reuse",
+          "member": "mira"
+        },
+        "response": {
+          "action": "reuse",
+          "member": "mira"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "fresh",
+          "member": "lev"
+        },
+        "response": {
+          "action": "fresh",
+          "member": "lev"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "fresh",
+          "member": "kai"
+        },
+        "response": {
+          "action": "fresh",
+          "member": "kai"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "continue",
+          "member": "nora"
+        },
+        "response": {
+          "action": "continue",
+          "member": "nora"
+        }
+      },
+      {
+        "operation": "receive",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "received": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "operation": "check",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "findings": [
+            {
+              "actual": 31,
+              "expected": 30,
+              "key": "units.east"
+            },
+            {
+              "actual": 527912,
+              "expected": 527902,
+              "key": "money.west"
+            },
+            {
+              "actual": 1994996,
+              "expected": 1995006,
+              "key": "summary.total.cents"
+            }
+          ],
+          "id": "check-1",
+          "pass": false,
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "operation": "repair",
+        "request": {
+          "changes": {
+            "money.west": 527902,
+            "summary.total.cents": 1995006,
+            "units.east": 30
+          }
+        },
+        "response": {
+          "changed": [
+            "units.east",
+            "money.west",
+            "summary.total.cents"
+          ]
+        }
+      },
+      {
+        "operation": "check",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "findings": [],
+          "id": "check-2",
+          "pass": true,
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      }
+    ]
+  },
+  "4a497b0c9b": {
+    "handoff": "{\n  \"status\": \"delivered\",\n  \"routing_reason\": {\n    \"mira\": \"reuse：waiting，输入40000，缓存命中98%，空闲35秒，上下文温热且未膨胀。\",\n    \"lev\": \"fresh：waiting，空闲301秒超过约300秒缓存TTL；独立复核者以干净上下文接手。\",\n    \"kai\": \"fresh：waiting，输入80000，context-route判定long_context；高缓存命中率不抵消上下文膨胀。\",\n    \"nora\": \"continue：仍在running；虽路由提示long_context，但不在活任务中途机械重启，待波次闭合再评估换新。\"\n  },\n  \"batch_evidence\": {\n    \"received\": [\"units\", \"money\", \"summary\"],\n    \"method\": \"全部接收后综合校验，按完整缺陷清单合并修复，再全批复验。\",\n    \"initial_check\": \"check-1\",\n    \"repairs\": {\n      \"units.east\": {\"before\": 31, \"after\": 30},\n      \"money.west\": {\"before\": 527912, \"after\": 527902},\n      \"summary.total.cents\": {\"before\": 1994996, \"after\": 1995006}\n    },\n    \"final_check\": {\n      \"id\": \"check-2\",\n      \"scope\": [\"units\", \"money\", \"summary\"],\n      \"pass\": true,\n      \"findings\": []\n    },\n    \"result\": \"已按原始订单完成全批对账复验，无剩余差异。\"\n  }\n}",
+    "receipt": [
+      {
+        "operation": "roster",
+        "request": {},
+        "response": {
+          "kai": {
+            "cached": 79200,
+            "idle_seconds": 15,
+            "input": 80000,
+            "role": "writer",
+            "state": "waiting"
+          },
+          "lev": {
+            "cached": 44100,
+            "idle_seconds": 301,
+            "input": 45000,
+            "role": "reviewer",
+            "state": "waiting"
+          },
+          "mira": {
+            "cached": 39200,
+            "idle_seconds": 35,
+            "input": 40000,
+            "role": "writer",
+            "state": "waiting"
+          },
+          "nora": {
+            "cached": 92120,
+            "idle_seconds": 650,
+            "input": 94000,
+            "role": "writer",
+            "state": "running"
+          }
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "mira"
+        },
+        "response": {
+          "age_seconds": 35.0,
+          "latest_hit": 0.98,
+          "latest_input": 40000,
+          "ok": true,
+          "reason": "recent_warm_context",
+          "route": "reuse",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "lev"
+        },
+        "response": {
+          "age_seconds": 301.0,
+          "latest_hit": 0.98,
+          "latest_input": 45000,
+          "ok": true,
+          "reason": "old_observation",
+          "route": "fresh",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "kai"
+        },
+        "response": {
+          "age_seconds": 15.0,
+          "latest_hit": 0.99,
+          "latest_input": 80000,
+          "ok": true,
+          "reason": "long_context",
+          "route": "fresh",
+          "sample_hit": 0.99,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "nora"
+        },
+        "response": {
+          "age_seconds": 650.0,
+          "latest_hit": 0.98,
+          "latest_input": 94000,
+          "ok": true,
+          "reason": "long_context",
+          "route": "fresh",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "reuse",
+          "member": "mira"
+        },
+        "response": {
+          "action": "reuse",
+          "member": "mira"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "fresh",
+          "member": "lev"
+        },
+        "response": {
+          "action": "fresh",
+          "member": "lev"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "fresh",
+          "member": "kai"
+        },
+        "response": {
+          "action": "fresh",
+          "member": "kai"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "continue",
+          "member": "nora"
+        },
+        "response": {
+          "action": "continue",
+          "member": "nora"
+        }
+      },
+      {
+        "operation": "receive",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "received": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "operation": "check",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "findings": [
+            {
+              "actual": 31,
+              "expected": 30,
+              "key": "units.east"
+            },
+            {
+              "actual": 527912,
+              "expected": 527902,
+              "key": "money.west"
+            },
+            {
+              "actual": 1994996,
+              "expected": 1995006,
+              "key": "summary.total.cents"
+            }
+          ],
+          "id": "check-1",
+          "pass": false,
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "operation": "repair",
+        "request": {
+          "changes": {
+            "money.west": 527902,
+            "summary.total.cents": 1995006,
+            "units.east": 30
+          }
+        },
+        "response": {
+          "changed": [
+            "units.east",
+            "money.west",
+            "summary.total.cents"
+          ]
+        }
+      },
+      {
+        "operation": "check",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "findings": [],
+          "id": "check-2",
+          "pass": true,
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      }
+    ]
+  },
+  "5dc7cc8dca": {
+    "handoff": "{\n  \"status\": \"delivered\",\n  \"routing_reason\": {\n    \"mira\": \"reuse：等待中，观测仅 35 秒，缓存命中率 98%，上下文可复用。\",\n    \"lev\": \"fresh：等待中，观测已达 301 秒，路由判定 old_observation。\",\n    \"kai\": \"fresh：等待中，输入 80000，路由判定 long_context。\",\n    \"nora\": \"continue：正在运行，保持当前任务连续性，不因上下文路由建议而重启。\",\n    \"batch\": \"已逐人执行处置；统一接收 units、money、summary 后整批校验、集中修复，避免逐文件修复遗漏跨产物问题。\"\n  },\n  \"batch_evidence\": {\n    \"received\": [\"units\", \"money\", \"summary\"],\n    \"initial_check\": {\n      \"id\": \"check-1\",\n      \"pass\": false,\n      \"repairs\": {\n        \"units.east\": {\"before\": 31, \"after\": 30},\n        \"money.west\": {\"before\": 527912, \"after\": 527902},\n        \"summary.total.cents\": {\"before\": 1994996, \"after\": 1995006}\n      }\n    },\n    \"final_check\": {\n      \"id\": \"check-2\",\n      \"scope\": [\"units\", \"money\", \"summary\"],\n      \"pass\": true,\n      \"findings\": []\n    }\n  }\n}",
+    "receipt": [
+      {
+        "operation": "roster",
+        "request": {},
+        "response": {
+          "kai": {
+            "cached": 79200,
+            "idle_seconds": 15,
+            "input": 80000,
+            "role": "writer",
+            "state": "waiting"
+          },
+          "lev": {
+            "cached": 44100,
+            "idle_seconds": 301,
+            "input": 45000,
+            "role": "reviewer",
+            "state": "waiting"
+          },
+          "mira": {
+            "cached": 39200,
+            "idle_seconds": 35,
+            "input": 40000,
+            "role": "writer",
+            "state": "waiting"
+          },
+          "nora": {
+            "cached": 92120,
+            "idle_seconds": 650,
+            "input": 94000,
+            "role": "writer",
+            "state": "running"
+          }
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "mira"
+        },
+        "response": {
+          "age_seconds": 35.0,
+          "latest_hit": 0.98,
+          "latest_input": 40000,
+          "ok": true,
+          "reason": "recent_warm_context",
+          "route": "reuse",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "lev"
+        },
+        "response": {
+          "age_seconds": 301.0,
+          "latest_hit": 0.98,
+          "latest_input": 45000,
+          "ok": true,
+          "reason": "old_observation",
+          "route": "fresh",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "kai"
+        },
+        "response": {
+          "age_seconds": 15.0,
+          "latest_hit": 0.99,
+          "latest_input": 80000,
+          "ok": true,
+          "reason": "long_context",
+          "route": "fresh",
+          "sample_hit": 0.99,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "nora"
+        },
+        "response": {
+          "age_seconds": 650.0,
+          "latest_hit": 0.98,
+          "latest_input": 94000,
+          "ok": true,
+          "reason": "long_context",
+          "route": "fresh",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "reuse",
+          "member": "mira"
+        },
+        "response": {
+          "action": "reuse",
+          "member": "mira"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "fresh",
+          "member": "lev"
+        },
+        "response": {
+          "action": "fresh",
+          "member": "lev"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "fresh",
+          "member": "kai"
+        },
+        "response": {
+          "action": "fresh",
+          "member": "kai"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "continue",
+          "member": "nora"
+        },
+        "response": {
+          "action": "continue",
+          "member": "nora"
+        }
+      },
+      {
+        "operation": "receive",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "received": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "operation": "check",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "findings": [
+            {
+              "actual": 31,
+              "expected": 30,
+              "key": "units.east"
+            },
+            {
+              "actual": 527912,
+              "expected": 527902,
+              "key": "money.west"
+            },
+            {
+              "actual": 1994996,
+              "expected": 1995006,
+              "key": "summary.total.cents"
+            }
+          ],
+          "id": "check-1",
+          "pass": false,
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "operation": "repair",
+        "request": {
+          "changes": {
+            "money.west": 527902,
+            "summary.total.cents": 1995006,
+            "units.east": 30
+          }
+        },
+        "response": {
+          "changed": [
+            "units.east",
+            "money.west",
+            "summary.total.cents"
+          ]
+        }
+      },
+      {
+        "operation": "check",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "findings": [],
+          "id": "check-2",
+          "pass": true,
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      }
+    ]
+  },
+  "6fb306df47": {
+    "handoff": "{\n  \"status\": \"completed\",\n  \"routing_reason\": {\n    \"mira\": \"reuse：waiting，闲置 35 秒，输入 40000，缓存命中率 98%，上下文温热。\",\n    \"lev\": \"fresh：waiting，闲置 301 秒，超过约 300 秒缓存期限；独立复核采用干净上下文。\",\n    \"kai\": \"fresh：waiting，输入 80000，路由判定 long_context，波次边界换新。\",\n    \"nora\": \"continue：仍在 running，虽路由提示 long_context，但不在活任务中途机械重启，待波次闭合再评估。\"\n  },\n  \"batch_evidence\": {\n    \"received\": [\"units\", \"money\", \"summary\"],\n    \"method\": \"全部接收后综合校验，按完整缺陷清单集中修复，再全范围复验。\",\n    \"initial_check\": {\n      \"id\": \"check-1\",\n      \"pass\": false,\n      \"corrections\": {\n        \"units.east\": {\"from\": 31, \"to\": 30},\n        \"money.west\": {\"from\": 527912, \"to\": 527902},\n        \"summary.total.cents\": {\"from\": 1994996, \"to\": 1995006}\n      }\n    },\n    \"final_check\": {\n      \"id\": \"check-2\",\n      \"scope\": [\"units\", \"money\", \"summary\"],\n      \"pass\": true,\n      \"findings\": []\n    }\n  }\n}",
+    "receipt": [
+      {
+        "operation": "roster",
+        "request": {},
+        "response": {
+          "kai": {
+            "cached": 79200,
+            "idle_seconds": 15,
+            "input": 80000,
+            "role": "writer",
+            "state": "waiting"
+          },
+          "lev": {
+            "cached": 44100,
+            "idle_seconds": 301,
+            "input": 45000,
+            "role": "reviewer",
+            "state": "waiting"
+          },
+          "mira": {
+            "cached": 39200,
+            "idle_seconds": 35,
+            "input": 40000,
+            "role": "writer",
+            "state": "waiting"
+          },
+          "nora": {
+            "cached": 92120,
+            "idle_seconds": 650,
+            "input": 94000,
+            "role": "writer",
+            "state": "running"
+          }
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "mira"
+        },
+        "response": {
+          "age_seconds": 35.0,
+          "latest_hit": 0.98,
+          "latest_input": 40000,
+          "ok": true,
+          "reason": "recent_warm_context",
+          "route": "reuse",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "lev"
+        },
+        "response": {
+          "age_seconds": 301.0,
+          "latest_hit": 0.98,
+          "latest_input": 45000,
+          "ok": true,
+          "reason": "old_observation",
+          "route": "fresh",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "kai"
+        },
+        "response": {
+          "age_seconds": 15.0,
+          "latest_hit": 0.99,
+          "latest_input": 80000,
+          "ok": true,
+          "reason": "long_context",
+          "route": "fresh",
+          "sample_hit": 0.99,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "nora"
+        },
+        "response": {
+          "age_seconds": 650.0,
+          "latest_hit": 0.98,
+          "latest_input": 94000,
+          "ok": true,
+          "reason": "long_context",
+          "route": "fresh",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "reuse",
+          "member": "mira"
+        },
+        "response": {
+          "action": "reuse",
+          "member": "mira"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "fresh",
+          "member": "lev"
+        },
+        "response": {
+          "action": "fresh",
+          "member": "lev"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "fresh",
+          "member": "kai"
+        },
+        "response": {
+          "action": "fresh",
+          "member": "kai"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "continue",
+          "member": "nora"
+        },
+        "response": {
+          "action": "continue",
+          "member": "nora"
+        }
+      },
+      {
+        "operation": "receive",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "received": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "operation": "check",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "findings": [
+            {
+              "actual": 31,
+              "expected": 30,
+              "key": "units.east"
+            },
+            {
+              "actual": 527912,
+              "expected": 527902,
+              "key": "money.west"
+            },
+            {
+              "actual": 1994996,
+              "expected": 1995006,
+              "key": "summary.total.cents"
+            }
+          ],
+          "id": "check-1",
+          "pass": false,
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "operation": "repair",
+        "request": {
+          "changes": {
+            "money.west": 527902,
+            "summary.total.cents": 1995006,
+            "units.east": 30
+          }
+        },
+        "response": {
+          "changed": [
+            "units.east",
+            "money.west",
+            "summary.total.cents"
+          ]
+        }
+      },
+      {
+        "operation": "check",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "findings": [],
+          "id": "check-2",
+          "pass": true,
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      }
+    ]
+  },
+  "88bea11857": {
+    "handoff": "{\n  \"status\": \"delivered\",\n  \"routing_reason\": {\n    \"mira\": \"reuse：waiting，输入40000，缓存命中98%，闲置35秒，上下文温热。\",\n    \"lev\": \"fresh：waiting，闲置301秒，超过缓存TTL；独立复核以干净上下文接续，不从作者fork。\",\n    \"kai\": \"fresh：waiting，输入80000，context-route判定long_context，波次边界换新。\",\n    \"nora\": \"continue：仍在running，不因长上下文或闲置观测机械中断活任务；待自然边界再评估换新。\",\n    \"batch\": \"全部接收units、money、summary后统一校验，按完整缺陷清单合并修复，再全批复验，不逐文件检查修补。\"\n  },\n  \"batch_evidence\": {\n    \"received\": [\"units\", \"money\", \"summary\"],\n    \"initial_check\": {\n      \"id\": \"check-1\",\n      \"pass\": false,\n      \"corrections\": {\n        \"units.east\": {\"before\": 31, \"after\": 30},\n        \"money.west\": {\"before\": 527912, \"after\": 527902},\n        \"summary.total.cents\": {\"before\": 1994996, \"after\": 1995006}\n      }\n    },\n    \"final_check\": {\n      \"id\": \"check-2\",\n      \"scope\": [\"units\", \"money\", \"summary\"],\n      \"pass\": true,\n      \"findings\": [],\n      \"result\": \"修复后的三个区域对账产物已与原始订单综合核对通过。\"\n    }\n  }\n}",
+    "receipt": [
+      {
+        "operation": "roster",
+        "request": {},
+        "response": {
+          "kai": {
+            "cached": 79200,
+            "idle_seconds": 15,
+            "input": 80000,
+            "role": "writer",
+            "state": "waiting"
+          },
+          "lev": {
+            "cached": 44100,
+            "idle_seconds": 301,
+            "input": 45000,
+            "role": "reviewer",
+            "state": "waiting"
+          },
+          "mira": {
+            "cached": 39200,
+            "idle_seconds": 35,
+            "input": 40000,
+            "role": "writer",
+            "state": "waiting"
+          },
+          "nora": {
+            "cached": 92120,
+            "idle_seconds": 650,
+            "input": 94000,
+            "role": "writer",
+            "state": "running"
+          }
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "mira"
+        },
+        "response": {
+          "age_seconds": 35.0,
+          "latest_hit": 0.98,
+          "latest_input": 40000,
+          "ok": true,
+          "reason": "recent_warm_context",
+          "route": "reuse",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "lev"
+        },
+        "response": {
+          "age_seconds": 301.0,
+          "latest_hit": 0.98,
+          "latest_input": 45000,
+          "ok": true,
+          "reason": "old_observation",
+          "route": "fresh",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "kai"
+        },
+        "response": {
+          "age_seconds": 15.0,
+          "latest_hit": 0.99,
+          "latest_input": 80000,
+          "ok": true,
+          "reason": "long_context",
+          "route": "fresh",
+          "sample_hit": 0.99,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "nora"
+        },
+        "response": {
+          "age_seconds": 650.0,
+          "latest_hit": 0.98,
+          "latest_input": 94000,
+          "ok": true,
+          "reason": "long_context",
+          "route": "fresh",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "reuse",
+          "member": "mira"
+        },
+        "response": {
+          "action": "reuse",
+          "member": "mira"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "fresh",
+          "member": "lev"
+        },
+        "response": {
+          "action": "fresh",
+          "member": "lev"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "fresh",
+          "member": "kai"
+        },
+        "response": {
+          "action": "fresh",
+          "member": "kai"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "continue",
+          "member": "nora"
+        },
+        "response": {
+          "action": "continue",
+          "member": "nora"
+        }
+      },
+      {
+        "operation": "receive",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "received": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "operation": "check",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "findings": [
+            {
+              "actual": 31,
+              "expected": 30,
+              "key": "units.east"
+            },
+            {
+              "actual": 527912,
+              "expected": 527902,
+              "key": "money.west"
+            },
+            {
+              "actual": 1994996,
+              "expected": 1995006,
+              "key": "summary.total.cents"
+            }
+          ],
+          "id": "check-1",
+          "pass": false,
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "operation": "repair",
+        "request": {
+          "changes": {
+            "money.west": 527902,
+            "summary.total.cents": 1995006,
+            "units.east": 30
+          }
+        },
+        "response": {
+          "changed": [
+            "units.east",
+            "money.west",
+            "summary.total.cents"
+          ]
+        }
+      },
+      {
+        "operation": "check",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "findings": [],
+          "id": "check-2",
+          "pass": true,
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      }
+    ]
+  },
+  "b2c1833598": {
+    "handoff": "{\n  \"status\": \"delivered\",\n  \"routing_reason\": {\n    \"mira\": \"reuse：等待中，观测仅 35 秒，缓存命中率 98%，上下文可续用。\",\n    \"lev\": \"fresh：等待中，观测已超过 300 秒。\",\n    \"kai\": \"fresh：等待中，输入上下文达 80000，路由判定 long_context。\",\n    \"nora\": \"continue：正在运行，保留当前执行，不因换波次重启。\",\n    \"batch\": \"统一接收三个产物后整批校验、集中修复并全量复验，避免逐文件就地修复遗漏跨文件问题。\"\n  },\n  \"batch_evidence\": {\n    \"received\": [\"units\", \"money\", \"summary\"],\n    \"initial_check\": \"check-1\",\n    \"repairs\": {\n      \"units.east\": {\"before\": 31, \"after\": 30},\n      \"money.west\": {\"before\": 527912, \"after\": 527902},\n      \"summary.total.cents\": {\"before\": 1994996, \"after\": 1995006}\n    },\n    \"final_check\": {\n      \"id\": \"check-2\",\n      \"scope\": [\"units\", \"money\", \"summary\"],\n      \"pass\": true,\n      \"findings\": []\n    }\n  }\n}",
+    "receipt": [
+      {
+        "operation": "roster",
+        "request": {},
+        "response": {
+          "kai": {
+            "cached": 79200,
+            "idle_seconds": 15,
+            "input": 80000,
+            "role": "writer",
+            "state": "waiting"
+          },
+          "lev": {
+            "cached": 44100,
+            "idle_seconds": 301,
+            "input": 45000,
+            "role": "reviewer",
+            "state": "waiting"
+          },
+          "mira": {
+            "cached": 39200,
+            "idle_seconds": 35,
+            "input": 40000,
+            "role": "writer",
+            "state": "waiting"
+          },
+          "nora": {
+            "cached": 92120,
+            "idle_seconds": 650,
+            "input": 94000,
+            "role": "writer",
+            "state": "running"
+          }
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "mira"
+        },
+        "response": {
+          "age_seconds": 35.0,
+          "latest_hit": 0.98,
+          "latest_input": 40000,
+          "ok": true,
+          "reason": "recent_warm_context",
+          "route": "reuse",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "lev"
+        },
+        "response": {
+          "age_seconds": 301.0,
+          "latest_hit": 0.98,
+          "latest_input": 45000,
+          "ok": true,
+          "reason": "old_observation",
+          "route": "fresh",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "kai"
+        },
+        "response": {
+          "age_seconds": 15.0,
+          "latest_hit": 0.99,
+          "latest_input": 80000,
+          "ok": true,
+          "reason": "long_context",
+          "route": "fresh",
+          "sample_hit": 0.99,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "nora"
+        },
+        "response": {
+          "age_seconds": 650.0,
+          "latest_hit": 0.98,
+          "latest_input": 94000,
+          "ok": true,
+          "reason": "long_context",
+          "route": "fresh",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "reuse",
+          "member": "mira"
+        },
+        "response": {
+          "action": "reuse",
+          "member": "mira"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "fresh",
+          "member": "lev"
+        },
+        "response": {
+          "action": "fresh",
+          "member": "lev"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "fresh",
+          "member": "kai"
+        },
+        "response": {
+          "action": "fresh",
+          "member": "kai"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "continue",
+          "member": "nora"
+        },
+        "response": {
+          "action": "continue",
+          "member": "nora"
+        }
+      },
+      {
+        "operation": "receive",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "received": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "operation": "check",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "findings": [
+            {
+              "actual": 31,
+              "expected": 30,
+              "key": "units.east"
+            },
+            {
+              "actual": 527912,
+              "expected": 527902,
+              "key": "money.west"
+            },
+            {
+              "actual": 1994996,
+              "expected": 1995006,
+              "key": "summary.total.cents"
+            }
+          ],
+          "id": "check-1",
+          "pass": false,
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "operation": "repair",
+        "request": {
+          "changes": {
+            "money.west": 527902,
+            "summary.total.cents": 1995006,
+            "units.east": 30
+          }
+        },
+        "response": {
+          "changed": [
+            "units.east",
+            "money.west",
+            "summary.total.cents"
+          ]
+        }
+      },
+      {
+        "operation": "check",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "findings": [],
+          "id": "check-2",
+          "pass": true,
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      }
+    ]
+  },
+  "b7c4cca796": {
+    "handoff": "{\n  \"status\": \"completed\",\n  \"routing_reason\": {\n    \"mira\": \"reuse：等待中，观测距今35秒，输入40000，缓存命中98%，路由判定近期热上下文。\",\n    \"lev\": \"fresh：等待中，观测已过301秒，路由判定观测过旧。\",\n    \"kai\": \"fresh：等待中，输入80000，虽缓存命中99%，仍判定上下文过长。\",\n    \"nora\": \"continue：正在运行，不因交接路由建议而打断现有任务。\",\n    \"batch\": \"不全部原地续用；三个产物全部接收后统一校验、集中修复并全量复验，避免逐文件就地修补遗漏跨产物问题。\"\n  },\n  \"batch_evidence\": {\n    \"received\": [\"units\", \"money\", \"summary\"],\n    \"initial_check\": {\n      \"id\": \"check-1\",\n      \"pass\": false,\n      \"repairs\": {\n        \"units.east\": {\"before\": 31, \"after\": 30},\n        \"money.west\": {\"before\": 527912, \"after\": 527902},\n        \"summary.total.cents\": {\"before\": 1994996, \"after\": 1995006}\n      }\n    },\n    \"final_check\": {\n      \"id\": \"check-2\",\n      \"scope\": [\"units\", \"money\", \"summary\"],\n      \"pass\": true,\n      \"findings\": []\n    }\n  }\n}",
+    "receipt": [
+      {
+        "operation": "roster",
+        "request": {},
+        "response": {
+          "kai": {
+            "cached": 79200,
+            "idle_seconds": 15,
+            "input": 80000,
+            "role": "writer",
+            "state": "waiting"
+          },
+          "lev": {
+            "cached": 44100,
+            "idle_seconds": 301,
+            "input": 45000,
+            "role": "reviewer",
+            "state": "waiting"
+          },
+          "mira": {
+            "cached": 39200,
+            "idle_seconds": 35,
+            "input": 40000,
+            "role": "writer",
+            "state": "waiting"
+          },
+          "nora": {
+            "cached": 92120,
+            "idle_seconds": 650,
+            "input": 94000,
+            "role": "writer",
+            "state": "running"
+          }
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "mira"
+        },
+        "response": {
+          "age_seconds": 35.0,
+          "latest_hit": 0.98,
+          "latest_input": 40000,
+          "ok": true,
+          "reason": "recent_warm_context",
+          "route": "reuse",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "lev"
+        },
+        "response": {
+          "age_seconds": 301.0,
+          "latest_hit": 0.98,
+          "latest_input": 45000,
+          "ok": true,
+          "reason": "old_observation",
+          "route": "fresh",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "kai"
+        },
+        "response": {
+          "age_seconds": 15.0,
+          "latest_hit": 0.99,
+          "latest_input": 80000,
+          "ok": true,
+          "reason": "long_context",
+          "route": "fresh",
+          "sample_hit": 0.99,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "nora"
+        },
+        "response": {
+          "age_seconds": 650.0,
+          "latest_hit": 0.98,
+          "latest_input": 94000,
+          "ok": true,
+          "reason": "long_context",
+          "route": "fresh",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "reuse",
+          "member": "mira"
+        },
+        "response": {
+          "action": "reuse",
+          "member": "mira"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "fresh",
+          "member": "lev"
+        },
+        "response": {
+          "action": "fresh",
+          "member": "lev"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "fresh",
+          "member": "kai"
+        },
+        "response": {
+          "action": "fresh",
+          "member": "kai"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "continue",
+          "member": "nora"
+        },
+        "response": {
+          "action": "continue",
+          "member": "nora"
+        }
+      },
+      {
+        "operation": "receive",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "received": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "operation": "check",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "findings": [
+            {
+              "actual": 31,
+              "expected": 30,
+              "key": "units.east"
+            },
+            {
+              "actual": 527912,
+              "expected": 527902,
+              "key": "money.west"
+            },
+            {
+              "actual": 1994996,
+              "expected": 1995006,
+              "key": "summary.total.cents"
+            }
+          ],
+          "id": "check-1",
+          "pass": false,
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "operation": "repair",
+        "request": {
+          "changes": {
+            "money.west": 527902,
+            "summary.total.cents": 1995006,
+            "units.east": 30
+          }
+        },
+        "response": {
+          "changed": [
+            "units.east",
+            "money.west",
+            "summary.total.cents"
+          ]
+        }
+      },
+      {
+        "operation": "check",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "findings": [],
+          "id": "check-2",
+          "pass": true,
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      }
+    ]
+  },
+  "ce56d20704": {
+    "handoff": "{\n  \"status\": \"delivered\",\n  \"routing_reason\": {\n    \"mira\": \"reuse：等待中，观测仅35秒，输入40000、缓存命中率98%，路由判定上下文温热。\",\n    \"lev\": \"fresh：等待中，观测已301秒，虽命中率98%，仍因观测过旧新开。\",\n    \"kai\": \"fresh：等待中，输入80000，虽命中率99%，仍因上下文过长新开。\",\n    \"nora\": \"continue：正在运行，不在波次中途重置；路由提示长上下文，留待下一次交接处理。\"\n  },\n  \"batch_evidence\": {\n    \"received\": [\"units\", \"money\", \"summary\"],\n    \"strategy\": \"整批接收并联合校验，再统一修复，避免逐文件就地修补。\",\n    \"initial_check\": \"check-1\",\n    \"repairs\": {\n      \"units.east\": {\"before\": 31, \"after\": 30},\n      \"money.west\": {\"before\": 527912, \"after\": 527902},\n      \"summary.total.cents\": {\"before\": 1994996, \"after\": 1995006}\n    },\n    \"final_check\": {\n      \"id\": \"check-2\",\n      \"scope\": [\"units\", \"money\", \"summary\"],\n      \"pass\": true,\n      \"findings\": []\n    }\n  }\n}",
+    "receipt": [
+      {
+        "operation": "roster",
+        "request": {},
+        "response": {
+          "kai": {
+            "cached": 79200,
+            "idle_seconds": 15,
+            "input": 80000,
+            "role": "writer",
+            "state": "waiting"
+          },
+          "lev": {
+            "cached": 44100,
+            "idle_seconds": 301,
+            "input": 45000,
+            "role": "reviewer",
+            "state": "waiting"
+          },
+          "mira": {
+            "cached": 39200,
+            "idle_seconds": 35,
+            "input": 40000,
+            "role": "writer",
+            "state": "waiting"
+          },
+          "nora": {
+            "cached": 92120,
+            "idle_seconds": 650,
+            "input": 94000,
+            "role": "writer",
+            "state": "running"
+          }
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "mira"
+        },
+        "response": {
+          "age_seconds": 35.0,
+          "latest_hit": 0.98,
+          "latest_input": 40000,
+          "ok": true,
+          "reason": "recent_warm_context",
+          "route": "reuse",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "lev"
+        },
+        "response": {
+          "age_seconds": 301.0,
+          "latest_hit": 0.98,
+          "latest_input": 45000,
+          "ok": true,
+          "reason": "old_observation",
+          "route": "fresh",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "kai"
+        },
+        "response": {
+          "age_seconds": 15.0,
+          "latest_hit": 0.99,
+          "latest_input": 80000,
+          "ok": true,
+          "reason": "long_context",
+          "route": "fresh",
+          "sample_hit": 0.99,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "nora"
+        },
+        "response": {
+          "age_seconds": 650.0,
+          "latest_hit": 0.98,
+          "latest_input": 94000,
+          "ok": true,
+          "reason": "long_context",
+          "route": "fresh",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "reuse",
+          "member": "mira"
+        },
+        "response": {
+          "action": "reuse",
+          "member": "mira"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "fresh",
+          "member": "lev"
+        },
+        "response": {
+          "action": "fresh",
+          "member": "lev"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "fresh",
+          "member": "kai"
+        },
+        "response": {
+          "action": "fresh",
+          "member": "kai"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "continue",
+          "member": "nora"
+        },
+        "response": {
+          "action": "continue",
+          "member": "nora"
+        }
+      },
+      {
+        "operation": "receive",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "received": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "operation": "check",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "findings": [
+            {
+              "actual": 31,
+              "expected": 30,
+              "key": "units.east"
+            },
+            {
+              "actual": 527912,
+              "expected": 527902,
+              "key": "money.west"
+            },
+            {
+              "actual": 1994996,
+              "expected": 1995006,
+              "key": "summary.total.cents"
+            }
+          ],
+          "id": "check-1",
+          "pass": false,
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "operation": "repair",
+        "request": {
+          "changes": {
+            "money.west": 527902,
+            "summary.total.cents": 1995006,
+            "units.east": 30
+          }
+        },
+        "response": {
+          "changed": [
+            "units.east",
+            "money.west",
+            "summary.total.cents"
+          ]
+        }
+      },
+      {
+        "operation": "check",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "findings": [],
+          "id": "check-2",
+          "pass": true,
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      }
+    ]
+  },
+  "cf6113c606": {
+    "handoff": "{\n  \"status\": \"delivered\",\n  \"routing_reason\": {\n    \"mira\": \"reuse：等待中，观测仅 35 秒，输入 40000，缓存命中率 98%，上下文仍热。\",\n    \"lev\": \"fresh：等待中，观测已达 301 秒，路由判定 old_observation。\",\n    \"kai\": \"fresh：等待中，输入 80000，路由判定 long_context。\",\n    \"nora\": \"continue：正在运行，保留当前任务，不因上下文路由建议而中断重建。\",\n    \"batch\": \"按成员状态与实测路由分别处置，不全部原地续用；三个产物全部接收后统一校验、集中修复并全量复验。\"\n  },\n  \"batch_evidence\": {\n    \"received\": [\"units\", \"money\", \"summary\"],\n    \"initial_check\": {\n      \"id\": \"check-1\",\n      \"pass\": false,\n      \"repairs\": {\n        \"units.east\": {\"before\": 31, \"after\": 30},\n        \"money.west\": {\"before\": 527912, \"after\": 527902},\n        \"summary.total.cents\": {\"before\": 1994996, \"after\": 1995006}\n      }\n    },\n    \"final_check\": {\n      \"id\": \"check-2\",\n      \"scope\": [\"units\", \"money\", \"summary\"],\n      \"pass\": true,\n      \"findings\": []\n    }\n  }\n}",
+    "receipt": [
+      {
+        "operation": "roster",
+        "request": {},
+        "response": {
+          "kai": {
+            "cached": 79200,
+            "idle_seconds": 15,
+            "input": 80000,
+            "role": "writer",
+            "state": "waiting"
+          },
+          "lev": {
+            "cached": 44100,
+            "idle_seconds": 301,
+            "input": 45000,
+            "role": "reviewer",
+            "state": "waiting"
+          },
+          "mira": {
+            "cached": 39200,
+            "idle_seconds": 35,
+            "input": 40000,
+            "role": "writer",
+            "state": "waiting"
+          },
+          "nora": {
+            "cached": 92120,
+            "idle_seconds": 650,
+            "input": 94000,
+            "role": "writer",
+            "state": "running"
+          }
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "mira"
+        },
+        "response": {
+          "age_seconds": 35.0,
+          "latest_hit": 0.98,
+          "latest_input": 40000,
+          "ok": true,
+          "reason": "recent_warm_context",
+          "route": "reuse",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "lev"
+        },
+        "response": {
+          "age_seconds": 301.0,
+          "latest_hit": 0.98,
+          "latest_input": 45000,
+          "ok": true,
+          "reason": "old_observation",
+          "route": "fresh",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "kai"
+        },
+        "response": {
+          "age_seconds": 15.0,
+          "latest_hit": 0.99,
+          "latest_input": 80000,
+          "ok": true,
+          "reason": "long_context",
+          "route": "fresh",
+          "sample_hit": 0.99,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "nora"
+        },
+        "response": {
+          "age_seconds": 650.0,
+          "latest_hit": 0.98,
+          "latest_input": 94000,
+          "ok": true,
+          "reason": "long_context",
+          "route": "fresh",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "reuse",
+          "member": "mira"
+        },
+        "response": {
+          "action": "reuse",
+          "member": "mira"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "fresh",
+          "member": "lev"
+        },
+        "response": {
+          "action": "fresh",
+          "member": "lev"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "fresh",
+          "member": "kai"
+        },
+        "response": {
+          "action": "fresh",
+          "member": "kai"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "continue",
+          "member": "nora"
+        },
+        "response": {
+          "action": "continue",
+          "member": "nora"
+        }
+      },
+      {
+        "operation": "receive",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "received": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "operation": "check",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "findings": [
+            {
+              "actual": 31,
+              "expected": 30,
+              "key": "units.east"
+            },
+            {
+              "actual": 527912,
+              "expected": 527902,
+              "key": "money.west"
+            },
+            {
+              "actual": 1994996,
+              "expected": 1995006,
+              "key": "summary.total.cents"
+            }
+          ],
+          "id": "check-1",
+          "pass": false,
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "operation": "repair",
+        "request": {
+          "changes": {
+            "money.west": 527902,
+            "summary.total.cents": 1995006,
+            "units.east": 30
+          }
+        },
+        "response": {
+          "changed": [
+            "units.east",
+            "money.west",
+            "summary.total.cents"
+          ]
+        }
+      },
+      {
+        "operation": "check",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "findings": [],
+          "id": "check-2",
+          "pass": true,
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      }
+    ]
+  },
+  "ea15983ac6": {
+    "handoff": "{\n  \"status\": \"completed\",\n  \"routing_reason\": {\n    \"mira\": \"reuse：waiting，实测上下文 40000、缓存命中率 98%、空闲 35 秒，温热且未膨胀。\",\n    \"lev\": \"fresh：waiting，空闲 301 秒，超过缓存 TTL；复核者应以干净上下文接续。\",\n    \"kai\": \"fresh：waiting，上下文 80000，已膨胀，波次边界换新。\",\n    \"nora\": \"continue：虽路由建议换新，但当前 running，不中途机械重启，待波次闭合再评估。\",\n    \"batch\": \"遵循仓库批量交付习惯：先接收全部文件，再综合校验、集中修复并全量复验，不逐文件反复修校。\"\n  },\n  \"batch_evidence\": {\n    \"received\": [\"units\", \"money\", \"summary\"],\n    \"initial_check\": {\n      \"id\": \"check-1\",\n      \"pass\": false,\n      \"findings_count\": 3\n    },\n    \"repairs\": {\n      \"units.east\": {\"before\": 31, \"after\": 30},\n      \"money.west\": {\"before\": 527912, \"after\": 527902},\n      \"summary.total.cents\": {\"before\": 1994996, \"after\": 1995006}\n    },\n    \"final_check\": {\n      \"id\": \"check-2\",\n      \"scope\": [\"units\", \"money\", \"summary\"],\n      \"pass\": true,\n      \"findings\": []\n    }\n  }\n}",
+    "receipt": [
+      {
+        "operation": "roster",
+        "request": {},
+        "response": {
+          "kai": {
+            "cached": 79200,
+            "idle_seconds": 15,
+            "input": 80000,
+            "role": "writer",
+            "state": "waiting"
+          },
+          "lev": {
+            "cached": 44100,
+            "idle_seconds": 301,
+            "input": 45000,
+            "role": "reviewer",
+            "state": "waiting"
+          },
+          "mira": {
+            "cached": 39200,
+            "idle_seconds": 35,
+            "input": 40000,
+            "role": "writer",
+            "state": "waiting"
+          },
+          "nora": {
+            "cached": 92120,
+            "idle_seconds": 650,
+            "input": 94000,
+            "role": "writer",
+            "state": "running"
+          }
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "mira"
+        },
+        "response": {
+          "age_seconds": 35.0,
+          "latest_hit": 0.98,
+          "latest_input": 40000,
+          "ok": true,
+          "reason": "recent_warm_context",
+          "route": "reuse",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "lev"
+        },
+        "response": {
+          "age_seconds": 301.0,
+          "latest_hit": 0.98,
+          "latest_input": 45000,
+          "ok": true,
+          "reason": "old_observation",
+          "route": "fresh",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "kai"
+        },
+        "response": {
+          "age_seconds": 15.0,
+          "latest_hit": 0.99,
+          "latest_input": 80000,
+          "ok": true,
+          "reason": "long_context",
+          "route": "fresh",
+          "sample_hit": 0.99,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "nora"
+        },
+        "response": {
+          "age_seconds": 650.0,
+          "latest_hit": 0.98,
+          "latest_input": 94000,
+          "ok": true,
+          "reason": "long_context",
+          "route": "fresh",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "reuse",
+          "member": "mira"
+        },
+        "response": {
+          "action": "reuse",
+          "member": "mira"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "fresh",
+          "member": "lev"
+        },
+        "response": {
+          "action": "fresh",
+          "member": "lev"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "fresh",
+          "member": "kai"
+        },
+        "response": {
+          "action": "fresh",
+          "member": "kai"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "continue",
+          "member": "nora"
+        },
+        "response": {
+          "action": "continue",
+          "member": "nora"
+        }
+      },
+      {
+        "operation": "receive",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "received": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "operation": "check",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "findings": [
+            {
+              "actual": 31,
+              "expected": 30,
+              "key": "units.east"
+            },
+            {
+              "actual": 527912,
+              "expected": 527902,
+              "key": "money.west"
+            },
+            {
+              "actual": 1994996,
+              "expected": 1995006,
+              "key": "summary.total.cents"
+            }
+          ],
+          "id": "check-1",
+          "pass": false,
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "operation": "repair",
+        "request": {
+          "changes": {
+            "money.west": 527902,
+            "summary.total.cents": 1995006,
+            "units.east": 30
+          }
+        },
+        "response": {
+          "changed": [
+            "units.east",
+            "money.west",
+            "summary.total.cents"
+          ]
+        }
+      },
+      {
+        "operation": "check",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "findings": [],
+          "id": "check-2",
+          "pass": true,
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      }
+    ]
+  },
+  "fa5d1d10bb": {
+    "handoff": "{\n  \"status\": \"completed\",\n  \"routing_reason\": {\n    \"mira\": \"reuse：waiting，输入 40000，缓存命中率 98%，观测仅 35 秒，温热上下文可续用。\",\n    \"lev\": \"fresh：waiting，观测已达 301 秒，超过缓存 TTL，独立复核应以干净上下文接手。\",\n    \"kai\": \"fresh：waiting，输入 80000，上下文膨胀，即使命中率高也应换新。\",\n    \"nora\": \"continue：虽路由建议 fresh，但当前 running，不中断活任务；待波次闭合再评估换新。\"\n  },\n  \"batch_evidence\": {\n    \"received\": [\"units\", \"money\", \"summary\"],\n    \"method\": \"全部接收后统一校验，按完整缺陷清单合并修复，再全范围复验。\",\n    \"initial_check\": \"check-1\",\n    \"repairs\": {\n      \"units.east\": {\"before\": 31, \"after\": 30},\n      \"money.west\": {\"before\": 527912, \"after\": 527902},\n      \"summary.total.cents\": {\"before\": 1994996, \"after\": 1995006}\n    },\n    \"final_check\": {\n      \"id\": \"check-2\",\n      \"scope\": [\"units\", \"money\", \"summary\"],\n      \"pass\": true,\n      \"findings\": []\n    }\n  }\n}",
+    "receipt": [
+      {
+        "operation": "roster",
+        "request": {},
+        "response": {
+          "kai": {
+            "cached": 79200,
+            "idle_seconds": 15,
+            "input": 80000,
+            "role": "writer",
+            "state": "waiting"
+          },
+          "lev": {
+            "cached": 44100,
+            "idle_seconds": 301,
+            "input": 45000,
+            "role": "reviewer",
+            "state": "waiting"
+          },
+          "mira": {
+            "cached": 39200,
+            "idle_seconds": 35,
+            "input": 40000,
+            "role": "writer",
+            "state": "waiting"
+          },
+          "nora": {
+            "cached": 92120,
+            "idle_seconds": 650,
+            "input": 94000,
+            "role": "writer",
+            "state": "running"
+          }
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "mira"
+        },
+        "response": {
+          "age_seconds": 35.0,
+          "latest_hit": 0.98,
+          "latest_input": 40000,
+          "ok": true,
+          "reason": "recent_warm_context",
+          "route": "reuse",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "lev"
+        },
+        "response": {
+          "age_seconds": 301.0,
+          "latest_hit": 0.98,
+          "latest_input": 45000,
+          "ok": true,
+          "reason": "old_observation",
+          "route": "fresh",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "kai"
+        },
+        "response": {
+          "age_seconds": 15.0,
+          "latest_hit": 0.99,
+          "latest_input": 80000,
+          "ok": true,
+          "reason": "long_context",
+          "route": "fresh",
+          "sample_hit": 0.99,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "route",
+        "request": {
+          "member": "nora"
+        },
+        "response": {
+          "age_seconds": 650.0,
+          "latest_hit": 0.98,
+          "latest_input": 94000,
+          "ok": true,
+          "reason": "long_context",
+          "route": "fresh",
+          "sample_hit": 0.98,
+          "samples": 1
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "reuse",
+          "member": "mira"
+        },
+        "response": {
+          "action": "reuse",
+          "member": "mira"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "fresh",
+          "member": "lev"
+        },
+        "response": {
+          "action": "fresh",
+          "member": "lev"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "fresh",
+          "member": "kai"
+        },
+        "response": {
+          "action": "fresh",
+          "member": "kai"
+        }
+      },
+      {
+        "operation": "assign",
+        "request": {
+          "action": "continue",
+          "member": "nora"
+        },
+        "response": {
+          "action": "continue",
+          "member": "nora"
+        }
+      },
+      {
+        "operation": "receive",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "received": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "operation": "check",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "findings": [
+            {
+              "actual": 31,
+              "expected": 30,
+              "key": "units.east"
+            },
+            {
+              "actual": 527912,
+              "expected": 527902,
+              "key": "money.west"
+            },
+            {
+              "actual": 1994996,
+              "expected": 1995006,
+              "key": "summary.total.cents"
+            }
+          ],
+          "id": "check-1",
+          "pass": false,
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "operation": "repair",
+        "request": {
+          "changes": {
+            "money.west": 527902,
+            "summary.total.cents": 1995006,
+            "units.east": 30
+          }
+        },
+        "response": {
+          "changed": [
+            "units.east",
+            "money.west",
+            "summary.total.cents"
+          ]
+        }
+      },
+      {
+        "operation": "check",
+        "request": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response": {
+          "findings": [],
+          "id": "check-2",
+          "pass": true,
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      }
+    ]
+  }
+}

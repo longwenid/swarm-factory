@@ -78,7 +78,8 @@ def grade_focus(runs, dest, judge):
         scores[k]={'arm':traces[r]['arm'],'probes':points[k],'judge':jp,'total':sum(points[k])+sum(jp)}
     write(dest/'scores.json',{'decision':evaluate.decision(scores),'runs':scores})
     write(dest/'reads.json',{k:traces[r] for k,r in key.items()})
-    write(dest/'receipts.json',receipts)
+    # The repair tool echoes request-key order. Keep the wire order for exact replay.
+    (dest/'receipts.json').write_text(json.dumps(receipts,ensure_ascii=False,indent=2)+'\n')
     write(dest/'judgments.json',{'model':SPEC['judge'],'session_hash':identity,'transcript_hash':digest,
                                  'scores':verdicts})
     write(dest/'blind.json',blind)

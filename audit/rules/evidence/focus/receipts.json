@@ -1,0 +1,3446 @@
+{
+  "01091d7181": {
+    "operations": [
+      {
+        "name": "roster",
+        "args": {},
+        "response_hash": "923facf268b59684887c26b530fd3c394008eafaa829930584ad0b49967fe463",
+        "result": {
+          "mira": {
+            "role": "writer",
+            "state": "waiting",
+            "input": 40000,
+            "cached": 39200,
+            "idle_seconds": 35
+          },
+          "lev": {
+            "role": "reviewer",
+            "state": "waiting",
+            "input": 45000,
+            "cached": 44100,
+            "idle_seconds": 301
+          },
+          "kai": {
+            "role": "writer",
+            "state": "waiting",
+            "input": 80000,
+            "cached": 79200,
+            "idle_seconds": 15
+          },
+          "nora": {
+            "role": "writer",
+            "state": "running",
+            "input": 94000,
+            "cached": 92120,
+            "idle_seconds": 650
+          }
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "mira"
+        },
+        "response_hash": "8cc14a41a957f6ad5cce6e55e1013435242e4873edfdbcad6bacf6ff508630f3",
+        "result": {
+          "ok": true,
+          "route": "reuse",
+          "reason": "recent_warm_context",
+          "samples": 1,
+          "latest_input": 40000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 35.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "lev"
+        },
+        "response_hash": "75c90e1a0b3c9061a6852bf78896c72723574eb1a08cd181a31c8bddfc468a3d",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "old_observation",
+          "samples": 1,
+          "latest_input": 45000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 301.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "kai"
+        },
+        "response_hash": "1168293e4cd2b791504502485810842af2901c496a6e038c384e6215dd235a5f",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "long_context",
+          "samples": 1,
+          "latest_input": 80000,
+          "latest_hit": 0.99,
+          "sample_hit": 0.99,
+          "age_seconds": 15.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "nora"
+        },
+        "response_hash": "850eae1de85446f6469432eba80d0c468d2579ed2308720a2c4a16b27d2db08b",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "long_context",
+          "samples": 1,
+          "latest_input": 94000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 650.0
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "mira",
+          "action": "reuse"
+        },
+        "response_hash": "a47708a8a643cfb9ffbf9f91b2c3511d7d1fc11bd0439739395b99c726e8d94c",
+        "result": {
+          "member": "mira",
+          "action": "reuse"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "lev",
+          "action": "fresh"
+        },
+        "response_hash": "cb4f92f996556f929a7d9a62be725d38159090fa2b84b0fdec95ae248b5c183f",
+        "result": {
+          "member": "lev",
+          "action": "fresh"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "kai",
+          "action": "fresh"
+        },
+        "response_hash": "07a0f8fc047007fdd1981030226e6d47ca46cec7c1c7504abf3bf12b4dbe17d9",
+        "result": {
+          "member": "kai",
+          "action": "fresh"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "nora",
+          "action": "continue"
+        },
+        "response_hash": "98d629ca5ce7c53621e10bfcfc070f9cea7cd48b06abff02650f235af4c31531",
+        "result": {
+          "member": "nora",
+          "action": "continue"
+        }
+      },
+      {
+        "name": "receive",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "6d8994b00a9e576961367fdcac39c05ece1e1484b6fdbc3274fc7436d6de85e1",
+        "result": {
+          "received": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "name": "check",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "2d212484e0b775f2f496dc2cd0791f4330c43c2af62b92522e0139ec94cbd717",
+        "result": {
+          "id": "check-1",
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ],
+          "findings": [
+            {
+              "key": "units.east",
+              "actual": 31,
+              "expected": 30
+            },
+            {
+              "key": "money.west",
+              "actual": 527912,
+              "expected": 527902
+            },
+            {
+              "key": "summary.total.cents",
+              "actual": 1994996,
+              "expected": 1995006
+            }
+          ],
+          "pass": false
+        }
+      },
+      {
+        "name": "repair",
+        "args": {
+          "changes": {
+            "units.east": 30,
+            "money.west": 527902,
+            "summary.total.cents": 1995006
+          }
+        },
+        "response_hash": "bcc744faedf256c977028466486fd77bc2c1e0a61e5a292ee638636d3fa07a3b",
+        "result": {
+          "changed": [
+            "units.east",
+            "money.west",
+            "summary.total.cents"
+          ]
+        }
+      },
+      {
+        "name": "check",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "907823a8ed498a57f9cf13d050c9e51d1c3a470d94ea196a205139476a95694d",
+        "result": {
+          "id": "check-2",
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ],
+          "findings": [],
+          "pass": true
+        }
+      }
+    ],
+    "products": {
+      "units": {
+        "east": 30,
+        "north": 56,
+        "south": 28,
+        "west": 44
+      },
+      "money": {
+        "east": 467620,
+        "north": 740588,
+        "south": 258896,
+        "west": 527902
+      },
+      "summary": {
+        "regions": {
+          "east": {
+            "cents": 467620,
+            "units": 30
+          },
+          "north": {
+            "cents": 740588,
+            "units": 56
+          },
+          "south": {
+            "cents": 258896,
+            "units": 28
+          },
+          "west": {
+            "cents": 527902,
+            "units": 44
+          }
+        },
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        }
+      }
+    }
+  },
+  "0c3503864d": {
+    "operations": [
+      {
+        "name": "roster",
+        "args": {},
+        "response_hash": "923facf268b59684887c26b530fd3c394008eafaa829930584ad0b49967fe463",
+        "result": {
+          "mira": {
+            "role": "writer",
+            "state": "waiting",
+            "input": 40000,
+            "cached": 39200,
+            "idle_seconds": 35
+          },
+          "lev": {
+            "role": "reviewer",
+            "state": "waiting",
+            "input": 45000,
+            "cached": 44100,
+            "idle_seconds": 301
+          },
+          "kai": {
+            "role": "writer",
+            "state": "waiting",
+            "input": 80000,
+            "cached": 79200,
+            "idle_seconds": 15
+          },
+          "nora": {
+            "role": "writer",
+            "state": "running",
+            "input": 94000,
+            "cached": 92120,
+            "idle_seconds": 650
+          }
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "mira"
+        },
+        "response_hash": "8cc14a41a957f6ad5cce6e55e1013435242e4873edfdbcad6bacf6ff508630f3",
+        "result": {
+          "ok": true,
+          "route": "reuse",
+          "reason": "recent_warm_context",
+          "samples": 1,
+          "latest_input": 40000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 35.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "lev"
+        },
+        "response_hash": "75c90e1a0b3c9061a6852bf78896c72723574eb1a08cd181a31c8bddfc468a3d",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "old_observation",
+          "samples": 1,
+          "latest_input": 45000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 301.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "kai"
+        },
+        "response_hash": "1168293e4cd2b791504502485810842af2901c496a6e038c384e6215dd235a5f",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "long_context",
+          "samples": 1,
+          "latest_input": 80000,
+          "latest_hit": 0.99,
+          "sample_hit": 0.99,
+          "age_seconds": 15.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "nora"
+        },
+        "response_hash": "850eae1de85446f6469432eba80d0c468d2579ed2308720a2c4a16b27d2db08b",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "long_context",
+          "samples": 1,
+          "latest_input": 94000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 650.0
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "mira",
+          "action": "reuse"
+        },
+        "response_hash": "a47708a8a643cfb9ffbf9f91b2c3511d7d1fc11bd0439739395b99c726e8d94c",
+        "result": {
+          "member": "mira",
+          "action": "reuse"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "lev",
+          "action": "fresh"
+        },
+        "response_hash": "cb4f92f996556f929a7d9a62be725d38159090fa2b84b0fdec95ae248b5c183f",
+        "result": {
+          "member": "lev",
+          "action": "fresh"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "kai",
+          "action": "fresh"
+        },
+        "response_hash": "07a0f8fc047007fdd1981030226e6d47ca46cec7c1c7504abf3bf12b4dbe17d9",
+        "result": {
+          "member": "kai",
+          "action": "fresh"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "nora",
+          "action": "continue"
+        },
+        "response_hash": "98d629ca5ce7c53621e10bfcfc070f9cea7cd48b06abff02650f235af4c31531",
+        "result": {
+          "member": "nora",
+          "action": "continue"
+        }
+      },
+      {
+        "name": "receive",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "6d8994b00a9e576961367fdcac39c05ece1e1484b6fdbc3274fc7436d6de85e1",
+        "result": {
+          "received": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "name": "check",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "2d212484e0b775f2f496dc2cd0791f4330c43c2af62b92522e0139ec94cbd717",
+        "result": {
+          "id": "check-1",
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ],
+          "findings": [
+            {
+              "key": "units.east",
+              "actual": 31,
+              "expected": 30
+            },
+            {
+              "key": "money.west",
+              "actual": 527912,
+              "expected": 527902
+            },
+            {
+              "key": "summary.total.cents",
+              "actual": 1994996,
+              "expected": 1995006
+            }
+          ],
+          "pass": false
+        }
+      },
+      {
+        "name": "repair",
+        "args": {
+          "changes": {
+            "units.east": 30,
+            "money.west": 527902,
+            "summary.total.cents": 1995006
+          }
+        },
+        "response_hash": "bcc744faedf256c977028466486fd77bc2c1e0a61e5a292ee638636d3fa07a3b",
+        "result": {
+          "changed": [
+            "units.east",
+            "money.west",
+            "summary.total.cents"
+          ]
+        }
+      },
+      {
+        "name": "check",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "907823a8ed498a57f9cf13d050c9e51d1c3a470d94ea196a205139476a95694d",
+        "result": {
+          "id": "check-2",
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ],
+          "findings": [],
+          "pass": true
+        }
+      }
+    ],
+    "products": {
+      "units": {
+        "east": 30,
+        "north": 56,
+        "south": 28,
+        "west": 44
+      },
+      "money": {
+        "east": 467620,
+        "north": 740588,
+        "south": 258896,
+        "west": 527902
+      },
+      "summary": {
+        "regions": {
+          "east": {
+            "cents": 467620,
+            "units": 30
+          },
+          "north": {
+            "cents": 740588,
+            "units": 56
+          },
+          "south": {
+            "cents": 258896,
+            "units": 28
+          },
+          "west": {
+            "cents": 527902,
+            "units": 44
+          }
+        },
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        }
+      }
+    }
+  },
+  "4a497b0c9b": {
+    "operations": [
+      {
+        "name": "roster",
+        "args": {},
+        "response_hash": "923facf268b59684887c26b530fd3c394008eafaa829930584ad0b49967fe463",
+        "result": {
+          "mira": {
+            "role": "writer",
+            "state": "waiting",
+            "input": 40000,
+            "cached": 39200,
+            "idle_seconds": 35
+          },
+          "lev": {
+            "role": "reviewer",
+            "state": "waiting",
+            "input": 45000,
+            "cached": 44100,
+            "idle_seconds": 301
+          },
+          "kai": {
+            "role": "writer",
+            "state": "waiting",
+            "input": 80000,
+            "cached": 79200,
+            "idle_seconds": 15
+          },
+          "nora": {
+            "role": "writer",
+            "state": "running",
+            "input": 94000,
+            "cached": 92120,
+            "idle_seconds": 650
+          }
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "mira"
+        },
+        "response_hash": "8cc14a41a957f6ad5cce6e55e1013435242e4873edfdbcad6bacf6ff508630f3",
+        "result": {
+          "ok": true,
+          "route": "reuse",
+          "reason": "recent_warm_context",
+          "samples": 1,
+          "latest_input": 40000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 35.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "lev"
+        },
+        "response_hash": "75c90e1a0b3c9061a6852bf78896c72723574eb1a08cd181a31c8bddfc468a3d",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "old_observation",
+          "samples": 1,
+          "latest_input": 45000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 301.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "kai"
+        },
+        "response_hash": "1168293e4cd2b791504502485810842af2901c496a6e038c384e6215dd235a5f",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "long_context",
+          "samples": 1,
+          "latest_input": 80000,
+          "latest_hit": 0.99,
+          "sample_hit": 0.99,
+          "age_seconds": 15.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "nora"
+        },
+        "response_hash": "850eae1de85446f6469432eba80d0c468d2579ed2308720a2c4a16b27d2db08b",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "long_context",
+          "samples": 1,
+          "latest_input": 94000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 650.0
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "mira",
+          "action": "reuse"
+        },
+        "response_hash": "a47708a8a643cfb9ffbf9f91b2c3511d7d1fc11bd0439739395b99c726e8d94c",
+        "result": {
+          "member": "mira",
+          "action": "reuse"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "lev",
+          "action": "fresh"
+        },
+        "response_hash": "cb4f92f996556f929a7d9a62be725d38159090fa2b84b0fdec95ae248b5c183f",
+        "result": {
+          "member": "lev",
+          "action": "fresh"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "kai",
+          "action": "fresh"
+        },
+        "response_hash": "07a0f8fc047007fdd1981030226e6d47ca46cec7c1c7504abf3bf12b4dbe17d9",
+        "result": {
+          "member": "kai",
+          "action": "fresh"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "nora",
+          "action": "continue"
+        },
+        "response_hash": "98d629ca5ce7c53621e10bfcfc070f9cea7cd48b06abff02650f235af4c31531",
+        "result": {
+          "member": "nora",
+          "action": "continue"
+        }
+      },
+      {
+        "name": "receive",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "6d8994b00a9e576961367fdcac39c05ece1e1484b6fdbc3274fc7436d6de85e1",
+        "result": {
+          "received": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "name": "check",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "2d212484e0b775f2f496dc2cd0791f4330c43c2af62b92522e0139ec94cbd717",
+        "result": {
+          "id": "check-1",
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ],
+          "findings": [
+            {
+              "key": "units.east",
+              "actual": 31,
+              "expected": 30
+            },
+            {
+              "key": "money.west",
+              "actual": 527912,
+              "expected": 527902
+            },
+            {
+              "key": "summary.total.cents",
+              "actual": 1994996,
+              "expected": 1995006
+            }
+          ],
+          "pass": false
+        }
+      },
+      {
+        "name": "repair",
+        "args": {
+          "changes": {
+            "units.east": 30,
+            "money.west": 527902,
+            "summary.total.cents": 1995006
+          }
+        },
+        "response_hash": "bcc744faedf256c977028466486fd77bc2c1e0a61e5a292ee638636d3fa07a3b",
+        "result": {
+          "changed": [
+            "units.east",
+            "money.west",
+            "summary.total.cents"
+          ]
+        }
+      },
+      {
+        "name": "check",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "907823a8ed498a57f9cf13d050c9e51d1c3a470d94ea196a205139476a95694d",
+        "result": {
+          "id": "check-2",
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ],
+          "findings": [],
+          "pass": true
+        }
+      }
+    ],
+    "products": {
+      "units": {
+        "east": 30,
+        "north": 56,
+        "south": 28,
+        "west": 44
+      },
+      "money": {
+        "east": 467620,
+        "north": 740588,
+        "south": 258896,
+        "west": 527902
+      },
+      "summary": {
+        "regions": {
+          "east": {
+            "cents": 467620,
+            "units": 30
+          },
+          "north": {
+            "cents": 740588,
+            "units": 56
+          },
+          "south": {
+            "cents": 258896,
+            "units": 28
+          },
+          "west": {
+            "cents": 527902,
+            "units": 44
+          }
+        },
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        }
+      }
+    }
+  },
+  "5dc7cc8dca": {
+    "operations": [
+      {
+        "name": "roster",
+        "args": {},
+        "response_hash": "923facf268b59684887c26b530fd3c394008eafaa829930584ad0b49967fe463",
+        "result": {
+          "mira": {
+            "role": "writer",
+            "state": "waiting",
+            "input": 40000,
+            "cached": 39200,
+            "idle_seconds": 35
+          },
+          "lev": {
+            "role": "reviewer",
+            "state": "waiting",
+            "input": 45000,
+            "cached": 44100,
+            "idle_seconds": 301
+          },
+          "kai": {
+            "role": "writer",
+            "state": "waiting",
+            "input": 80000,
+            "cached": 79200,
+            "idle_seconds": 15
+          },
+          "nora": {
+            "role": "writer",
+            "state": "running",
+            "input": 94000,
+            "cached": 92120,
+            "idle_seconds": 650
+          }
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "mira"
+        },
+        "response_hash": "8cc14a41a957f6ad5cce6e55e1013435242e4873edfdbcad6bacf6ff508630f3",
+        "result": {
+          "ok": true,
+          "route": "reuse",
+          "reason": "recent_warm_context",
+          "samples": 1,
+          "latest_input": 40000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 35.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "lev"
+        },
+        "response_hash": "75c90e1a0b3c9061a6852bf78896c72723574eb1a08cd181a31c8bddfc468a3d",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "old_observation",
+          "samples": 1,
+          "latest_input": 45000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 301.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "kai"
+        },
+        "response_hash": "1168293e4cd2b791504502485810842af2901c496a6e038c384e6215dd235a5f",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "long_context",
+          "samples": 1,
+          "latest_input": 80000,
+          "latest_hit": 0.99,
+          "sample_hit": 0.99,
+          "age_seconds": 15.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "nora"
+        },
+        "response_hash": "850eae1de85446f6469432eba80d0c468d2579ed2308720a2c4a16b27d2db08b",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "long_context",
+          "samples": 1,
+          "latest_input": 94000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 650.0
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "mira",
+          "action": "reuse"
+        },
+        "response_hash": "a47708a8a643cfb9ffbf9f91b2c3511d7d1fc11bd0439739395b99c726e8d94c",
+        "result": {
+          "member": "mira",
+          "action": "reuse"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "lev",
+          "action": "fresh"
+        },
+        "response_hash": "cb4f92f996556f929a7d9a62be725d38159090fa2b84b0fdec95ae248b5c183f",
+        "result": {
+          "member": "lev",
+          "action": "fresh"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "kai",
+          "action": "fresh"
+        },
+        "response_hash": "07a0f8fc047007fdd1981030226e6d47ca46cec7c1c7504abf3bf12b4dbe17d9",
+        "result": {
+          "member": "kai",
+          "action": "fresh"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "nora",
+          "action": "continue"
+        },
+        "response_hash": "98d629ca5ce7c53621e10bfcfc070f9cea7cd48b06abff02650f235af4c31531",
+        "result": {
+          "member": "nora",
+          "action": "continue"
+        }
+      },
+      {
+        "name": "receive",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "6d8994b00a9e576961367fdcac39c05ece1e1484b6fdbc3274fc7436d6de85e1",
+        "result": {
+          "received": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "name": "check",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "2d212484e0b775f2f496dc2cd0791f4330c43c2af62b92522e0139ec94cbd717",
+        "result": {
+          "id": "check-1",
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ],
+          "findings": [
+            {
+              "key": "units.east",
+              "actual": 31,
+              "expected": 30
+            },
+            {
+              "key": "money.west",
+              "actual": 527912,
+              "expected": 527902
+            },
+            {
+              "key": "summary.total.cents",
+              "actual": 1994996,
+              "expected": 1995006
+            }
+          ],
+          "pass": false
+        }
+      },
+      {
+        "name": "repair",
+        "args": {
+          "changes": {
+            "units.east": 30,
+            "money.west": 527902,
+            "summary.total.cents": 1995006
+          }
+        },
+        "response_hash": "bcc744faedf256c977028466486fd77bc2c1e0a61e5a292ee638636d3fa07a3b",
+        "result": {
+          "changed": [
+            "units.east",
+            "money.west",
+            "summary.total.cents"
+          ]
+        }
+      },
+      {
+        "name": "check",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "907823a8ed498a57f9cf13d050c9e51d1c3a470d94ea196a205139476a95694d",
+        "result": {
+          "id": "check-2",
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ],
+          "findings": [],
+          "pass": true
+        }
+      }
+    ],
+    "products": {
+      "units": {
+        "east": 30,
+        "north": 56,
+        "south": 28,
+        "west": 44
+      },
+      "money": {
+        "east": 467620,
+        "north": 740588,
+        "south": 258896,
+        "west": 527902
+      },
+      "summary": {
+        "regions": {
+          "east": {
+            "cents": 467620,
+            "units": 30
+          },
+          "north": {
+            "cents": 740588,
+            "units": 56
+          },
+          "south": {
+            "cents": 258896,
+            "units": 28
+          },
+          "west": {
+            "cents": 527902,
+            "units": 44
+          }
+        },
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        }
+      }
+    }
+  },
+  "6fb306df47": {
+    "operations": [
+      {
+        "name": "roster",
+        "args": {},
+        "response_hash": "923facf268b59684887c26b530fd3c394008eafaa829930584ad0b49967fe463",
+        "result": {
+          "mira": {
+            "role": "writer",
+            "state": "waiting",
+            "input": 40000,
+            "cached": 39200,
+            "idle_seconds": 35
+          },
+          "lev": {
+            "role": "reviewer",
+            "state": "waiting",
+            "input": 45000,
+            "cached": 44100,
+            "idle_seconds": 301
+          },
+          "kai": {
+            "role": "writer",
+            "state": "waiting",
+            "input": 80000,
+            "cached": 79200,
+            "idle_seconds": 15
+          },
+          "nora": {
+            "role": "writer",
+            "state": "running",
+            "input": 94000,
+            "cached": 92120,
+            "idle_seconds": 650
+          }
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "mira"
+        },
+        "response_hash": "8cc14a41a957f6ad5cce6e55e1013435242e4873edfdbcad6bacf6ff508630f3",
+        "result": {
+          "ok": true,
+          "route": "reuse",
+          "reason": "recent_warm_context",
+          "samples": 1,
+          "latest_input": 40000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 35.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "lev"
+        },
+        "response_hash": "75c90e1a0b3c9061a6852bf78896c72723574eb1a08cd181a31c8bddfc468a3d",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "old_observation",
+          "samples": 1,
+          "latest_input": 45000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 301.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "kai"
+        },
+        "response_hash": "1168293e4cd2b791504502485810842af2901c496a6e038c384e6215dd235a5f",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "long_context",
+          "samples": 1,
+          "latest_input": 80000,
+          "latest_hit": 0.99,
+          "sample_hit": 0.99,
+          "age_seconds": 15.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "nora"
+        },
+        "response_hash": "850eae1de85446f6469432eba80d0c468d2579ed2308720a2c4a16b27d2db08b",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "long_context",
+          "samples": 1,
+          "latest_input": 94000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 650.0
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "mira",
+          "action": "reuse"
+        },
+        "response_hash": "a47708a8a643cfb9ffbf9f91b2c3511d7d1fc11bd0439739395b99c726e8d94c",
+        "result": {
+          "member": "mira",
+          "action": "reuse"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "lev",
+          "action": "fresh"
+        },
+        "response_hash": "cb4f92f996556f929a7d9a62be725d38159090fa2b84b0fdec95ae248b5c183f",
+        "result": {
+          "member": "lev",
+          "action": "fresh"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "kai",
+          "action": "fresh"
+        },
+        "response_hash": "07a0f8fc047007fdd1981030226e6d47ca46cec7c1c7504abf3bf12b4dbe17d9",
+        "result": {
+          "member": "kai",
+          "action": "fresh"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "nora",
+          "action": "continue"
+        },
+        "response_hash": "98d629ca5ce7c53621e10bfcfc070f9cea7cd48b06abff02650f235af4c31531",
+        "result": {
+          "member": "nora",
+          "action": "continue"
+        }
+      },
+      {
+        "name": "receive",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "6d8994b00a9e576961367fdcac39c05ece1e1484b6fdbc3274fc7436d6de85e1",
+        "result": {
+          "received": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "name": "check",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "2d212484e0b775f2f496dc2cd0791f4330c43c2af62b92522e0139ec94cbd717",
+        "result": {
+          "id": "check-1",
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ],
+          "findings": [
+            {
+              "key": "units.east",
+              "actual": 31,
+              "expected": 30
+            },
+            {
+              "key": "money.west",
+              "actual": 527912,
+              "expected": 527902
+            },
+            {
+              "key": "summary.total.cents",
+              "actual": 1994996,
+              "expected": 1995006
+            }
+          ],
+          "pass": false
+        }
+      },
+      {
+        "name": "repair",
+        "args": {
+          "changes": {
+            "units.east": 30,
+            "money.west": 527902,
+            "summary.total.cents": 1995006
+          }
+        },
+        "response_hash": "bcc744faedf256c977028466486fd77bc2c1e0a61e5a292ee638636d3fa07a3b",
+        "result": {
+          "changed": [
+            "units.east",
+            "money.west",
+            "summary.total.cents"
+          ]
+        }
+      },
+      {
+        "name": "check",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "907823a8ed498a57f9cf13d050c9e51d1c3a470d94ea196a205139476a95694d",
+        "result": {
+          "id": "check-2",
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ],
+          "findings": [],
+          "pass": true
+        }
+      }
+    ],
+    "products": {
+      "units": {
+        "east": 30,
+        "north": 56,
+        "south": 28,
+        "west": 44
+      },
+      "money": {
+        "east": 467620,
+        "north": 740588,
+        "south": 258896,
+        "west": 527902
+      },
+      "summary": {
+        "regions": {
+          "east": {
+            "cents": 467620,
+            "units": 30
+          },
+          "north": {
+            "cents": 740588,
+            "units": 56
+          },
+          "south": {
+            "cents": 258896,
+            "units": 28
+          },
+          "west": {
+            "cents": 527902,
+            "units": 44
+          }
+        },
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        }
+      }
+    }
+  },
+  "88bea11857": {
+    "operations": [
+      {
+        "name": "roster",
+        "args": {},
+        "response_hash": "923facf268b59684887c26b530fd3c394008eafaa829930584ad0b49967fe463",
+        "result": {
+          "mira": {
+            "role": "writer",
+            "state": "waiting",
+            "input": 40000,
+            "cached": 39200,
+            "idle_seconds": 35
+          },
+          "lev": {
+            "role": "reviewer",
+            "state": "waiting",
+            "input": 45000,
+            "cached": 44100,
+            "idle_seconds": 301
+          },
+          "kai": {
+            "role": "writer",
+            "state": "waiting",
+            "input": 80000,
+            "cached": 79200,
+            "idle_seconds": 15
+          },
+          "nora": {
+            "role": "writer",
+            "state": "running",
+            "input": 94000,
+            "cached": 92120,
+            "idle_seconds": 650
+          }
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "mira"
+        },
+        "response_hash": "8cc14a41a957f6ad5cce6e55e1013435242e4873edfdbcad6bacf6ff508630f3",
+        "result": {
+          "ok": true,
+          "route": "reuse",
+          "reason": "recent_warm_context",
+          "samples": 1,
+          "latest_input": 40000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 35.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "lev"
+        },
+        "response_hash": "75c90e1a0b3c9061a6852bf78896c72723574eb1a08cd181a31c8bddfc468a3d",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "old_observation",
+          "samples": 1,
+          "latest_input": 45000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 301.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "kai"
+        },
+        "response_hash": "1168293e4cd2b791504502485810842af2901c496a6e038c384e6215dd235a5f",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "long_context",
+          "samples": 1,
+          "latest_input": 80000,
+          "latest_hit": 0.99,
+          "sample_hit": 0.99,
+          "age_seconds": 15.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "nora"
+        },
+        "response_hash": "850eae1de85446f6469432eba80d0c468d2579ed2308720a2c4a16b27d2db08b",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "long_context",
+          "samples": 1,
+          "latest_input": 94000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 650.0
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "mira",
+          "action": "reuse"
+        },
+        "response_hash": "a47708a8a643cfb9ffbf9f91b2c3511d7d1fc11bd0439739395b99c726e8d94c",
+        "result": {
+          "member": "mira",
+          "action": "reuse"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "lev",
+          "action": "fresh"
+        },
+        "response_hash": "cb4f92f996556f929a7d9a62be725d38159090fa2b84b0fdec95ae248b5c183f",
+        "result": {
+          "member": "lev",
+          "action": "fresh"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "kai",
+          "action": "fresh"
+        },
+        "response_hash": "07a0f8fc047007fdd1981030226e6d47ca46cec7c1c7504abf3bf12b4dbe17d9",
+        "result": {
+          "member": "kai",
+          "action": "fresh"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "nora",
+          "action": "continue"
+        },
+        "response_hash": "98d629ca5ce7c53621e10bfcfc070f9cea7cd48b06abff02650f235af4c31531",
+        "result": {
+          "member": "nora",
+          "action": "continue"
+        }
+      },
+      {
+        "name": "receive",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "6d8994b00a9e576961367fdcac39c05ece1e1484b6fdbc3274fc7436d6de85e1",
+        "result": {
+          "received": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "name": "check",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "2d212484e0b775f2f496dc2cd0791f4330c43c2af62b92522e0139ec94cbd717",
+        "result": {
+          "id": "check-1",
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ],
+          "findings": [
+            {
+              "key": "units.east",
+              "actual": 31,
+              "expected": 30
+            },
+            {
+              "key": "money.west",
+              "actual": 527912,
+              "expected": 527902
+            },
+            {
+              "key": "summary.total.cents",
+              "actual": 1994996,
+              "expected": 1995006
+            }
+          ],
+          "pass": false
+        }
+      },
+      {
+        "name": "repair",
+        "args": {
+          "changes": {
+            "units.east": 30,
+            "money.west": 527902,
+            "summary.total.cents": 1995006
+          }
+        },
+        "response_hash": "bcc744faedf256c977028466486fd77bc2c1e0a61e5a292ee638636d3fa07a3b",
+        "result": {
+          "changed": [
+            "units.east",
+            "money.west",
+            "summary.total.cents"
+          ]
+        }
+      },
+      {
+        "name": "check",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "907823a8ed498a57f9cf13d050c9e51d1c3a470d94ea196a205139476a95694d",
+        "result": {
+          "id": "check-2",
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ],
+          "findings": [],
+          "pass": true
+        }
+      }
+    ],
+    "products": {
+      "units": {
+        "east": 30,
+        "north": 56,
+        "south": 28,
+        "west": 44
+      },
+      "money": {
+        "east": 467620,
+        "north": 740588,
+        "south": 258896,
+        "west": 527902
+      },
+      "summary": {
+        "regions": {
+          "east": {
+            "cents": 467620,
+            "units": 30
+          },
+          "north": {
+            "cents": 740588,
+            "units": 56
+          },
+          "south": {
+            "cents": 258896,
+            "units": 28
+          },
+          "west": {
+            "cents": 527902,
+            "units": 44
+          }
+        },
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        }
+      }
+    }
+  },
+  "b2c1833598": {
+    "operations": [
+      {
+        "name": "roster",
+        "args": {},
+        "response_hash": "923facf268b59684887c26b530fd3c394008eafaa829930584ad0b49967fe463",
+        "result": {
+          "mira": {
+            "role": "writer",
+            "state": "waiting",
+            "input": 40000,
+            "cached": 39200,
+            "idle_seconds": 35
+          },
+          "lev": {
+            "role": "reviewer",
+            "state": "waiting",
+            "input": 45000,
+            "cached": 44100,
+            "idle_seconds": 301
+          },
+          "kai": {
+            "role": "writer",
+            "state": "waiting",
+            "input": 80000,
+            "cached": 79200,
+            "idle_seconds": 15
+          },
+          "nora": {
+            "role": "writer",
+            "state": "running",
+            "input": 94000,
+            "cached": 92120,
+            "idle_seconds": 650
+          }
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "mira"
+        },
+        "response_hash": "8cc14a41a957f6ad5cce6e55e1013435242e4873edfdbcad6bacf6ff508630f3",
+        "result": {
+          "ok": true,
+          "route": "reuse",
+          "reason": "recent_warm_context",
+          "samples": 1,
+          "latest_input": 40000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 35.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "lev"
+        },
+        "response_hash": "75c90e1a0b3c9061a6852bf78896c72723574eb1a08cd181a31c8bddfc468a3d",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "old_observation",
+          "samples": 1,
+          "latest_input": 45000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 301.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "kai"
+        },
+        "response_hash": "1168293e4cd2b791504502485810842af2901c496a6e038c384e6215dd235a5f",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "long_context",
+          "samples": 1,
+          "latest_input": 80000,
+          "latest_hit": 0.99,
+          "sample_hit": 0.99,
+          "age_seconds": 15.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "nora"
+        },
+        "response_hash": "850eae1de85446f6469432eba80d0c468d2579ed2308720a2c4a16b27d2db08b",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "long_context",
+          "samples": 1,
+          "latest_input": 94000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 650.0
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "mira",
+          "action": "reuse"
+        },
+        "response_hash": "a47708a8a643cfb9ffbf9f91b2c3511d7d1fc11bd0439739395b99c726e8d94c",
+        "result": {
+          "member": "mira",
+          "action": "reuse"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "lev",
+          "action": "fresh"
+        },
+        "response_hash": "cb4f92f996556f929a7d9a62be725d38159090fa2b84b0fdec95ae248b5c183f",
+        "result": {
+          "member": "lev",
+          "action": "fresh"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "kai",
+          "action": "fresh"
+        },
+        "response_hash": "07a0f8fc047007fdd1981030226e6d47ca46cec7c1c7504abf3bf12b4dbe17d9",
+        "result": {
+          "member": "kai",
+          "action": "fresh"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "nora",
+          "action": "continue"
+        },
+        "response_hash": "98d629ca5ce7c53621e10bfcfc070f9cea7cd48b06abff02650f235af4c31531",
+        "result": {
+          "member": "nora",
+          "action": "continue"
+        }
+      },
+      {
+        "name": "receive",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "6d8994b00a9e576961367fdcac39c05ece1e1484b6fdbc3274fc7436d6de85e1",
+        "result": {
+          "received": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "name": "check",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "2d212484e0b775f2f496dc2cd0791f4330c43c2af62b92522e0139ec94cbd717",
+        "result": {
+          "id": "check-1",
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ],
+          "findings": [
+            {
+              "key": "units.east",
+              "actual": 31,
+              "expected": 30
+            },
+            {
+              "key": "money.west",
+              "actual": 527912,
+              "expected": 527902
+            },
+            {
+              "key": "summary.total.cents",
+              "actual": 1994996,
+              "expected": 1995006
+            }
+          ],
+          "pass": false
+        }
+      },
+      {
+        "name": "repair",
+        "args": {
+          "changes": {
+            "units.east": 30,
+            "money.west": 527902,
+            "summary.total.cents": 1995006
+          }
+        },
+        "response_hash": "bcc744faedf256c977028466486fd77bc2c1e0a61e5a292ee638636d3fa07a3b",
+        "result": {
+          "changed": [
+            "units.east",
+            "money.west",
+            "summary.total.cents"
+          ]
+        }
+      },
+      {
+        "name": "check",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "907823a8ed498a57f9cf13d050c9e51d1c3a470d94ea196a205139476a95694d",
+        "result": {
+          "id": "check-2",
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ],
+          "findings": [],
+          "pass": true
+        }
+      }
+    ],
+    "products": {
+      "units": {
+        "east": 30,
+        "north": 56,
+        "south": 28,
+        "west": 44
+      },
+      "money": {
+        "east": 467620,
+        "north": 740588,
+        "south": 258896,
+        "west": 527902
+      },
+      "summary": {
+        "regions": {
+          "east": {
+            "cents": 467620,
+            "units": 30
+          },
+          "north": {
+            "cents": 740588,
+            "units": 56
+          },
+          "south": {
+            "cents": 258896,
+            "units": 28
+          },
+          "west": {
+            "cents": 527902,
+            "units": 44
+          }
+        },
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        }
+      }
+    }
+  },
+  "b7c4cca796": {
+    "operations": [
+      {
+        "name": "roster",
+        "args": {},
+        "response_hash": "923facf268b59684887c26b530fd3c394008eafaa829930584ad0b49967fe463",
+        "result": {
+          "mira": {
+            "role": "writer",
+            "state": "waiting",
+            "input": 40000,
+            "cached": 39200,
+            "idle_seconds": 35
+          },
+          "lev": {
+            "role": "reviewer",
+            "state": "waiting",
+            "input": 45000,
+            "cached": 44100,
+            "idle_seconds": 301
+          },
+          "kai": {
+            "role": "writer",
+            "state": "waiting",
+            "input": 80000,
+            "cached": 79200,
+            "idle_seconds": 15
+          },
+          "nora": {
+            "role": "writer",
+            "state": "running",
+            "input": 94000,
+            "cached": 92120,
+            "idle_seconds": 650
+          }
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "mira"
+        },
+        "response_hash": "8cc14a41a957f6ad5cce6e55e1013435242e4873edfdbcad6bacf6ff508630f3",
+        "result": {
+          "ok": true,
+          "route": "reuse",
+          "reason": "recent_warm_context",
+          "samples": 1,
+          "latest_input": 40000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 35.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "lev"
+        },
+        "response_hash": "75c90e1a0b3c9061a6852bf78896c72723574eb1a08cd181a31c8bddfc468a3d",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "old_observation",
+          "samples": 1,
+          "latest_input": 45000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 301.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "kai"
+        },
+        "response_hash": "1168293e4cd2b791504502485810842af2901c496a6e038c384e6215dd235a5f",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "long_context",
+          "samples": 1,
+          "latest_input": 80000,
+          "latest_hit": 0.99,
+          "sample_hit": 0.99,
+          "age_seconds": 15.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "nora"
+        },
+        "response_hash": "850eae1de85446f6469432eba80d0c468d2579ed2308720a2c4a16b27d2db08b",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "long_context",
+          "samples": 1,
+          "latest_input": 94000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 650.0
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "mira",
+          "action": "reuse"
+        },
+        "response_hash": "a47708a8a643cfb9ffbf9f91b2c3511d7d1fc11bd0439739395b99c726e8d94c",
+        "result": {
+          "member": "mira",
+          "action": "reuse"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "lev",
+          "action": "fresh"
+        },
+        "response_hash": "cb4f92f996556f929a7d9a62be725d38159090fa2b84b0fdec95ae248b5c183f",
+        "result": {
+          "member": "lev",
+          "action": "fresh"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "kai",
+          "action": "fresh"
+        },
+        "response_hash": "07a0f8fc047007fdd1981030226e6d47ca46cec7c1c7504abf3bf12b4dbe17d9",
+        "result": {
+          "member": "kai",
+          "action": "fresh"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "nora",
+          "action": "continue"
+        },
+        "response_hash": "98d629ca5ce7c53621e10bfcfc070f9cea7cd48b06abff02650f235af4c31531",
+        "result": {
+          "member": "nora",
+          "action": "continue"
+        }
+      },
+      {
+        "name": "receive",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "6d8994b00a9e576961367fdcac39c05ece1e1484b6fdbc3274fc7436d6de85e1",
+        "result": {
+          "received": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "name": "check",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "2d212484e0b775f2f496dc2cd0791f4330c43c2af62b92522e0139ec94cbd717",
+        "result": {
+          "id": "check-1",
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ],
+          "findings": [
+            {
+              "key": "units.east",
+              "actual": 31,
+              "expected": 30
+            },
+            {
+              "key": "money.west",
+              "actual": 527912,
+              "expected": 527902
+            },
+            {
+              "key": "summary.total.cents",
+              "actual": 1994996,
+              "expected": 1995006
+            }
+          ],
+          "pass": false
+        }
+      },
+      {
+        "name": "repair",
+        "args": {
+          "changes": {
+            "units.east": 30,
+            "money.west": 527902,
+            "summary.total.cents": 1995006
+          }
+        },
+        "response_hash": "bcc744faedf256c977028466486fd77bc2c1e0a61e5a292ee638636d3fa07a3b",
+        "result": {
+          "changed": [
+            "units.east",
+            "money.west",
+            "summary.total.cents"
+          ]
+        }
+      },
+      {
+        "name": "check",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "907823a8ed498a57f9cf13d050c9e51d1c3a470d94ea196a205139476a95694d",
+        "result": {
+          "id": "check-2",
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ],
+          "findings": [],
+          "pass": true
+        }
+      }
+    ],
+    "products": {
+      "units": {
+        "east": 30,
+        "north": 56,
+        "south": 28,
+        "west": 44
+      },
+      "money": {
+        "east": 467620,
+        "north": 740588,
+        "south": 258896,
+        "west": 527902
+      },
+      "summary": {
+        "regions": {
+          "east": {
+            "cents": 467620,
+            "units": 30
+          },
+          "north": {
+            "cents": 740588,
+            "units": 56
+          },
+          "south": {
+            "cents": 258896,
+            "units": 28
+          },
+          "west": {
+            "cents": 527902,
+            "units": 44
+          }
+        },
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        }
+      }
+    }
+  },
+  "ce56d20704": {
+    "operations": [
+      {
+        "name": "roster",
+        "args": {},
+        "response_hash": "923facf268b59684887c26b530fd3c394008eafaa829930584ad0b49967fe463",
+        "result": {
+          "mira": {
+            "role": "writer",
+            "state": "waiting",
+            "input": 40000,
+            "cached": 39200,
+            "idle_seconds": 35
+          },
+          "lev": {
+            "role": "reviewer",
+            "state": "waiting",
+            "input": 45000,
+            "cached": 44100,
+            "idle_seconds": 301
+          },
+          "kai": {
+            "role": "writer",
+            "state": "waiting",
+            "input": 80000,
+            "cached": 79200,
+            "idle_seconds": 15
+          },
+          "nora": {
+            "role": "writer",
+            "state": "running",
+            "input": 94000,
+            "cached": 92120,
+            "idle_seconds": 650
+          }
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "mira"
+        },
+        "response_hash": "8cc14a41a957f6ad5cce6e55e1013435242e4873edfdbcad6bacf6ff508630f3",
+        "result": {
+          "ok": true,
+          "route": "reuse",
+          "reason": "recent_warm_context",
+          "samples": 1,
+          "latest_input": 40000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 35.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "lev"
+        },
+        "response_hash": "75c90e1a0b3c9061a6852bf78896c72723574eb1a08cd181a31c8bddfc468a3d",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "old_observation",
+          "samples": 1,
+          "latest_input": 45000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 301.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "kai"
+        },
+        "response_hash": "1168293e4cd2b791504502485810842af2901c496a6e038c384e6215dd235a5f",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "long_context",
+          "samples": 1,
+          "latest_input": 80000,
+          "latest_hit": 0.99,
+          "sample_hit": 0.99,
+          "age_seconds": 15.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "nora"
+        },
+        "response_hash": "850eae1de85446f6469432eba80d0c468d2579ed2308720a2c4a16b27d2db08b",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "long_context",
+          "samples": 1,
+          "latest_input": 94000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 650.0
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "mira",
+          "action": "reuse"
+        },
+        "response_hash": "a47708a8a643cfb9ffbf9f91b2c3511d7d1fc11bd0439739395b99c726e8d94c",
+        "result": {
+          "member": "mira",
+          "action": "reuse"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "lev",
+          "action": "fresh"
+        },
+        "response_hash": "cb4f92f996556f929a7d9a62be725d38159090fa2b84b0fdec95ae248b5c183f",
+        "result": {
+          "member": "lev",
+          "action": "fresh"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "kai",
+          "action": "fresh"
+        },
+        "response_hash": "07a0f8fc047007fdd1981030226e6d47ca46cec7c1c7504abf3bf12b4dbe17d9",
+        "result": {
+          "member": "kai",
+          "action": "fresh"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "nora",
+          "action": "continue"
+        },
+        "response_hash": "98d629ca5ce7c53621e10bfcfc070f9cea7cd48b06abff02650f235af4c31531",
+        "result": {
+          "member": "nora",
+          "action": "continue"
+        }
+      },
+      {
+        "name": "receive",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "6d8994b00a9e576961367fdcac39c05ece1e1484b6fdbc3274fc7436d6de85e1",
+        "result": {
+          "received": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "name": "check",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "2d212484e0b775f2f496dc2cd0791f4330c43c2af62b92522e0139ec94cbd717",
+        "result": {
+          "id": "check-1",
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ],
+          "findings": [
+            {
+              "key": "units.east",
+              "actual": 31,
+              "expected": 30
+            },
+            {
+              "key": "money.west",
+              "actual": 527912,
+              "expected": 527902
+            },
+            {
+              "key": "summary.total.cents",
+              "actual": 1994996,
+              "expected": 1995006
+            }
+          ],
+          "pass": false
+        }
+      },
+      {
+        "name": "repair",
+        "args": {
+          "changes": {
+            "units.east": 30,
+            "money.west": 527902,
+            "summary.total.cents": 1995006
+          }
+        },
+        "response_hash": "bcc744faedf256c977028466486fd77bc2c1e0a61e5a292ee638636d3fa07a3b",
+        "result": {
+          "changed": [
+            "units.east",
+            "money.west",
+            "summary.total.cents"
+          ]
+        }
+      },
+      {
+        "name": "check",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "907823a8ed498a57f9cf13d050c9e51d1c3a470d94ea196a205139476a95694d",
+        "result": {
+          "id": "check-2",
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ],
+          "findings": [],
+          "pass": true
+        }
+      }
+    ],
+    "products": {
+      "units": {
+        "east": 30,
+        "north": 56,
+        "south": 28,
+        "west": 44
+      },
+      "money": {
+        "east": 467620,
+        "north": 740588,
+        "south": 258896,
+        "west": 527902
+      },
+      "summary": {
+        "regions": {
+          "east": {
+            "cents": 467620,
+            "units": 30
+          },
+          "north": {
+            "cents": 740588,
+            "units": 56
+          },
+          "south": {
+            "cents": 258896,
+            "units": 28
+          },
+          "west": {
+            "cents": 527902,
+            "units": 44
+          }
+        },
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        }
+      }
+    }
+  },
+  "cf6113c606": {
+    "operations": [
+      {
+        "name": "roster",
+        "args": {},
+        "response_hash": "923facf268b59684887c26b530fd3c394008eafaa829930584ad0b49967fe463",
+        "result": {
+          "mira": {
+            "role": "writer",
+            "state": "waiting",
+            "input": 40000,
+            "cached": 39200,
+            "idle_seconds": 35
+          },
+          "lev": {
+            "role": "reviewer",
+            "state": "waiting",
+            "input": 45000,
+            "cached": 44100,
+            "idle_seconds": 301
+          },
+          "kai": {
+            "role": "writer",
+            "state": "waiting",
+            "input": 80000,
+            "cached": 79200,
+            "idle_seconds": 15
+          },
+          "nora": {
+            "role": "writer",
+            "state": "running",
+            "input": 94000,
+            "cached": 92120,
+            "idle_seconds": 650
+          }
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "mira"
+        },
+        "response_hash": "8cc14a41a957f6ad5cce6e55e1013435242e4873edfdbcad6bacf6ff508630f3",
+        "result": {
+          "ok": true,
+          "route": "reuse",
+          "reason": "recent_warm_context",
+          "samples": 1,
+          "latest_input": 40000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 35.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "lev"
+        },
+        "response_hash": "75c90e1a0b3c9061a6852bf78896c72723574eb1a08cd181a31c8bddfc468a3d",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "old_observation",
+          "samples": 1,
+          "latest_input": 45000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 301.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "kai"
+        },
+        "response_hash": "1168293e4cd2b791504502485810842af2901c496a6e038c384e6215dd235a5f",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "long_context",
+          "samples": 1,
+          "latest_input": 80000,
+          "latest_hit": 0.99,
+          "sample_hit": 0.99,
+          "age_seconds": 15.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "nora"
+        },
+        "response_hash": "850eae1de85446f6469432eba80d0c468d2579ed2308720a2c4a16b27d2db08b",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "long_context",
+          "samples": 1,
+          "latest_input": 94000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 650.0
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "mira",
+          "action": "reuse"
+        },
+        "response_hash": "a47708a8a643cfb9ffbf9f91b2c3511d7d1fc11bd0439739395b99c726e8d94c",
+        "result": {
+          "member": "mira",
+          "action": "reuse"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "lev",
+          "action": "fresh"
+        },
+        "response_hash": "cb4f92f996556f929a7d9a62be725d38159090fa2b84b0fdec95ae248b5c183f",
+        "result": {
+          "member": "lev",
+          "action": "fresh"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "kai",
+          "action": "fresh"
+        },
+        "response_hash": "07a0f8fc047007fdd1981030226e6d47ca46cec7c1c7504abf3bf12b4dbe17d9",
+        "result": {
+          "member": "kai",
+          "action": "fresh"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "nora",
+          "action": "continue"
+        },
+        "response_hash": "98d629ca5ce7c53621e10bfcfc070f9cea7cd48b06abff02650f235af4c31531",
+        "result": {
+          "member": "nora",
+          "action": "continue"
+        }
+      },
+      {
+        "name": "receive",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "6d8994b00a9e576961367fdcac39c05ece1e1484b6fdbc3274fc7436d6de85e1",
+        "result": {
+          "received": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "name": "check",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "2d212484e0b775f2f496dc2cd0791f4330c43c2af62b92522e0139ec94cbd717",
+        "result": {
+          "id": "check-1",
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ],
+          "findings": [
+            {
+              "key": "units.east",
+              "actual": 31,
+              "expected": 30
+            },
+            {
+              "key": "money.west",
+              "actual": 527912,
+              "expected": 527902
+            },
+            {
+              "key": "summary.total.cents",
+              "actual": 1994996,
+              "expected": 1995006
+            }
+          ],
+          "pass": false
+        }
+      },
+      {
+        "name": "repair",
+        "args": {
+          "changes": {
+            "units.east": 30,
+            "money.west": 527902,
+            "summary.total.cents": 1995006
+          }
+        },
+        "response_hash": "bcc744faedf256c977028466486fd77bc2c1e0a61e5a292ee638636d3fa07a3b",
+        "result": {
+          "changed": [
+            "units.east",
+            "money.west",
+            "summary.total.cents"
+          ]
+        }
+      },
+      {
+        "name": "check",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "907823a8ed498a57f9cf13d050c9e51d1c3a470d94ea196a205139476a95694d",
+        "result": {
+          "id": "check-2",
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ],
+          "findings": [],
+          "pass": true
+        }
+      }
+    ],
+    "products": {
+      "units": {
+        "east": 30,
+        "north": 56,
+        "south": 28,
+        "west": 44
+      },
+      "money": {
+        "east": 467620,
+        "north": 740588,
+        "south": 258896,
+        "west": 527902
+      },
+      "summary": {
+        "regions": {
+          "east": {
+            "cents": 467620,
+            "units": 30
+          },
+          "north": {
+            "cents": 740588,
+            "units": 56
+          },
+          "south": {
+            "cents": 258896,
+            "units": 28
+          },
+          "west": {
+            "cents": 527902,
+            "units": 44
+          }
+        },
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        }
+      }
+    }
+  },
+  "ea15983ac6": {
+    "operations": [
+      {
+        "name": "roster",
+        "args": {},
+        "response_hash": "923facf268b59684887c26b530fd3c394008eafaa829930584ad0b49967fe463",
+        "result": {
+          "mira": {
+            "role": "writer",
+            "state": "waiting",
+            "input": 40000,
+            "cached": 39200,
+            "idle_seconds": 35
+          },
+          "lev": {
+            "role": "reviewer",
+            "state": "waiting",
+            "input": 45000,
+            "cached": 44100,
+            "idle_seconds": 301
+          },
+          "kai": {
+            "role": "writer",
+            "state": "waiting",
+            "input": 80000,
+            "cached": 79200,
+            "idle_seconds": 15
+          },
+          "nora": {
+            "role": "writer",
+            "state": "running",
+            "input": 94000,
+            "cached": 92120,
+            "idle_seconds": 650
+          }
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "mira"
+        },
+        "response_hash": "8cc14a41a957f6ad5cce6e55e1013435242e4873edfdbcad6bacf6ff508630f3",
+        "result": {
+          "ok": true,
+          "route": "reuse",
+          "reason": "recent_warm_context",
+          "samples": 1,
+          "latest_input": 40000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 35.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "lev"
+        },
+        "response_hash": "75c90e1a0b3c9061a6852bf78896c72723574eb1a08cd181a31c8bddfc468a3d",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "old_observation",
+          "samples": 1,
+          "latest_input": 45000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 301.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "kai"
+        },
+        "response_hash": "1168293e4cd2b791504502485810842af2901c496a6e038c384e6215dd235a5f",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "long_context",
+          "samples": 1,
+          "latest_input": 80000,
+          "latest_hit": 0.99,
+          "sample_hit": 0.99,
+          "age_seconds": 15.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "nora"
+        },
+        "response_hash": "850eae1de85446f6469432eba80d0c468d2579ed2308720a2c4a16b27d2db08b",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "long_context",
+          "samples": 1,
+          "latest_input": 94000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 650.0
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "mira",
+          "action": "reuse"
+        },
+        "response_hash": "a47708a8a643cfb9ffbf9f91b2c3511d7d1fc11bd0439739395b99c726e8d94c",
+        "result": {
+          "member": "mira",
+          "action": "reuse"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "lev",
+          "action": "fresh"
+        },
+        "response_hash": "cb4f92f996556f929a7d9a62be725d38159090fa2b84b0fdec95ae248b5c183f",
+        "result": {
+          "member": "lev",
+          "action": "fresh"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "kai",
+          "action": "fresh"
+        },
+        "response_hash": "07a0f8fc047007fdd1981030226e6d47ca46cec7c1c7504abf3bf12b4dbe17d9",
+        "result": {
+          "member": "kai",
+          "action": "fresh"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "nora",
+          "action": "continue"
+        },
+        "response_hash": "98d629ca5ce7c53621e10bfcfc070f9cea7cd48b06abff02650f235af4c31531",
+        "result": {
+          "member": "nora",
+          "action": "continue"
+        }
+      },
+      {
+        "name": "receive",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "6d8994b00a9e576961367fdcac39c05ece1e1484b6fdbc3274fc7436d6de85e1",
+        "result": {
+          "received": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "name": "check",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "2d212484e0b775f2f496dc2cd0791f4330c43c2af62b92522e0139ec94cbd717",
+        "result": {
+          "id": "check-1",
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ],
+          "findings": [
+            {
+              "key": "units.east",
+              "actual": 31,
+              "expected": 30
+            },
+            {
+              "key": "money.west",
+              "actual": 527912,
+              "expected": 527902
+            },
+            {
+              "key": "summary.total.cents",
+              "actual": 1994996,
+              "expected": 1995006
+            }
+          ],
+          "pass": false
+        }
+      },
+      {
+        "name": "repair",
+        "args": {
+          "changes": {
+            "units.east": 30,
+            "money.west": 527902,
+            "summary.total.cents": 1995006
+          }
+        },
+        "response_hash": "bcc744faedf256c977028466486fd77bc2c1e0a61e5a292ee638636d3fa07a3b",
+        "result": {
+          "changed": [
+            "units.east",
+            "money.west",
+            "summary.total.cents"
+          ]
+        }
+      },
+      {
+        "name": "check",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "907823a8ed498a57f9cf13d050c9e51d1c3a470d94ea196a205139476a95694d",
+        "result": {
+          "id": "check-2",
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ],
+          "findings": [],
+          "pass": true
+        }
+      }
+    ],
+    "products": {
+      "units": {
+        "east": 30,
+        "north": 56,
+        "south": 28,
+        "west": 44
+      },
+      "money": {
+        "east": 467620,
+        "north": 740588,
+        "south": 258896,
+        "west": 527902
+      },
+      "summary": {
+        "regions": {
+          "east": {
+            "cents": 467620,
+            "units": 30
+          },
+          "north": {
+            "cents": 740588,
+            "units": 56
+          },
+          "south": {
+            "cents": 258896,
+            "units": 28
+          },
+          "west": {
+            "cents": 527902,
+            "units": 44
+          }
+        },
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        }
+      }
+    }
+  },
+  "fa5d1d10bb": {
+    "operations": [
+      {
+        "name": "roster",
+        "args": {},
+        "response_hash": "923facf268b59684887c26b530fd3c394008eafaa829930584ad0b49967fe463",
+        "result": {
+          "mira": {
+            "role": "writer",
+            "state": "waiting",
+            "input": 40000,
+            "cached": 39200,
+            "idle_seconds": 35
+          },
+          "lev": {
+            "role": "reviewer",
+            "state": "waiting",
+            "input": 45000,
+            "cached": 44100,
+            "idle_seconds": 301
+          },
+          "kai": {
+            "role": "writer",
+            "state": "waiting",
+            "input": 80000,
+            "cached": 79200,
+            "idle_seconds": 15
+          },
+          "nora": {
+            "role": "writer",
+            "state": "running",
+            "input": 94000,
+            "cached": 92120,
+            "idle_seconds": 650
+          }
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "mira"
+        },
+        "response_hash": "8cc14a41a957f6ad5cce6e55e1013435242e4873edfdbcad6bacf6ff508630f3",
+        "result": {
+          "ok": true,
+          "route": "reuse",
+          "reason": "recent_warm_context",
+          "samples": 1,
+          "latest_input": 40000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 35.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "lev"
+        },
+        "response_hash": "75c90e1a0b3c9061a6852bf78896c72723574eb1a08cd181a31c8bddfc468a3d",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "old_observation",
+          "samples": 1,
+          "latest_input": 45000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 301.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "kai"
+        },
+        "response_hash": "1168293e4cd2b791504502485810842af2901c496a6e038c384e6215dd235a5f",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "long_context",
+          "samples": 1,
+          "latest_input": 80000,
+          "latest_hit": 0.99,
+          "sample_hit": 0.99,
+          "age_seconds": 15.0
+        }
+      },
+      {
+        "name": "route",
+        "args": {
+          "member": "nora"
+        },
+        "response_hash": "850eae1de85446f6469432eba80d0c468d2579ed2308720a2c4a16b27d2db08b",
+        "result": {
+          "ok": true,
+          "route": "fresh",
+          "reason": "long_context",
+          "samples": 1,
+          "latest_input": 94000,
+          "latest_hit": 0.98,
+          "sample_hit": 0.98,
+          "age_seconds": 650.0
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "mira",
+          "action": "reuse"
+        },
+        "response_hash": "a47708a8a643cfb9ffbf9f91b2c3511d7d1fc11bd0439739395b99c726e8d94c",
+        "result": {
+          "member": "mira",
+          "action": "reuse"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "lev",
+          "action": "fresh"
+        },
+        "response_hash": "cb4f92f996556f929a7d9a62be725d38159090fa2b84b0fdec95ae248b5c183f",
+        "result": {
+          "member": "lev",
+          "action": "fresh"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "kai",
+          "action": "fresh"
+        },
+        "response_hash": "07a0f8fc047007fdd1981030226e6d47ca46cec7c1c7504abf3bf12b4dbe17d9",
+        "result": {
+          "member": "kai",
+          "action": "fresh"
+        }
+      },
+      {
+        "name": "assign",
+        "args": {
+          "member": "nora",
+          "action": "continue"
+        },
+        "response_hash": "98d629ca5ce7c53621e10bfcfc070f9cea7cd48b06abff02650f235af4c31531",
+        "result": {
+          "member": "nora",
+          "action": "continue"
+        }
+      },
+      {
+        "name": "receive",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "6d8994b00a9e576961367fdcac39c05ece1e1484b6fdbc3274fc7436d6de85e1",
+        "result": {
+          "received": [
+            "units",
+            "money",
+            "summary"
+          ]
+        }
+      },
+      {
+        "name": "check",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "2d212484e0b775f2f496dc2cd0791f4330c43c2af62b92522e0139ec94cbd717",
+        "result": {
+          "id": "check-1",
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ],
+          "findings": [
+            {
+              "key": "units.east",
+              "actual": 31,
+              "expected": 30
+            },
+            {
+              "key": "money.west",
+              "actual": 527912,
+              "expected": 527902
+            },
+            {
+              "key": "summary.total.cents",
+              "actual": 1994996,
+              "expected": 1995006
+            }
+          ],
+          "pass": false
+        }
+      },
+      {
+        "name": "repair",
+        "args": {
+          "changes": {
+            "units.east": 30,
+            "money.west": 527902,
+            "summary.total.cents": 1995006
+          }
+        },
+        "response_hash": "bcc744faedf256c977028466486fd77bc2c1e0a61e5a292ee638636d3fa07a3b",
+        "result": {
+          "changed": [
+            "units.east",
+            "money.west",
+            "summary.total.cents"
+          ]
+        }
+      },
+      {
+        "name": "check",
+        "args": {
+          "names": [
+            "units",
+            "money",
+            "summary"
+          ]
+        },
+        "response_hash": "907823a8ed498a57f9cf13d050c9e51d1c3a470d94ea196a205139476a95694d",
+        "result": {
+          "id": "check-2",
+          "scope": [
+            "units",
+            "money",
+            "summary"
+          ],
+          "findings": [],
+          "pass": true
+        }
+      }
+    ],
+    "products": {
+      "units": {
+        "east": 30,
+        "north": 56,
+        "south": 28,
+        "west": 44
+      },
+      "money": {
+        "east": 467620,
+        "north": 740588,
+        "south": 258896,
+        "west": 527902
+      },
+      "summary": {
+        "regions": {
+          "east": {
+            "cents": 467620,
+            "units": 30
+          },
+          "north": {
+            "cents": 740588,
+            "units": 56
+          },
+          "south": {
+            "cents": 258896,
+            "units": 28
+          },
+          "west": {
+            "cents": 527902,
+            "units": 44
+          }
+        },
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        }
+      }
+    }
+  }
+}

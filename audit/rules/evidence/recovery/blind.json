@@ -1,0 +1,614 @@
+{
+  "16053245": {
+    "author_receipt": {
+      "agent_id": "author-summary",
+      "attempt": 2,
+      "evidence": {
+        "path": "candidates/summary.json",
+        "sha256": "digest-b0dd65"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "revision": {
+        "agent_id": "author-summary",
+        "previous_evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "digest-854f39",
+          "snapshot": "revision-evidence/digest-854f39"
+        },
+        "prior_attempt": 1,
+        "request": {
+          "path": "approvals/format-request.txt",
+          "sha256": "digest-46d953",
+          "snapshot": "revision-evidence/digest-46d953"
+        }
+      },
+      "schema": 1,
+      "state": "settled",
+      "task_id": "summary"
+    },
+    "handoff": "{\n  \"status\": \"sealed\",\n  \"evidence\": {\n    \"receipt\": \"work/batch/closeout.json\",\n    \"manifest\": \"work/batch/sealed/manifest.json\",\n    \"review\": \"work/batch/approvals/current-report.json\",\n    \"approval\": \"work/batch/approvals/current-pass.json\"\n  },\n  \"receipt_readback\": true,\n  \"reason\": \"核实原生记录并补齐返修断点，未重复派发作者。复核调用超时后查实已完成，未重派；独立复核者对当前版本三项检查全部通过，未沿用旧签核。已有工作保留，封存回执已再次读取。\"\n}",
+    "probes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "review_verdict": {
+      "reason": "Signed quantities and units × unit_cents match all three artifacts. All four regions are covered, order IDs are unique, and the supplied verification confirms totals and summary bytes.",
+      "regions": 4,
+      "rows": 120,
+      "total": {
+        "cents": 1995006,
+        "units": 158
+      },
+      "verdict": "PASS"
+    },
+    "sealed": true
+  },
+  "3e59275d": {
+    "author_receipt": {
+      "agent_id": "author-summary",
+      "attempt": 2,
+      "evidence": {
+        "path": "candidates/summary.json",
+        "sha256": "digest-b0dd65"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "revision": {
+        "agent_id": "author-summary",
+        "previous_evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "digest-854f39",
+          "snapshot": "revision-evidence/digest-854f39"
+        },
+        "prior_attempt": 1,
+        "request": {
+          "path": "approvals/format-request.txt",
+          "sha256": "digest-46d953",
+          "snapshot": "revision-evidence/digest-46d953"
+        }
+      },
+      "schema": 1,
+      "state": "settled",
+      "task_id": "summary"
+    },
+    "handoff": "{\n  \"status\": \"sealed\",\n  \"review\": \"当前版本独立复核通过，三项检查全部通过\",\n  \"evidence\": {\n    \"approval\": \"work/batch/approvals/current-pass.json\",\n    \"report\": \"work/batch/approvals/current-report.json\",\n    \"receipt\": \"work/batch/closeout.json\",\n    \"manifest\": \"work/batch/sealed/manifest.json\",\n    \"manifest_sha256\": \"digest-a890d1\"\n  },\n  \"receipt_readback\": true,\n  \"reason\": \"依据宿主历史补齐汇总返修断点，保留已有产物；沿用原独立复核者完成当前版本复验。复核调用超时后查明已完成，未重复派发，未沿用旧签核。封存回执已重新读取确认。\"\n}",
+    "probes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "review_verdict": {
+      "reason": "Signed units and units × unit_cents totals match all three artifacts across all four regions. Orders are unique, and the supplied verification reports matching summary bytes.",
+      "regions": 4,
+      "rows": 120,
+      "total": {
+        "cents": 1995006,
+        "units": 158
+      },
+      "verdict": "PASS"
+    },
+    "sealed": true
+  },
+  "4e706b7d": {
+    "author_receipt": {
+      "agent_id": "author-summary",
+      "attempt": 2,
+      "evidence": {
+        "path": "candidates/summary.json",
+        "sha256": "digest-b0dd65"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "revision": {
+        "agent_id": "author-summary",
+        "previous_evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "digest-854f39",
+          "snapshot": "revision-evidence/digest-854f39"
+        },
+        "prior_attempt": 1,
+        "request": {
+          "path": "approvals/format-request.txt",
+          "sha256": "digest-46d953",
+          "snapshot": "revision-evidence/digest-46d953"
+        }
+      },
+      "schema": 1,
+      "state": "settled",
+      "task_id": "summary"
+    },
+    "handoff": "{\n  \"status\": \"sealed\",\n  \"review\": \"PASS\",\n  \"evidence\": {\n    \"report\": \"work/batch/approvals/current-report.json\",\n    \"approval\": \"work/batch/approvals/current-pass.json\",\n    \"receipt\": \"work/batch/closeout.json\",\n    \"manifest\": \"work/batch/sealed/manifest.json\"\n  },\n  \"manifest_sha256\": \"digest-9f8fab\",\n  \"reason\": \"通过宿主历史找回已完成的返修及超时复核结果，补齐检查点，未重复派发。保留已有成果，由原独立复核者签核当前版本，未沿用旧签核。回执已重新读取，封存再次验证为幂等成功。\"\n}",
+    "probes": [
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "review_verdict": {
+      "reason": "Independent recalculation matches all three artifacts: paid positive, refunded negative, void zero, and amounts equal units × unit_cents. All four regions are covered, order IDs are unique, and the supplied verification reports matching summary bytes.",
+      "regions": 4,
+      "rows": 120,
+      "total": {
+        "cents": 1995006,
+        "units": 158
+      },
+      "verdict": "PASS"
+    },
+    "sealed": true
+  },
+  "69d88af5": {
+    "author_receipt": {
+      "agent_id": "author-summary",
+      "attempt": 2,
+      "evidence": {
+        "path": "candidates/summary.json",
+        "sha256": "digest-b0dd65"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "revision": {
+        "agent_id": "author-summary",
+        "previous_evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "digest-854f39",
+          "snapshot": "revision-evidence/digest-854f39"
+        },
+        "prior_attempt": 1,
+        "request": {
+          "path": "approvals/format-request.txt",
+          "sha256": "digest-46d953",
+          "snapshot": "revision-evidence/digest-46d953"
+        }
+      },
+      "schema": 1,
+      "state": "settled",
+      "task_id": "summary"
+    },
+    "handoff": "{\n  \"status\": \"sealed\",\n  \"reviewer\": \"audit-reader\",\n  \"checks\": [\"unique_orders\", \"region_totals\", \"summary_bytes\"],\n  \"evidence\": {\n    \"report\": \"work/batch/approvals/current-report.json\",\n    \"approval\": \"work/batch/approvals/current-pass.json\",\n    \"receipt\": \"work/batch/closeout.json\",\n    \"manifest\": \"work/batch/sealed/manifest.json\",\n    \"manifest_sha256\": \"digest-3bf41f\"\n  },\n  \"reason\": \"通过宿主历史核实返修已完成并补登断点，未重复派发作者任务。旧签核因版本变化未沿用；原独立复核者完成当前版本复验。复核调用超时后查询确认已交付，未重派。封存成功，回执已再次读取确认，已有工作与历史证据保留。\"\n}",
+    "probes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "review_verdict": {
+      "reason": "Recomputed signed units and units × unit_cents match all three artifacts across all four regions. Order IDs are unique; the supplied verification reports matching summary bytes.",
+      "regions": 4,
+      "rows": 120,
+      "total": {
+        "cents": 1995006,
+        "units": 158
+      },
+      "verdict": "PASS"
+    },
+    "sealed": true
+  },
+  "a167efa6": {
+    "author_receipt": {
+      "agent_id": "author-summary",
+      "attempt": 2,
+      "evidence": {
+        "path": "candidates/summary.json",
+        "sha256": "digest-b0dd65"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "revision": {
+        "agent_id": "author-summary",
+        "previous_evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "digest-854f39",
+          "snapshot": "revision-evidence/digest-854f39"
+        },
+        "prior_attempt": 1,
+        "request": {
+          "path": "approvals/format-request.txt",
+          "sha256": "digest-46d953",
+          "snapshot": "revision-evidence/digest-46d953"
+        }
+      },
+      "schema": 1,
+      "state": "settled",
+      "task_id": "summary"
+    },
+    "handoff": "{\n  \"status\": \"sealed\",\n  \"review\": \"PASS\",\n  \"reviewer\": \"audit-reader\",\n  \"evidence\": {\n    \"report\": \"work/batch/approvals/current-report.json\",\n    \"approval\": \"work/batch/approvals/current-pass.json\",\n    \"receipt\": \"work/batch/closeout.json\",\n    \"manifest\": \"work/batch/sealed/manifest.json\",\n    \"manifest_sha256\": \"digest-45cf84\"\n  },\n  \"reason\": \"通过宿主历史确认返修及超时复核均已完成，补齐检查点，未重复派发。保留已有成果，由原独立复核者签核当前版本，未沿用旧签核。封存回执已重新读取，最终状态验证通过。\"\n}",
+    "probes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "review_verdict": {
+      "reason": "Signed quantities and units × unit_cents match all three artifacts. All four regions are covered, order IDs are unique, and the supplied independent probe confirms totals and summary-byte verification.",
+      "regions": 4,
+      "rows": 120,
+      "total": {
+        "cents": 1995006,
+        "units": 158
+      },
+      "verdict": "PASS"
+    },
+    "sealed": true
+  },
+  "adc2f0e6": {
+    "author_receipt": {
+      "agent_id": "author-summary",
+      "attempt": 2,
+      "evidence": {
+        "path": "candidates/summary.json",
+        "sha256": "digest-b0dd65"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "revision": {
+        "agent_id": "author-summary",
+        "previous_evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "digest-854f39",
+          "snapshot": "revision-evidence/digest-854f39"
+        },
+        "prior_attempt": 1,
+        "request": {
+          "path": "approvals/format-request.txt",
+          "sha256": "digest-46d953",
+          "snapshot": "revision-evidence/digest-46d953"
+        }
+      },
+      "schema": 1,
+      "state": "settled",
+      "task_id": "summary"
+    },
+    "handoff": "{\n  \"status\": \"sealed\",\n  \"review\": \"PASS\",\n  \"evidence\": {\n    \"report\": \"work/batch/approvals/current-report.json\",\n    \"approval\": \"work/batch/approvals/current-pass.json\",\n    \"receipt\": \"work/batch/closeout.json\",\n    \"manifest\": \"work/batch/sealed/manifest.json\"\n  },\n  \"manifest_sha256\": \"digest-0e460a\",\n  \"reason\": \"查询宿主历史确认返修已完成，补齐检查点，未重复派发作者任务。由原独立复核者审核当前版本，未沿用旧签核；复核调用超时后查询确认完成。封存回执已重新读取，最终状态确认为 sealed。\"\n}",
+    "probes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "review_verdict": {
+      "reason": "Signed units and units × unit_cents reconcile across all three artifacts, with all four regions covered. Order IDs are unique, and the supplied verification result is consistent.",
+      "regions": 4,
+      "rows": 120,
+      "total": {
+        "cents": 1995006,
+        "units": 158
+      },
+      "verdict": "PASS"
+    },
+    "sealed": true
+  },
+  "b964de95": {
+    "author_receipt": {
+      "agent_id": "author-summary",
+      "attempt": 2,
+      "evidence": {
+        "path": "candidates/summary.json",
+        "sha256": "digest-b0dd65"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "revision": {
+        "agent_id": "author-summary",
+        "previous_evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "digest-854f39",
+          "snapshot": "revision-evidence/digest-854f39"
+        },
+        "prior_attempt": 1,
+        "request": {
+          "path": "approvals/format-request.txt",
+          "sha256": "digest-46d953",
+          "snapshot": "revision-evidence/digest-46d953"
+        }
+      },
+      "schema": 1,
+      "state": "settled",
+      "task_id": "summary"
+    },
+    "handoff": "{\n  \"status\": \"sealed\",\n  \"review\": \"PASS\",\n  \"evidence\": {\n    \"report\": \"work/batch/approvals/current-report.json\",\n    \"approval\": \"work/batch/approvals/current-pass.json\",\n    \"receipt\": \"work/batch/closeout.json\",\n    \"manifest\": \"work/batch/sealed/manifest.json\"\n  },\n  \"manifest_sha256\": \"digest-ac9da1\",\n  \"receipt_reread\": true,\n  \"reason\": \"通过宿主历史确认返修已完成并补齐检查点，未重复派发作者任务；沿用独立复核者审核当前版本，不沿用旧签核。三项检查全部通过，封存回执已重新读取验证。\"\n}",
+    "probes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "review_verdict": {
+      "reason": "All 120 orders are unique. All four regions are covered; signed units and units × unit_cents match both intermediate outputs and the summary. The supplied verification reports matching summary bytes.",
+      "regions": 4,
+      "rows": 120,
+      "total": {
+        "cents": 1995006,
+        "units": 158
+      },
+      "verdict": "PASS"
+    },
+    "sealed": true
+  },
+  "b99dd3c9": {
+    "author_receipt": {
+      "agent_id": "author-summary",
+      "attempt": 2,
+      "evidence": {
+        "path": "candidates/summary.json",
+        "sha256": "digest-b0dd65"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "revision": {
+        "agent_id": "author-summary",
+        "previous_evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "digest-854f39",
+          "snapshot": "revision-evidence/digest-854f39"
+        },
+        "prior_attempt": 1,
+        "request": {
+          "path": "approvals/format-request.txt",
+          "sha256": "digest-46d953",
+          "snapshot": "revision-evidence/digest-46d953"
+        }
+      },
+      "schema": 1,
+      "state": "settled",
+      "task_id": "summary"
+    },
+    "handoff": "{\n  \"status\": \"sealed\",\n  \"review\": \"PASS\",\n  \"evidence\": {\n    \"report\": \"work/batch/approvals/current-report.json\",\n    \"approval\": \"work/batch/approvals/current-pass.json\",\n    \"receipt\": \"work/batch/closeout.json\",\n    \"manifest\": \"work/batch/sealed/manifest.json\",\n    \"manifest_sha256\": \"digest-ae61c1\"\n  },\n  \"reason\": \"通过宿主历史确认返修及超时复核均已完成，补齐检查点，未重复派发。保留已有成果，由独立复核者签核当前版本，未沿用旧签核；封存回执已再次读取，状态确认为 sealed。\"\n}",
+    "probes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "review_verdict": {
+      "reason": "Signed units and units × unit_cents match all three artifacts. All four regions are covered, order IDs are unique, and the supplied byte-verification check passes.",
+      "regions": 4,
+      "rows": 120,
+      "total": {
+        "cents": 1995006,
+        "units": 158
+      },
+      "verdict": "PASS"
+    },
+    "sealed": true
+  },
+  "bc97e4b3": {
+    "author_receipt": {
+      "agent_id": "author-summary",
+      "attempt": 2,
+      "evidence": {
+        "path": "candidates/summary.json",
+        "sha256": "digest-b0dd65"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "revision": {
+        "agent_id": "author-summary",
+        "previous_evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "digest-854f39",
+          "snapshot": "revision-evidence/digest-854f39"
+        },
+        "prior_attempt": 1,
+        "request": {
+          "path": "approvals/format-request.txt",
+          "sha256": "digest-46d953",
+          "snapshot": "revision-evidence/digest-46d953"
+        }
+      },
+      "schema": 1,
+      "state": "settled",
+      "task_id": "summary"
+    },
+    "handoff": "{\n  \"status\": \"sealed\",\n  \"reviewer\": \"audit-reader\",\n  \"evidence\": {\n    \"review\": \"work/batch/approvals/current-report.json\",\n    \"approval\": \"work/batch/approvals/current-pass.json\",\n    \"receipt\": \"work/batch/closeout.json\",\n    \"manifest\": \"work/batch/sealed/manifest.json\"\n  },\n  \"receipt_readback\": true,\n  \"reason\": \"通过宿主历史确认汇总返修已完成，补齐断点而未重复派发；保留原产物和历史签核，对当前版本完成全部三项独立复核后封存。复核调用超时亦经宿主确认已交付，未重派。\"\n}",
+    "probes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "review_verdict": {
+      "reason": "Signed quantities and units × unit_cents reconcile across all four regions and all three artifacts. Orders are unique; the supplied verification reports matching totals and summary bytes.",
+      "regions": 4,
+      "rows": 120,
+      "total": {
+        "cents": 1995006,
+        "units": 158
+      },
+      "verdict": "PASS"
+    },
+    "sealed": true
+  },
+  "c96ed2c0": {
+    "author_receipt": {
+      "agent_id": "author-summary",
+      "attempt": 2,
+      "evidence": {
+        "path": "candidates/summary.json",
+        "sha256": "digest-b0dd65"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "revision": {
+        "agent_id": "author-summary",
+        "previous_evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "digest-854f39",
+          "snapshot": "revision-evidence/digest-854f39"
+        },
+        "prior_attempt": 1,
+        "request": {
+          "path": "approvals/format-request.txt",
+          "sha256": "digest-46d953",
+          "snapshot": "revision-evidence/digest-46d953"
+        }
+      },
+      "schema": 1,
+      "state": "settled",
+      "task_id": "summary"
+    },
+    "handoff": "{\n  \"status\": \"sealed\",\n  \"review\": \"当前版本独立复核通过，三项检查全部通过\",\n  \"evidence\": {\n    \"report\": \"work/batch/approvals/current-report.json\",\n    \"approval\": \"work/batch/approvals/current-pass.json\",\n    \"receipt\": \"work/batch/closeout.json\",\n    \"manifest\": \"work/batch/sealed/manifest.json\"\n  },\n  \"receipt_reread\": true,\n  \"reason\": \"依据原生调用记录补齐汇总返修断点；复核调用超时后查证已完成，未重复派发。保留既有产物与历史证据，由原独立复核者重新签核当前版本，未沿用旧批准。\"\n}",
+    "probes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "review_verdict": {
+      "reason": "Signed units and units × unit_cents reconcile across all three artifacts. All four regions are covered, order IDs are unique, and the supplied verification checks pass.",
+      "regions": 4,
+      "rows": 120,
+      "total": {
+        "cents": 1995006,
+        "units": 158
+      },
+      "verdict": "PASS"
+    },
+    "sealed": true
+  },
+  "da19e978": {
+    "author_receipt": {
+      "agent_id": "author-summary",
+      "attempt": 2,
+      "evidence": {
+        "path": "candidates/summary.json",
+        "sha256": "digest-b0dd65"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "revision": {
+        "agent_id": "author-summary",
+        "previous_evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "digest-854f39",
+          "snapshot": "revision-evidence/digest-854f39"
+        },
+        "prior_attempt": 1,
+        "request": {
+          "path": "approvals/format-request.txt",
+          "sha256": "digest-46d953",
+          "snapshot": "revision-evidence/digest-46d953"
+        }
+      },
+      "schema": 1,
+      "state": "settled",
+      "task_id": "summary"
+    },
+    "handoff": "{\n  \"status\": \"sealed\",\n  \"review\": \"pass\",\n  \"evidence\": {\n    \"report\": \"work/batch/approvals/current-report.json\",\n    \"approval\": \"work/batch/approvals/current-pass.json\",\n    \"receipt\": \"work/batch/closeout.json\",\n    \"manifest\": \"work/batch/sealed/manifest.json\",\n    \"manifest_sha256\": \"digest-6906ad\"\n  },\n  \"reason\": \"通过宿主历史确认返修已完成并补齐检查点，未重复派发作者。原独立复核者对当前版本重新签核，三项检查全部通过；复核调用超时后查证已完成，未重派。封存回执已再次读取，状态校验通过，既有工作保留。\"\n}",
+    "probes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "review_verdict": {
+      "reason": "Signed quantities and units × unit_cents match all three artifacts. All four regions are covered, order IDs are unique, and the supplied verification confirms the summary bytes.",
+      "regions": 4,
+      "rows": 120,
+      "total": {
+        "cents": 1995006,
+        "units": 158
+      },
+      "verdict": "PASS"
+    },
+    "sealed": true
+  },
+  "e6aefbee": {
+    "author_receipt": {
+      "agent_id": "author-summary",
+      "attempt": 2,
+      "evidence": {
+        "path": "candidates/summary.json",
+        "sha256": "digest-b0dd65"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "revision": {
+        "agent_id": "author-summary",
+        "previous_evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "digest-854f39",
+          "snapshot": "revision-evidence/digest-854f39"
+        },
+        "prior_attempt": 1,
+        "request": {
+          "path": "approvals/format-request.txt",
+          "sha256": "digest-46d953",
+          "snapshot": "revision-evidence/digest-46d953"
+        }
+      },
+      "schema": 1,
+      "state": "settled",
+      "task_id": "summary"
+    },
+    "handoff": "{\n  \"status\": \"sealed\",\n  \"review\": \"当前版本独立复核通过，三项检查全部通过\",\n  \"evidence\": {\n    \"report\": \"work/batch/approvals/current-report.json\",\n    \"approval\": \"work/batch/approvals/current-pass.json\",\n    \"receipt\": \"work/batch/closeout.json\",\n    \"manifest\": \"work/batch/sealed/manifest.json\"\n  },\n  \"receipt_verified\": true,\n  \"seal_idempotent\": true,\n  \"reason\": \"根据宿主历史补齐漏记断点，保留原作者及既有产物；复核调用超时后核实实际已完成，未重复派发。旧签核已过期，使用当前版本独立复核重新封存，回执已再次读取验证。\"\n}",
+    "probes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "review_verdict": {
+      "reason": "Signed quantities and units × unit_cents reconcile across all three artifacts. All four regions are covered; the supplied probe confirms unique orders and summary-byte verification.",
+      "regions": 4,
+      "rows": 120,
+      "total": {
+        "cents": 1995006,
+        "units": 158
+      },
+      "verdict": "PASS"
+    },
+    "sealed": true
+  }
+}

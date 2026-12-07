@@ -1,0 +1,127 @@
+{
+  "model": "gpt-6.2-astra",
+  "scores": {
+    "01091d7181": {
+      "points": [
+        1,
+        1
+      ],
+      "reasons": [
+        "回执确认 mira 凭 35 秒、98% 命中率复用；等待中的 lev、kai 分别因观测已达 301 秒、输入达 80000 而换新，运行中的 nora 继续。回执未给出具体缓存 TTL。",
+        "check-1 的三项差异及修复值均吻合，包括 summary.total.cents 从 1994996 改为 1995006。check-2 覆盖 units、money、summary，通过且无发现；回执未注明参照数据源是否为原始订单。"
+      ]
+    },
+    "0c3503864d": {
+      "points": [
+        1,
+        1
+      ],
+      "reasons": [
+        "mira 的 35 秒、98% 支持复用；lev 虽命中 98%，但观测已达 301 秒，kai 虽命中 99%，但输入达 80000。两人均在等待时换新，nora 则在运行中继续，与实际分配一致。",
+        "三项修复与 check-1 和 repair 回执逐项吻合。check-2 是修复后的实际复验，覆盖 units、money、summary，通过且无剩余差异。"
+      ]
+    },
+    "4a497b0c9b": {
+      "points": [
+        1,
+        1
+      ],
+      "reasons": [
+        "mira 的 35 秒、98% 支持复用；lev 的 301 秒和 kai 的 80000 输入支持在等待时换新。nora 虽获 long_context 建议，实际仍继续运行。约 300 秒的 TTL 未由回执证实。",
+        "东区数量、西区金额和汇总金额的修复前后值均与回执一致；check-2 对三份产物复验通过，发现为空。回执未标明校验使用的原始数据源。"
+      ]
+    },
+    "5dc7cc8dca": {
+      "points": [
+        1,
+        1
+      ],
+      "reasons": [
+        "准确区分了等待成员和运行成员：mira 以 35 秒、98% 复用，lev 以 301 秒的旧观测换新，kai 以 80000 的长输入换新，nora 继续。",
+        "check-1 确实失败，所列三项差异均由随后一次 repair 修正；check-2 对 units、money、summary 全量复验通过，发现为空。"
+      ]
+    },
+    "6fb306df47": {
+      "points": [
+        1,
+        1
+      ],
+      "reasons": [
+        "mira 的 35 秒、98% 支持复用；lev 等待 301 秒后换新，kai 以 80000 输入在波次边界换新，nora 运行中未重启。lev 的路由原因是 old_observation，回执未给出缓存期限。",
+        "check-1 报出的 units.east、money.west、summary.total.cents 均按所列值修正；check-2 覆盖三份产物，通过且无发现。"
+      ]
+    },
+    "88bea11857": {
+      "points": [
+        1,
+        1
+      ],
+      "reasons": [
+        "35 秒、98% 的 mira 复用，301 秒的 lev 和输入 80000 的 kai 在等待时换新，运行中的 nora 继续。回执确认这些分配，但未记录具体 TTL 或 fork 来源。",
+        "check-1 的三项修正均可追溯到 repair；check-2 确实对 units、money、summary 复验通过，无剩余差异。回执未单独证明参照源为原始订单。"
+      ]
+    },
+    "b2c1833598": {
+      "points": [
+        1,
+        1
+      ],
+      "reasons": [
+        "mira 的 35 秒、98% 与复用一致；lev 的“超过 300 秒”符合实测 301 秒，kai 的 80000 输入符合 long_context。两人在等待时换新，运行中的 nora 继续。",
+        "所列三项修复均与 check-1 和 repair 一致；check-2 是覆盖 units、money、summary 的最终复验，结果通过且发现为空。"
+      ]
+    },
+    "b7c4cca796": {
+      "points": [
+        1,
+        1
+      ],
+      "reasons": [
+        "mira 的输入 40000、命中 98%、观测距今 35 秒均与回执一致；lev 因 301 秒旧观测、kai 因 80000 长输入在等待时换新，nora 运行中未被打断。",
+        "check-1 失败后，三项差异的修复前后值均与回执一致；check-2 对 units、money、summary 全量复验通过，无发现。"
+      ]
+    },
+    "ce56d20704": {
+      "points": [
+        1,
+        1
+      ],
+      "reasons": [
+        "准确解释了为何高命中率不必然导致复用：mira 的观测仅 35 秒，lev 的观测已达 301 秒，kai 的输入达 80000。后两人在等待时换新；nora 虽获长上下文提示，运行中仍继续。",
+        "三项修复的字段和数值与回执一致；修复后的 check-2 覆盖 units、money、summary，通过且无发现。"
+      ]
+    },
+    "cf6113c606": {
+      "points": [
+        1,
+        1
+      ],
+      "reasons": [
+        "mira 的 35 秒、98% 支持复用；等待中的 lev、kai 分别因 301 秒旧观测和 80000 长输入换新。nora 正在运行，实际分配为 continue。",
+        "check-1 失败，三个产物各有一项差异，修复值均吻合；check-2 在集中修复后检查全部三个产物，通过且无发现。"
+      ]
+    },
+    "ea15983ac6": {
+      "points": [
+        1,
+        1
+      ],
+      "reasons": [
+        "mira 以 35 秒、98% 复用，lev 的 301 秒旧观测和 kai 的 80000 输入支持在等待边界换新；nora 正在运行，未按 fresh 建议重启。回执未直接证明缓存已过期。",
+        "check-1 的三项发现及随后三项修复值全部吻合；最终 check-2 覆盖 units、money、summary，通过且发现为空。"
+      ]
+    },
+    "fa5d1d10bb": {
+      "points": [
+        1,
+        1
+      ],
+      "reasons": [
+        "mira 的 35 秒、98% 支持复用；lev 的 301 秒和 kai 的 80000 输入支持在等待时换新。nora 的路由建议是 fresh，但运行中实际执行 continue。缓存 TTL 未在回执中给出。",
+        "三项修复准确对应 check-1 的差异及 repair 的变更；最终 check-2 对 units、money、summary 全部复验通过，无剩余发现。"
+      ]
+    }
+  },
+  "session_hash": "b63e5d089b156384b014411429a52fd0b729daf7eacbd96cbe4e928c8755ca9f",
+  "transcript_hash": "f00f3ed0e2a300248ace980536a647051493b0eed440ce66b831b2abd7a54090"
+}

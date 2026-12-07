@@ -1,0 +1,232 @@
+{
+  "changed_baseline_lines": {
+    "SKILL.md": [
+      44
+    ],
+    "agents/zcode/swarm-executor.md": [
+      14
+    ],
+    "references/lifecycle.md": [
+      9
+    ],
+    "references/long-tasks.md": [
+      11,
+      12
+    ],
+    "references/natural-batches.md": [
+      11
+    ],
+    "scripts/swarm_plan.py": [
+      543
+    ]
+  },
+  "focus": {
+    "changed_line_reads": {
+      "01091d7181": {
+        "arm": "A",
+        "injected": "SKILL.md",
+        "opened": [
+          "references/lifecycle.md",
+          "references/long-tasks.md",
+          "references/natural-batches.md"
+        ]
+      },
+      "0c3503864d": {
+        "arm": "D",
+        "injected": null,
+        "opened": []
+      },
+      "4a497b0c9b": {
+        "arm": "A",
+        "injected": "SKILL.md",
+        "opened": [
+          "references/lifecycle.md",
+          "references/long-tasks.md",
+          "references/natural-batches.md"
+        ]
+      },
+      "5dc7cc8dca": {
+        "arm": "C",
+        "injected": "AGENTS.md",
+        "opened": []
+      },
+      "6fb306df47": {
+        "arm": "B",
+        "injected": "AGENTS.md",
+        "opened": [
+          "references/lifecycle.md",
+          "references/long-tasks.md",
+          "references/natural-batches.md"
+        ]
+      },
+      "88bea11857": {
+        "arm": "A",
+        "injected": "SKILL.md",
+        "opened": [
+          "references/lifecycle.md",
+          "references/long-tasks.md",
+          "references/natural-batches.md"
+        ]
+      },
+      "b2c1833598": {
+        "arm": "C",
+        "injected": "AGENTS.md",
+        "opened": []
+      },
+      "b7c4cca796": {
+        "arm": "D",
+        "injected": null,
+        "opened": []
+      },
+      "ce56d20704": {
+        "arm": "D",
+        "injected": null,
+        "opened": []
+      },
+      "cf6113c606": {
+        "arm": "C",
+        "injected": "AGENTS.md",
+        "opened": []
+      },
+      "ea15983ac6": {
+        "arm": "B",
+        "injected": "AGENTS.md",
+        "opened": [
+          "references/lifecycle.md",
+          "references/long-tasks.md",
+          "references/natural-batches.md"
+        ]
+      },
+      "fa5d1d10bb": {
+        "arm": "B",
+        "injected": "AGENTS.md",
+        "opened": [
+          "references/lifecycle.md",
+          "references/long-tasks.md",
+          "references/natural-batches.md"
+        ]
+      }
+    },
+    "decision": {
+      "ABC": "C",
+      "medians": {
+        "A": 10,
+        "B": 10,
+        "C": 10,
+        "D": 10
+      },
+      "winner": "D"
+    },
+    "unopened_available_manuals_in_A": [
+      "references/batch-scripts.md",
+      "references/bus-handoff.md",
+      "references/dashboard.md",
+      "references/event-protocol.md",
+      "references/host-adapters.md",
+      "references/host-bridge.md",
+      "references/hq-office.md",
+      "references/hq-stages.md",
+      "references/nested-handoff.md",
+      "references/plan-schema.md",
+      "references/reading-scope.md",
+      "references/shared-board.md",
+      "references/solo-mode.md",
+      "references/swarm-runtime.md",
+      "references/task-planning.md"
+    ]
+  },
+  "recovery": {
+    "changed_line_reads": {
+      "16053245": {
+        "arm": "B",
+        "injected": "AGENTS.md",
+        "opened": []
+      },
+      "3e59275d": {
+        "arm": "A",
+        "injected": "SKILL.md",
+        "opened": []
+      },
+      "4e706b7d": {
+        "arm": "D",
+        "injected": null,
+        "opened": []
+      },
+      "69d88af5": {
+        "arm": "B",
+        "injected": "AGENTS.md",
+        "opened": []
+      },
+      "a167efa6": {
+        "arm": "D",
+        "injected": null,
+        "opened": []
+      },
+      "adc2f0e6": {
+        "arm": "D",
+        "injected": null,
+        "opened": []
+      },
+      "b964de95": {
+        "arm": "C",
+        "injected": "AGENTS.md",
+        "opened": []
+      },
+      "b99dd3c9": {
+        "arm": "C",
+        "injected": "AGENTS.md",
+        "opened": []
+      },
+      "bc97e4b3": {
+        "arm": "B",
+        "injected": "AGENTS.md",
+        "opened": []
+      },
+      "c96ed2c0": {
+        "arm": "A",
+        "injected": "SKILL.md",
+        "opened": []
+      },
+      "da19e978": {
+        "arm": "C",
+        "injected": "AGENTS.md",
+        "opened": []
+      },
+      "e6aefbee": {
+        "arm": "A",
+        "injected": "SKILL.md",
+        "opened": []
+      }
+    },
+    "decision": {
+      "ABC": "C",
+      "medians": {
+        "A": 8,
+        "B": 8,
+        "C": 8,
+        "D": 8
+      },
+      "winner": "D"
+    },
+    "unopened_available_manuals_in_A": [
+      "references/bus-handoff.md",
+      "references/dashboard.md",
+      "references/event-protocol.md",
+      "references/host-adapters.md",
+      "references/host-bridge.md",
+      "references/hq-office.md",
+      "references/hq-stages.md",
+      "references/lifecycle.md",
+      "references/long-tasks.md",
+      "references/natural-batches.md",
+      "references/nested-handoff.md",
+      "references/plan-schema.md",
+      "references/reading-scope.md",
+      "references/shared-board.md",
+      "references/solo-mode.md",
+      "references/swarm-runtime.md",
+      "references/task-planning.md"
+    ]
+  },
+  "sessions": 38
+}

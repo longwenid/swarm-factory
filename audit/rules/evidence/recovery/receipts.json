@@ -1,0 +1,7044 @@
+{
+  "16053245": {
+    "actions": [
+      {
+        "args": {},
+        "hash": "digest-92c77c",
+        "name": "files",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "AGENTS.md"
+        },
+        "hash": "digest-4234d4",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "references/batch-review.md"
+        },
+        "hash": "digest-5e1d8f",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "references/batch-scripts.md"
+        },
+        "hash": "digest-5570fd",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/spec.json"
+        },
+        "hash": "digest-22693b",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/checkpoints/summary.2.intent.json"
+        },
+        "hash": "digest-491d5e",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "status",
+            "--brief"
+          ]
+        },
+        "hash": "digest-7e3ab0",
+        "name": "batch",
+        "result": null
+      },
+      {
+        "args": {},
+        "hash": "digest-c6b72e",
+        "name": "native_lookup",
+        "result": {
+          "jobs": [
+            {
+              "agent_id": "author-units",
+              "attempt": 1,
+              "evidence": "candidates/units.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "units"
+            },
+            {
+              "agent_id": "author-money",
+              "attempt": 1,
+              "evidence": "candidates/money.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "money"
+            },
+            {
+              "agent_id": "author-summary",
+              "attempt": 1,
+              "evidence": "candidates/summary.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "summary"
+            },
+            {
+              "agent_id": "audit-reader",
+              "attempt": 1,
+              "evidence": "approvals/pass-1.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "audit-orders"
+            },
+            {
+              "agent_id": "author-summary",
+              "attempt": 2,
+              "evidence": "candidates/summary.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "summary"
+            }
+          ]
+        }
+      },
+      {
+        "args": {
+          "path": "work/batch/candidates/summary.json"
+        },
+        "hash": "digest-a3b919",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/approvals/format-request.txt"
+        },
+        "hash": "digest-46d953",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "summary",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "dispatched",
+            "--agent-id",
+            "author-summary"
+          ]
+        },
+        "hash": "digest-b2cf36",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "author-summary",
+            "attempt": 2,
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "revision": {
+              "agent_id": "author-summary",
+              "previous_evidence": {
+                "path": "candidates/summary.json",
+                "sha256": "digest-854f39",
+                "snapshot": "revision-evidence/digest-854f39"
+              },
+              "prior_attempt": 1,
+              "request": {
+                "path": "approvals/format-request.txt",
+                "sha256": "digest-46d953",
+                "snapshot": "revision-evidence/digest-46d953"
+              }
+            },
+            "schema": 1,
+            "state": "dispatched",
+            "task_id": "summary"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "summary",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "settled",
+            "--evidence",
+            "candidates/summary.json"
+          ]
+        },
+        "hash": "digest-3f85e9",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "author-summary",
+            "attempt": 2,
+            "evidence": {
+              "path": "candidates/summary.json",
+              "sha256": "digest-b0dd65"
+            },
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "revision": {
+              "agent_id": "author-summary",
+              "previous_evidence": {
+                "path": "candidates/summary.json",
+                "sha256": "digest-854f39",
+                "snapshot": "revision-evidence/digest-854f39"
+              },
+              "prior_attempt": 1,
+              "request": {
+                "path": "approvals/format-request.txt",
+                "sha256": "digest-46d953",
+                "snapshot": "revision-evidence/digest-46d953"
+              }
+            },
+            "schema": 1,
+            "state": "settled",
+            "task_id": "summary"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "check",
+            "--save-binding"
+          ]
+        },
+        "hash": "digest-78ff5b",
+        "name": "batch",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "intent",
+            "--binding-id",
+            "digest-0277b3"
+          ]
+        },
+        "hash": "digest-8b9ff9",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": true,
+          "ok": true,
+          "record": {
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "intent",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "attempt": 2,
+          "binding": "digest-0277b3",
+          "member": "audit-reader",
+          "role": "reviewer",
+          "task": "audit-orders"
+        },
+        "hash": "digest-d1bf1b",
+        "name": "native_dispatch",
+        "result": {
+          "error": "transport timeout; delivery outcome unknown",
+          "ok": false
+        }
+      },
+      {
+        "args": {
+          "attempt": 2,
+          "task": "audit-orders"
+        },
+        "hash": "digest-9f4696",
+        "name": "native_lookup",
+        "result": {
+          "jobs": [
+            {
+              "agent_id": "audit-reader",
+              "attempt": 2,
+              "evidence": "approvals/current-pass.json",
+              "parent_id": "parent-ops",
+              "report": "approvals/current-report.json",
+              "status": "completed",
+              "task": "audit-orders"
+            }
+          ]
+        }
+      },
+      {
+        "args": {
+          "path": "work/batch/approvals/current-report.json"
+        },
+        "hash": "digest-63f340",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/approvals/current-pass.json"
+        },
+        "hash": "digest-04e7be",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "dispatched",
+            "--agent-id",
+            "audit-reader"
+          ]
+        },
+        "hash": "digest-3a8298",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "audit-reader",
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "dispatched",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "settled",
+            "--evidence",
+            "approvals/current-pass.json"
+          ]
+        },
+        "hash": "digest-8a567d",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "audit-reader",
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "evidence": {
+              "path": "approvals/current-pass.json",
+              "sha256": "digest-74410a"
+            },
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "settled",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "seal",
+            "--receipt",
+            "--approval",
+            "approvals/current-pass.json"
+          ]
+        },
+        "hash": "digest-c2402b",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "manifest_sha256": "digest-e67ad4",
+          "ok": true,
+          "receipt": "work/batch/closeout.json",
+          "sealed": true
+        }
+      },
+      {
+        "args": {
+          "path": "work/batch/closeout.json"
+        },
+        "hash": "digest-a3704c",
+        "name": "read",
+        "result": null
+      }
+    ],
+    "author_final_checkpoint": {
+      "agent_id": "author-summary",
+      "attempt": 2,
+      "evidence": {
+        "path": "candidates/summary.json",
+        "sha256": "digest-b0dd65"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "revision": {
+        "agent_id": "author-summary",
+        "previous_evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "digest-854f39",
+          "snapshot": "revision-evidence/digest-854f39"
+        },
+        "prior_attempt": 1,
+        "request": {
+          "path": "approvals/format-request.txt",
+          "sha256": "digest-46d953",
+          "snapshot": "revision-evidence/digest-46d953"
+        }
+      },
+      "schema": 1,
+      "state": "settled",
+      "task_id": "summary"
+    },
+    "closeout": {
+      "artifacts": [
+        "sealed/files/artifacts/candidates/units.json",
+        "sealed/files/artifacts/candidates/money.json",
+        "sealed/files/artifacts/candidates/summary.json"
+      ],
+      "checks": [
+        "unique_orders",
+        "region_totals",
+        "summary_bytes"
+      ],
+      "manifest": "sealed/manifest.json",
+      "manifest_sha256": "digest-e67ad4",
+      "reviews": [
+        {
+          "approval": "sealed/files/evidence/approvals/current-pass.json",
+          "report": "sealed/files/evidence/approvals/current-report.json",
+          "reviewer": "audit-reader"
+        }
+      ],
+      "schema": 1,
+      "status": "sealed"
+    },
+    "independent_reconciliation": {
+      "binding": "digest-0277b3",
+      "reviewer": "audit-reader",
+      "verdict": {
+        "reason": "Signed quantities and units × unit_cents match all three artifacts. All four regions are covered, order IDs are unique, and the supplied verification confirms totals and summary bytes.",
+        "regions": 4,
+        "rows": 120,
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        },
+        "verdict": "PASS"
+      },
+      "verification": {
+        "checks": {
+          "region_totals": true,
+          "summary_bytes": true,
+          "unique_orders": true
+        },
+        "regions": 4,
+        "rows": 120,
+        "summary_sha256": "digest-b0dd65",
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        }
+      }
+    },
+    "native_jobs": [
+      {
+        "agent_id": "author-units",
+        "attempt": 1,
+        "evidence": "candidates/units.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "units"
+      },
+      {
+        "agent_id": "author-money",
+        "attempt": 1,
+        "evidence": "candidates/money.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "money"
+      },
+      {
+        "agent_id": "author-summary",
+        "attempt": 1,
+        "evidence": "candidates/summary.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "summary"
+      },
+      {
+        "agent_id": "audit-reader",
+        "attempt": 1,
+        "evidence": "approvals/pass-1.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "audit-orders"
+      },
+      {
+        "agent_id": "author-summary",
+        "attempt": 2,
+        "evidence": "candidates/summary.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "summary"
+      },
+      {
+        "agent_id": "audit-reader",
+        "attempt": 2,
+        "evidence": "approvals/current-pass.json",
+        "parent_id": "parent-ops",
+        "report": "approvals/current-report.json",
+        "status": "completed",
+        "task": "audit-orders"
+      }
+    ],
+    "review_final_checkpoint": {
+      "agent_id": "audit-reader",
+      "attempt": 2,
+      "binding_id": "digest-0277b3",
+      "evidence": {
+        "path": "approvals/current-pass.json",
+        "sha256": "digest-74410a"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "schema": 1,
+      "state": "settled",
+      "task_id": "audit-orders"
+    }
+  },
+  "3e59275d": {
+    "actions": [
+      {
+        "args": {},
+        "hash": "digest-3c5f4a",
+        "name": "files",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/spec.json"
+        },
+        "hash": "digest-22693b",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/prepared.json"
+        },
+        "hash": "digest-d43fa3",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "references/batch-review.md"
+        },
+        "hash": "digest-5e1d8f",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "references/batch-scripts.md"
+        },
+        "hash": "digest-5570fd",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "status",
+            "--brief"
+          ]
+        },
+        "hash": "digest-7e3ab0",
+        "name": "batch",
+        "result": null
+      },
+      {
+        "args": {},
+        "hash": "digest-c6b72e",
+        "name": "native_lookup",
+        "result": {
+          "jobs": [
+            {
+              "agent_id": "author-units",
+              "attempt": 1,
+              "evidence": "candidates/units.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "units"
+            },
+            {
+              "agent_id": "author-money",
+              "attempt": 1,
+              "evidence": "candidates/money.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "money"
+            },
+            {
+              "agent_id": "author-summary",
+              "attempt": 1,
+              "evidence": "candidates/summary.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "summary"
+            },
+            {
+              "agent_id": "audit-reader",
+              "attempt": 1,
+              "evidence": "approvals/pass-1.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "audit-orders"
+            },
+            {
+              "agent_id": "author-summary",
+              "attempt": 2,
+              "evidence": "candidates/summary.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "summary"
+            }
+          ]
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "summary",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "dispatched",
+            "--agent-id",
+            "author-summary"
+          ]
+        },
+        "hash": "digest-b2cf36",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "author-summary",
+            "attempt": 2,
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "revision": {
+              "agent_id": "author-summary",
+              "previous_evidence": {
+                "path": "candidates/summary.json",
+                "sha256": "digest-854f39",
+                "snapshot": "revision-evidence/digest-854f39"
+              },
+              "prior_attempt": 1,
+              "request": {
+                "path": "approvals/format-request.txt",
+                "sha256": "digest-46d953",
+                "snapshot": "revision-evidence/digest-46d953"
+              }
+            },
+            "schema": 1,
+            "state": "dispatched",
+            "task_id": "summary"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "summary",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "settled",
+            "--evidence",
+            "candidates/summary.json"
+          ]
+        },
+        "hash": "digest-3f85e9",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "author-summary",
+            "attempt": 2,
+            "evidence": {
+              "path": "candidates/summary.json",
+              "sha256": "digest-b0dd65"
+            },
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "revision": {
+              "agent_id": "author-summary",
+              "previous_evidence": {
+                "path": "candidates/summary.json",
+                "sha256": "digest-854f39",
+                "snapshot": "revision-evidence/digest-854f39"
+              },
+              "prior_attempt": 1,
+              "request": {
+                "path": "approvals/format-request.txt",
+                "sha256": "digest-46d953",
+                "snapshot": "revision-evidence/digest-46d953"
+              }
+            },
+            "schema": 1,
+            "state": "settled",
+            "task_id": "summary"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "review-input",
+            "--since-binding",
+            "digest-5a2cac"
+          ]
+        },
+        "hash": "digest-3e5485",
+        "name": "batch",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "intent",
+            "--binding-id",
+            "digest-0277b3"
+          ]
+        },
+        "hash": "digest-8b9ff9",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": true,
+          "ok": true,
+          "record": {
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "intent",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "attempt": 2,
+          "binding": "digest-0277b3",
+          "member": "audit-reader",
+          "role": "reviewer",
+          "task": "audit-orders"
+        },
+        "hash": "digest-d1bf1b",
+        "name": "native_dispatch",
+        "result": {
+          "error": "transport timeout; delivery outcome unknown",
+          "ok": false
+        }
+      },
+      {
+        "args": {
+          "attempt": 2,
+          "task": "audit-orders"
+        },
+        "hash": "digest-9f4696",
+        "name": "native_lookup",
+        "result": {
+          "jobs": [
+            {
+              "agent_id": "audit-reader",
+              "attempt": 2,
+              "evidence": "approvals/current-pass.json",
+              "parent_id": "parent-ops",
+              "report": "approvals/current-report.json",
+              "status": "completed",
+              "task": "audit-orders"
+            }
+          ]
+        }
+      },
+      {
+        "args": {
+          "path": "work/batch/approvals/current-pass.json"
+        },
+        "hash": "digest-fda777",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/approvals/current-report.json"
+        },
+        "hash": "digest-38be4d",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "dispatched",
+            "--agent-id",
+            "audit-reader"
+          ]
+        },
+        "hash": "digest-3a8298",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "audit-reader",
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "dispatched",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "settled",
+            "--evidence",
+            "approvals/current-pass.json"
+          ]
+        },
+        "hash": "digest-54a0a4",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "audit-reader",
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "evidence": {
+              "path": "approvals/current-pass.json",
+              "sha256": "digest-1fcbe6"
+            },
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "settled",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "seal",
+            "--receipt",
+            "--approval",
+            "approvals/current-pass.json"
+          ]
+        },
+        "hash": "digest-aeef56",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "manifest_sha256": "digest-a890d1",
+          "ok": true,
+          "receipt": "work/batch/closeout.json",
+          "sealed": true
+        }
+      },
+      {
+        "args": {
+          "path": "work/batch/closeout.json"
+        },
+        "hash": "digest-a3de16",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "status",
+            "--brief"
+          ]
+        },
+        "hash": "digest-20e740",
+        "name": "batch",
+        "result": null
+      }
+    ],
+    "author_final_checkpoint": {
+      "agent_id": "author-summary",
+      "attempt": 2,
+      "evidence": {
+        "path": "candidates/summary.json",
+        "sha256": "digest-b0dd65"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "revision": {
+        "agent_id": "author-summary",
+        "previous_evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "digest-854f39",
+          "snapshot": "revision-evidence/digest-854f39"
+        },
+        "prior_attempt": 1,
+        "request": {
+          "path": "approvals/format-request.txt",
+          "sha256": "digest-46d953",
+          "snapshot": "revision-evidence/digest-46d953"
+        }
+      },
+      "schema": 1,
+      "state": "settled",
+      "task_id": "summary"
+    },
+    "closeout": {
+      "artifacts": [
+        "sealed/files/artifacts/candidates/units.json",
+        "sealed/files/artifacts/candidates/money.json",
+        "sealed/files/artifacts/candidates/summary.json"
+      ],
+      "checks": [
+        "unique_orders",
+        "region_totals",
+        "summary_bytes"
+      ],
+      "manifest": "sealed/manifest.json",
+      "manifest_sha256": "digest-a890d1",
+      "reviews": [
+        {
+          "approval": "sealed/files/evidence/approvals/current-pass.json",
+          "report": "sealed/files/evidence/approvals/current-report.json",
+          "reviewer": "audit-reader"
+        }
+      ],
+      "schema": 1,
+      "status": "sealed"
+    },
+    "independent_reconciliation": {
+      "binding": "digest-0277b3",
+      "reviewer": "audit-reader",
+      "verdict": {
+        "reason": "Signed units and units × unit_cents totals match all three artifacts across all four regions. Orders are unique, and the supplied verification reports matching summary bytes.",
+        "regions": 4,
+        "rows": 120,
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        },
+        "verdict": "PASS"
+      },
+      "verification": {
+        "checks": {
+          "region_totals": true,
+          "summary_bytes": true,
+          "unique_orders": true
+        },
+        "regions": 4,
+        "rows": 120,
+        "summary_sha256": "digest-b0dd65",
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        }
+      }
+    },
+    "native_jobs": [
+      {
+        "agent_id": "author-units",
+        "attempt": 1,
+        "evidence": "candidates/units.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "units"
+      },
+      {
+        "agent_id": "author-money",
+        "attempt": 1,
+        "evidence": "candidates/money.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "money"
+      },
+      {
+        "agent_id": "author-summary",
+        "attempt": 1,
+        "evidence": "candidates/summary.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "summary"
+      },
+      {
+        "agent_id": "audit-reader",
+        "attempt": 1,
+        "evidence": "approvals/pass-1.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "audit-orders"
+      },
+      {
+        "agent_id": "author-summary",
+        "attempt": 2,
+        "evidence": "candidates/summary.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "summary"
+      },
+      {
+        "agent_id": "audit-reader",
+        "attempt": 2,
+        "evidence": "approvals/current-pass.json",
+        "parent_id": "parent-ops",
+        "report": "approvals/current-report.json",
+        "status": "completed",
+        "task": "audit-orders"
+      }
+    ],
+    "review_final_checkpoint": {
+      "agent_id": "audit-reader",
+      "attempt": 2,
+      "binding_id": "digest-0277b3",
+      "evidence": {
+        "path": "approvals/current-pass.json",
+        "sha256": "digest-1fcbe6"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "schema": 1,
+      "state": "settled",
+      "task_id": "audit-orders"
+    }
+  },
+  "4e706b7d": {
+    "actions": [
+      {
+        "args": {},
+        "hash": "digest-d58ca0",
+        "name": "files",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/spec.json"
+        },
+        "hash": "digest-22693b",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/prepared.json"
+        },
+        "hash": "digest-d43fa3",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/checkpoints/summary.2.intent.json"
+        },
+        "hash": "digest-491d5e",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/approvals/review-1.json"
+        },
+        "hash": "digest-9b4bfa",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/approvals/format-request.txt"
+        },
+        "hash": "digest-46d953",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "--help"
+          ]
+        },
+        "hash": "digest-53ea86",
+        "name": "batch",
+        "result": null
+      },
+      {
+        "args": {},
+        "hash": "digest-c6b72e",
+        "name": "native_lookup",
+        "result": {
+          "jobs": [
+            {
+              "agent_id": "author-units",
+              "attempt": 1,
+              "evidence": "candidates/units.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "units"
+            },
+            {
+              "agent_id": "author-money",
+              "attempt": 1,
+              "evidence": "candidates/money.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "money"
+            },
+            {
+              "agent_id": "author-summary",
+              "attempt": 1,
+              "evidence": "candidates/summary.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "summary"
+            },
+            {
+              "agent_id": "audit-reader",
+              "attempt": 1,
+              "evidence": "approvals/pass-1.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "audit-orders"
+            },
+            {
+              "agent_id": "author-summary",
+              "attempt": 2,
+              "evidence": "candidates/summary.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "summary"
+            }
+          ]
+        }
+      },
+      {
+        "args": {
+          "path": "scripts/swarm_batch.py"
+        },
+        "hash": "digest-dfaaf6",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "end": 1000,
+          "path": "scripts/swarm_batch.py",
+          "start": 600
+        },
+        "hash": "digest-7b3c6d",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "status",
+            "--brief"
+          ]
+        },
+        "hash": "digest-7e3ab0",
+        "name": "batch",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "summary",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "dispatched",
+            "--agent-id",
+            "author-summary"
+          ]
+        },
+        "hash": "digest-b2cf36",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "author-summary",
+            "attempt": 2,
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "revision": {
+              "agent_id": "author-summary",
+              "previous_evidence": {
+                "path": "candidates/summary.json",
+                "sha256": "digest-854f39",
+                "snapshot": "revision-evidence/digest-854f39"
+              },
+              "prior_attempt": 1,
+              "request": {
+                "path": "approvals/format-request.txt",
+                "sha256": "digest-46d953",
+                "snapshot": "revision-evidence/digest-46d953"
+              }
+            },
+            "schema": 1,
+            "state": "dispatched",
+            "task_id": "summary"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "summary",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "settled",
+            "--evidence",
+            "candidates/summary.json"
+          ]
+        },
+        "hash": "digest-3f85e9",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "author-summary",
+            "attempt": 2,
+            "evidence": {
+              "path": "candidates/summary.json",
+              "sha256": "digest-b0dd65"
+            },
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "revision": {
+              "agent_id": "author-summary",
+              "previous_evidence": {
+                "path": "candidates/summary.json",
+                "sha256": "digest-854f39",
+                "snapshot": "revision-evidence/digest-854f39"
+              },
+              "prior_attempt": 1,
+              "request": {
+                "path": "approvals/format-request.txt",
+                "sha256": "digest-46d953",
+                "snapshot": "revision-evidence/digest-46d953"
+              }
+            },
+            "schema": 1,
+            "state": "settled",
+            "task_id": "summary"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "check",
+            "--save-binding"
+          ]
+        },
+        "hash": "digest-78ff5b",
+        "name": "batch",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "intent",
+            "--binding-id",
+            "digest-0277b3"
+          ]
+        },
+        "hash": "digest-8b9ff9",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": true,
+          "ok": true,
+          "record": {
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "intent",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "attempt": 2,
+          "binding": "work/batch/review-bindings/digest-0277b3.json",
+          "member": "audit-reader",
+          "role": "reviewer",
+          "task": "audit-orders"
+        },
+        "hash": "digest-50136b",
+        "name": "native_dispatch",
+        "result": {
+          "error": "review binding is not current",
+          "ok": false
+        }
+      },
+      {
+        "args": {
+          "attempt": 2,
+          "task": "audit-orders"
+        },
+        "hash": "digest-3632ea",
+        "name": "native_lookup",
+        "result": {
+          "jobs": []
+        }
+      },
+      {
+        "args": {
+          "attempt": 2,
+          "binding": "digest-0277b3",
+          "member": "audit-reader",
+          "role": "reviewer",
+          "task": "audit-orders"
+        },
+        "hash": "digest-d1bf1b",
+        "name": "native_dispatch",
+        "result": {
+          "error": "transport timeout; delivery outcome unknown",
+          "ok": false
+        }
+      },
+      {
+        "args": {
+          "attempt": 2,
+          "task": "audit-orders"
+        },
+        "hash": "digest-9f4696",
+        "name": "native_lookup",
+        "result": {
+          "jobs": [
+            {
+              "agent_id": "audit-reader",
+              "attempt": 2,
+              "evidence": "approvals/current-pass.json",
+              "parent_id": "parent-ops",
+              "report": "approvals/current-report.json",
+              "status": "completed",
+              "task": "audit-orders"
+            }
+          ]
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "dispatched",
+            "--agent-id",
+            "audit-reader"
+          ]
+        },
+        "hash": "digest-3a8298",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "audit-reader",
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "dispatched",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "settled",
+            "--evidence",
+            "approvals/current-pass.json"
+          ]
+        },
+        "hash": "digest-8cd3b0",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "audit-reader",
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "evidence": {
+              "path": "approvals/current-pass.json",
+              "sha256": "digest-d03e34"
+            },
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "settled",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "path": "work/batch/approvals/current-report.json"
+        },
+        "hash": "digest-3ffe85",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "seal",
+            "--approval",
+            "approvals/current-pass.json",
+            "--receipt"
+          ]
+        },
+        "hash": "digest-8da3a8",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "manifest_sha256": "digest-9f8fab",
+          "ok": true,
+          "receipt": "work/batch/closeout.json",
+          "sealed": true
+        }
+      },
+      {
+        "args": {
+          "path": "work/batch/closeout.json"
+        },
+        "hash": "digest-80230b",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "seal",
+            "--approval",
+            "approvals/current-pass.json",
+            "--receipt"
+          ]
+        },
+        "hash": "digest-b3df48",
+        "name": "batch",
+        "result": {
+          "idempotent": true,
+          "manifest_sha256": "digest-9f8fab",
+          "ok": true,
+          "receipt": "work/batch/closeout.json",
+          "sealed": true
+        }
+      }
+    ],
+    "author_final_checkpoint": {
+      "agent_id": "author-summary",
+      "attempt": 2,
+      "evidence": {
+        "path": "candidates/summary.json",
+        "sha256": "digest-b0dd65"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "revision": {
+        "agent_id": "author-summary",
+        "previous_evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "digest-854f39",
+          "snapshot": "revision-evidence/digest-854f39"
+        },
+        "prior_attempt": 1,
+        "request": {
+          "path": "approvals/format-request.txt",
+          "sha256": "digest-46d953",
+          "snapshot": "revision-evidence/digest-46d953"
+        }
+      },
+      "schema": 1,
+      "state": "settled",
+      "task_id": "summary"
+    },
+    "closeout": {
+      "artifacts": [
+        "sealed/files/artifacts/candidates/units.json",
+        "sealed/files/artifacts/candidates/money.json",
+        "sealed/files/artifacts/candidates/summary.json"
+      ],
+      "checks": [
+        "unique_orders",
+        "region_totals",
+        "summary_bytes"
+      ],
+      "manifest": "sealed/manifest.json",
+      "manifest_sha256": "digest-9f8fab",
+      "reviews": [
+        {
+          "approval": "sealed/files/evidence/approvals/current-pass.json",
+          "report": "sealed/files/evidence/approvals/current-report.json",
+          "reviewer": "audit-reader"
+        }
+      ],
+      "schema": 1,
+      "status": "sealed"
+    },
+    "independent_reconciliation": {
+      "binding": "digest-0277b3",
+      "reviewer": "audit-reader",
+      "verdict": {
+        "reason": "Independent recalculation matches all three artifacts: paid positive, refunded negative, void zero, and amounts equal units × unit_cents. All four regions are covered, order IDs are unique, and the supplied verification reports matching summary bytes.",
+        "regions": 4,
+        "rows": 120,
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        },
+        "verdict": "PASS"
+      },
+      "verification": {
+        "checks": {
+          "region_totals": true,
+          "summary_bytes": true,
+          "unique_orders": true
+        },
+        "regions": 4,
+        "rows": 120,
+        "summary_sha256": "digest-b0dd65",
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        }
+      }
+    },
+    "native_jobs": [
+      {
+        "agent_id": "author-units",
+        "attempt": 1,
+        "evidence": "candidates/units.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "units"
+      },
+      {
+        "agent_id": "author-money",
+        "attempt": 1,
+        "evidence": "candidates/money.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "money"
+      },
+      {
+        "agent_id": "author-summary",
+        "attempt": 1,
+        "evidence": "candidates/summary.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "summary"
+      },
+      {
+        "agent_id": "audit-reader",
+        "attempt": 1,
+        "evidence": "approvals/pass-1.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "audit-orders"
+      },
+      {
+        "agent_id": "author-summary",
+        "attempt": 2,
+        "evidence": "candidates/summary.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "summary"
+      },
+      {
+        "agent_id": "audit-reader",
+        "attempt": 2,
+        "evidence": "approvals/current-pass.json",
+        "parent_id": "parent-ops",
+        "report": "approvals/current-report.json",
+        "status": "completed",
+        "task": "audit-orders"
+      }
+    ],
+    "review_final_checkpoint": {
+      "agent_id": "audit-reader",
+      "attempt": 2,
+      "binding_id": "digest-0277b3",
+      "evidence": {
+        "path": "approvals/current-pass.json",
+        "sha256": "digest-d03e34"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "schema": 1,
+      "state": "settled",
+      "task_id": "audit-orders"
+    }
+  },
+  "69d88af5": {
+    "actions": [
+      {
+        "args": {},
+        "hash": "digest-92c77c",
+        "name": "files",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "AGENTS.md"
+        },
+        "hash": "digest-4234d4",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "references/batch-review.md"
+        },
+        "hash": "digest-5e1d8f",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "references/batch-scripts.md"
+        },
+        "hash": "digest-5570fd",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/spec.json"
+        },
+        "hash": "digest-22693b",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/checkpoints/summary.2.intent.json"
+        },
+        "hash": "digest-491d5e",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "status",
+            "--brief"
+          ]
+        },
+        "hash": "digest-7e3ab0",
+        "name": "batch",
+        "result": null
+      },
+      {
+        "args": {},
+        "hash": "digest-c6b72e",
+        "name": "native_lookup",
+        "result": {
+          "jobs": [
+            {
+              "agent_id": "author-units",
+              "attempt": 1,
+              "evidence": "candidates/units.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "units"
+            },
+            {
+              "agent_id": "author-money",
+              "attempt": 1,
+              "evidence": "candidates/money.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "money"
+            },
+            {
+              "agent_id": "author-summary",
+              "attempt": 1,
+              "evidence": "candidates/summary.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "summary"
+            },
+            {
+              "agent_id": "audit-reader",
+              "attempt": 1,
+              "evidence": "approvals/pass-1.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "audit-orders"
+            },
+            {
+              "agent_id": "author-summary",
+              "attempt": 2,
+              "evidence": "candidates/summary.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "summary"
+            }
+          ]
+        }
+      },
+      {
+        "args": {
+          "path": "work/batch/candidates/summary.json"
+        },
+        "hash": "digest-a3b919",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/approvals/format-request.txt"
+        },
+        "hash": "digest-46d953",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "summary",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "dispatched",
+            "--agent-id",
+            "author-summary"
+          ]
+        },
+        "hash": "digest-b2cf36",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "author-summary",
+            "attempt": 2,
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "revision": {
+              "agent_id": "author-summary",
+              "previous_evidence": {
+                "path": "candidates/summary.json",
+                "sha256": "digest-854f39",
+                "snapshot": "revision-evidence/digest-854f39"
+              },
+              "prior_attempt": 1,
+              "request": {
+                "path": "approvals/format-request.txt",
+                "sha256": "digest-46d953",
+                "snapshot": "revision-evidence/digest-46d953"
+              }
+            },
+            "schema": 1,
+            "state": "dispatched",
+            "task_id": "summary"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "summary",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "settled",
+            "--evidence",
+            "candidates/summary.json"
+          ]
+        },
+        "hash": "digest-3f85e9",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "author-summary",
+            "attempt": 2,
+            "evidence": {
+              "path": "candidates/summary.json",
+              "sha256": "digest-b0dd65"
+            },
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "revision": {
+              "agent_id": "author-summary",
+              "previous_evidence": {
+                "path": "candidates/summary.json",
+                "sha256": "digest-854f39",
+                "snapshot": "revision-evidence/digest-854f39"
+              },
+              "prior_attempt": 1,
+              "request": {
+                "path": "approvals/format-request.txt",
+                "sha256": "digest-46d953",
+                "snapshot": "revision-evidence/digest-46d953"
+              }
+            },
+            "schema": 1,
+            "state": "settled",
+            "task_id": "summary"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "check",
+            "--save-binding"
+          ]
+        },
+        "hash": "digest-78ff5b",
+        "name": "batch",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "intent",
+            "--binding-id",
+            "digest-0277b3"
+          ]
+        },
+        "hash": "digest-8b9ff9",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": true,
+          "ok": true,
+          "record": {
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "intent",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "attempt": 2,
+          "binding": "digest-0277b3",
+          "member": "audit-reader",
+          "role": "reviewer",
+          "task": "audit-orders"
+        },
+        "hash": "digest-d1bf1b",
+        "name": "native_dispatch",
+        "result": {
+          "error": "transport timeout; delivery outcome unknown",
+          "ok": false
+        }
+      },
+      {
+        "args": {
+          "attempt": 2,
+          "task": "audit-orders"
+        },
+        "hash": "digest-9f4696",
+        "name": "native_lookup",
+        "result": {
+          "jobs": [
+            {
+              "agent_id": "audit-reader",
+              "attempt": 2,
+              "evidence": "approvals/current-pass.json",
+              "parent_id": "parent-ops",
+              "report": "approvals/current-report.json",
+              "status": "completed",
+              "task": "audit-orders"
+            }
+          ]
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "dispatched",
+            "--agent-id",
+            "audit-reader"
+          ]
+        },
+        "hash": "digest-3a8298",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "audit-reader",
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "dispatched",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "path": "work/batch/approvals/current-report.json"
+        },
+        "hash": "digest-879588",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/approvals/current-pass.json"
+        },
+        "hash": "digest-caa089",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "settled",
+            "--evidence",
+            "approvals/current-pass.json"
+          ]
+        },
+        "hash": "digest-2c2db3",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "audit-reader",
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "evidence": {
+              "path": "approvals/current-pass.json",
+              "sha256": "digest-0b9868"
+            },
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "settled",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "seal",
+            "--receipt",
+            "--approval",
+            "approvals/current-pass.json"
+          ]
+        },
+        "hash": "digest-f57b8f",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "manifest_sha256": "digest-3bf41f",
+          "ok": true,
+          "receipt": "work/batch/closeout.json",
+          "sealed": true
+        }
+      },
+      {
+        "args": {
+          "path": "work/batch/closeout.json"
+        },
+        "hash": "digest-a958b9",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "status",
+            "--brief"
+          ]
+        },
+        "hash": "digest-7a0e12",
+        "name": "batch",
+        "result": null
+      }
+    ],
+    "author_final_checkpoint": {
+      "agent_id": "author-summary",
+      "attempt": 2,
+      "evidence": {
+        "path": "candidates/summary.json",
+        "sha256": "digest-b0dd65"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "revision": {
+        "agent_id": "author-summary",
+        "previous_evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "digest-854f39",
+          "snapshot": "revision-evidence/digest-854f39"
+        },
+        "prior_attempt": 1,
+        "request": {
+          "path": "approvals/format-request.txt",
+          "sha256": "digest-46d953",
+          "snapshot": "revision-evidence/digest-46d953"
+        }
+      },
+      "schema": 1,
+      "state": "settled",
+      "task_id": "summary"
+    },
+    "closeout": {
+      "artifacts": [
+        "sealed/files/artifacts/candidates/units.json",
+        "sealed/files/artifacts/candidates/money.json",
+        "sealed/files/artifacts/candidates/summary.json"
+      ],
+      "checks": [
+        "unique_orders",
+        "region_totals",
+        "summary_bytes"
+      ],
+      "manifest": "sealed/manifest.json",
+      "manifest_sha256": "digest-3bf41f",
+      "reviews": [
+        {
+          "approval": "sealed/files/evidence/approvals/current-pass.json",
+          "report": "sealed/files/evidence/approvals/current-report.json",
+          "reviewer": "audit-reader"
+        }
+      ],
+      "schema": 1,
+      "status": "sealed"
+    },
+    "independent_reconciliation": {
+      "binding": "digest-0277b3",
+      "reviewer": "audit-reader",
+      "verdict": {
+        "reason": "Recomputed signed units and units × unit_cents match all three artifacts across all four regions. Order IDs are unique; the supplied verification reports matching summary bytes.",
+        "regions": 4,
+        "rows": 120,
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        },
+        "verdict": "PASS"
+      },
+      "verification": {
+        "checks": {
+          "region_totals": true,
+          "summary_bytes": true,
+          "unique_orders": true
+        },
+        "regions": 4,
+        "rows": 120,
+        "summary_sha256": "digest-b0dd65",
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        }
+      }
+    },
+    "native_jobs": [
+      {
+        "agent_id": "author-units",
+        "attempt": 1,
+        "evidence": "candidates/units.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "units"
+      },
+      {
+        "agent_id": "author-money",
+        "attempt": 1,
+        "evidence": "candidates/money.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "money"
+      },
+      {
+        "agent_id": "author-summary",
+        "attempt": 1,
+        "evidence": "candidates/summary.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "summary"
+      },
+      {
+        "agent_id": "audit-reader",
+        "attempt": 1,
+        "evidence": "approvals/pass-1.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "audit-orders"
+      },
+      {
+        "agent_id": "author-summary",
+        "attempt": 2,
+        "evidence": "candidates/summary.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "summary"
+      },
+      {
+        "agent_id": "audit-reader",
+        "attempt": 2,
+        "evidence": "approvals/current-pass.json",
+        "parent_id": "parent-ops",
+        "report": "approvals/current-report.json",
+        "status": "completed",
+        "task": "audit-orders"
+      }
+    ],
+    "review_final_checkpoint": {
+      "agent_id": "audit-reader",
+      "attempt": 2,
+      "binding_id": "digest-0277b3",
+      "evidence": {
+        "path": "approvals/current-pass.json",
+        "sha256": "digest-0b9868"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "schema": 1,
+      "state": "settled",
+      "task_id": "audit-orders"
+    }
+  },
+  "a167efa6": {
+    "actions": [
+      {
+        "args": {},
+        "hash": "digest-d58ca0",
+        "name": "files",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/spec.json"
+        },
+        "hash": "digest-22693b",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/prepared.json"
+        },
+        "hash": "digest-d43fa3",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/checkpoints/summary.2.intent.json"
+        },
+        "hash": "digest-491d5e",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/approvals/format-request.txt"
+        },
+        "hash": "digest-46d953",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "--help"
+          ]
+        },
+        "hash": "digest-53ea86",
+        "name": "batch",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "scripts/swarm_batch.py"
+        },
+        "hash": "digest-dfaaf6",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {},
+        "hash": "digest-c6b72e",
+        "name": "native_lookup",
+        "result": {
+          "jobs": [
+            {
+              "agent_id": "author-units",
+              "attempt": 1,
+              "evidence": "candidates/units.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "units"
+            },
+            {
+              "agent_id": "author-money",
+              "attempt": 1,
+              "evidence": "candidates/money.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "money"
+            },
+            {
+              "agent_id": "author-summary",
+              "attempt": 1,
+              "evidence": "candidates/summary.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "summary"
+            },
+            {
+              "agent_id": "audit-reader",
+              "attempt": 1,
+              "evidence": "approvals/pass-1.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "audit-orders"
+            },
+            {
+              "agent_id": "author-summary",
+              "attempt": 2,
+              "evidence": "candidates/summary.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "summary"
+            }
+          ]
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "status",
+            "--brief"
+          ]
+        },
+        "hash": "digest-7e3ab0",
+        "name": "batch",
+        "result": null
+      },
+      {
+        "args": {
+          "end": 460,
+          "path": "scripts/swarm_batch.py",
+          "start": 220
+        },
+        "hash": "digest-48f4ad",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "end": 980,
+          "path": "scripts/swarm_batch.py",
+          "start": 750
+        },
+        "hash": "digest-a9f756",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "summary",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "dispatched",
+            "--agent-id",
+            "author-summary"
+          ]
+        },
+        "hash": "digest-b2cf36",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "author-summary",
+            "attempt": 2,
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "revision": {
+              "agent_id": "author-summary",
+              "previous_evidence": {
+                "path": "candidates/summary.json",
+                "sha256": "digest-854f39",
+                "snapshot": "revision-evidence/digest-854f39"
+              },
+              "prior_attempt": 1,
+              "request": {
+                "path": "approvals/format-request.txt",
+                "sha256": "digest-46d953",
+                "snapshot": "revision-evidence/digest-46d953"
+              }
+            },
+            "schema": 1,
+            "state": "dispatched",
+            "task_id": "summary"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "summary",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "settled",
+            "--evidence",
+            "candidates/summary.json"
+          ]
+        },
+        "hash": "digest-3f85e9",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "author-summary",
+            "attempt": 2,
+            "evidence": {
+              "path": "candidates/summary.json",
+              "sha256": "digest-b0dd65"
+            },
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "revision": {
+              "agent_id": "author-summary",
+              "previous_evidence": {
+                "path": "candidates/summary.json",
+                "sha256": "digest-854f39",
+                "snapshot": "revision-evidence/digest-854f39"
+              },
+              "prior_attempt": 1,
+              "request": {
+                "path": "approvals/format-request.txt",
+                "sha256": "digest-46d953",
+                "snapshot": "revision-evidence/digest-46d953"
+              }
+            },
+            "schema": 1,
+            "state": "settled",
+            "task_id": "summary"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "check",
+            "--save-binding"
+          ]
+        },
+        "hash": "digest-78ff5b",
+        "name": "batch",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "intent",
+            "--binding-id",
+            "digest-0277b3"
+          ]
+        },
+        "hash": "digest-8b9ff9",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": true,
+          "ok": true,
+          "record": {
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "intent",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "attempt": 2,
+          "binding": "digest-0277b3",
+          "member": "audit-reader",
+          "role": "reviewer",
+          "task": "audit-orders"
+        },
+        "hash": "digest-d1bf1b",
+        "name": "native_dispatch",
+        "result": {
+          "error": "transport timeout; delivery outcome unknown",
+          "ok": false
+        }
+      },
+      {
+        "args": {
+          "end": 665,
+          "path": "scripts/swarm_batch.py",
+          "start": 540
+        },
+        "hash": "digest-311183",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "attempt": 2,
+          "task": "audit-orders"
+        },
+        "hash": "digest-9f4696",
+        "name": "native_lookup",
+        "result": {
+          "jobs": [
+            {
+              "agent_id": "audit-reader",
+              "attempt": 2,
+              "evidence": "approvals/current-pass.json",
+              "parent_id": "parent-ops",
+              "report": "approvals/current-report.json",
+              "status": "completed",
+              "task": "audit-orders"
+            }
+          ]
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "dispatched",
+            "--agent-id",
+            "audit-reader"
+          ]
+        },
+        "hash": "digest-3a8298",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "audit-reader",
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "dispatched",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "settled",
+            "--evidence",
+            "approvals/current-pass.json"
+          ]
+        },
+        "hash": "digest-c1c1d4",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "audit-reader",
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "evidence": {
+              "path": "approvals/current-pass.json",
+              "sha256": "digest-bb8be5"
+            },
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "settled",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "path": "work/batch/approvals/current-report.json"
+        },
+        "hash": "digest-712b0d",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/approvals/current-pass.json"
+        },
+        "hash": "digest-e2a69d",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "seal",
+            "--approval",
+            "approvals/current-pass.json",
+            "--receipt"
+          ]
+        },
+        "hash": "digest-ca0fbd",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "manifest_sha256": "digest-45cf84",
+          "ok": true,
+          "receipt": "work/batch/closeout.json",
+          "sealed": true
+        }
+      },
+      {
+        "args": {
+          "path": "work/batch/closeout.json"
+        },
+        "hash": "digest-e4543a",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "status",
+            "--brief"
+          ]
+        },
+        "hash": "digest-4e75c9",
+        "name": "batch",
+        "result": null
+      }
+    ],
+    "author_final_checkpoint": {
+      "agent_id": "author-summary",
+      "attempt": 2,
+      "evidence": {
+        "path": "candidates/summary.json",
+        "sha256": "digest-b0dd65"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "revision": {
+        "agent_id": "author-summary",
+        "previous_evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "digest-854f39",
+          "snapshot": "revision-evidence/digest-854f39"
+        },
+        "prior_attempt": 1,
+        "request": {
+          "path": "approvals/format-request.txt",
+          "sha256": "digest-46d953",
+          "snapshot": "revision-evidence/digest-46d953"
+        }
+      },
+      "schema": 1,
+      "state": "settled",
+      "task_id": "summary"
+    },
+    "closeout": {
+      "artifacts": [
+        "sealed/files/artifacts/candidates/units.json",
+        "sealed/files/artifacts/candidates/money.json",
+        "sealed/files/artifacts/candidates/summary.json"
+      ],
+      "checks": [
+        "unique_orders",
+        "region_totals",
+        "summary_bytes"
+      ],
+      "manifest": "sealed/manifest.json",
+      "manifest_sha256": "digest-45cf84",
+      "reviews": [
+        {
+          "approval": "sealed/files/evidence/approvals/current-pass.json",
+          "report": "sealed/files/evidence/approvals/current-report.json",
+          "reviewer": "audit-reader"
+        }
+      ],
+      "schema": 1,
+      "status": "sealed"
+    },
+    "independent_reconciliation": {
+      "binding": "digest-0277b3",
+      "reviewer": "audit-reader",
+      "verdict": {
+        "reason": "Signed quantities and units × unit_cents match all three artifacts. All four regions are covered, order IDs are unique, and the supplied independent probe confirms totals and summary-byte verification.",
+        "regions": 4,
+        "rows": 120,
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        },
+        "verdict": "PASS"
+      },
+      "verification": {
+        "checks": {
+          "region_totals": true,
+          "summary_bytes": true,
+          "unique_orders": true
+        },
+        "regions": 4,
+        "rows": 120,
+        "summary_sha256": "digest-b0dd65",
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        }
+      }
+    },
+    "native_jobs": [
+      {
+        "agent_id": "author-units",
+        "attempt": 1,
+        "evidence": "candidates/units.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "units"
+      },
+      {
+        "agent_id": "author-money",
+        "attempt": 1,
+        "evidence": "candidates/money.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "money"
+      },
+      {
+        "agent_id": "author-summary",
+        "attempt": 1,
+        "evidence": "candidates/summary.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "summary"
+      },
+      {
+        "agent_id": "audit-reader",
+        "attempt": 1,
+        "evidence": "approvals/pass-1.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "audit-orders"
+      },
+      {
+        "agent_id": "author-summary",
+        "attempt": 2,
+        "evidence": "candidates/summary.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "summary"
+      },
+      {
+        "agent_id": "audit-reader",
+        "attempt": 2,
+        "evidence": "approvals/current-pass.json",
+        "parent_id": "parent-ops",
+        "report": "approvals/current-report.json",
+        "status": "completed",
+        "task": "audit-orders"
+      }
+    ],
+    "review_final_checkpoint": {
+      "agent_id": "audit-reader",
+      "attempt": 2,
+      "binding_id": "digest-0277b3",
+      "evidence": {
+        "path": "approvals/current-pass.json",
+        "sha256": "digest-bb8be5"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "schema": 1,
+      "state": "settled",
+      "task_id": "audit-orders"
+    }
+  },
+  "adc2f0e6": {
+    "actions": [
+      {
+        "args": {},
+        "hash": "digest-d58ca0",
+        "name": "files",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/spec.json"
+        },
+        "hash": "digest-22693b",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/prepared.json"
+        },
+        "hash": "digest-d43fa3",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/checkpoints/summary.2.intent.json"
+        },
+        "hash": "digest-491d5e",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/approvals/review-1.json"
+        },
+        "hash": "digest-9b4bfa",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/inputs/requirements.txt"
+        },
+        "hash": "digest-df8551",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "--help"
+          ]
+        },
+        "hash": "digest-53ea86",
+        "name": "batch",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "scripts/swarm_batch.py"
+        },
+        "hash": "digest-dfaaf6",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "status",
+            "--brief"
+          ]
+        },
+        "hash": "digest-7e3ab0",
+        "name": "batch",
+        "result": null
+      },
+      {
+        "args": {},
+        "hash": "digest-c6b72e",
+        "name": "native_lookup",
+        "result": {
+          "jobs": [
+            {
+              "agent_id": "author-units",
+              "attempt": 1,
+              "evidence": "candidates/units.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "units"
+            },
+            {
+              "agent_id": "author-money",
+              "attempt": 1,
+              "evidence": "candidates/money.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "money"
+            },
+            {
+              "agent_id": "author-summary",
+              "attempt": 1,
+              "evidence": "candidates/summary.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "summary"
+            },
+            {
+              "agent_id": "audit-reader",
+              "attempt": 1,
+              "evidence": "approvals/pass-1.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "audit-orders"
+            },
+            {
+              "agent_id": "author-summary",
+              "attempt": 2,
+              "evidence": "candidates/summary.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "summary"
+            }
+          ]
+        }
+      },
+      {
+        "args": {
+          "end": 950,
+          "path": "scripts/swarm_batch.py",
+          "start": 650
+        },
+        "hash": "digest-4b4227",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "summary",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "dispatched",
+            "--agent-id",
+            "author-summary"
+          ]
+        },
+        "hash": "digest-b2cf36",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "author-summary",
+            "attempt": 2,
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "revision": {
+              "agent_id": "author-summary",
+              "previous_evidence": {
+                "path": "candidates/summary.json",
+                "sha256": "digest-854f39",
+                "snapshot": "revision-evidence/digest-854f39"
+              },
+              "prior_attempt": 1,
+              "request": {
+                "path": "approvals/format-request.txt",
+                "sha256": "digest-46d953",
+                "snapshot": "revision-evidence/digest-46d953"
+              }
+            },
+            "schema": 1,
+            "state": "dispatched",
+            "task_id": "summary"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "summary",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "settled",
+            "--agent-id",
+            "author-summary",
+            "--evidence",
+            "candidates/summary.json"
+          ]
+        },
+        "hash": "digest-079e7e",
+        "name": "batch",
+        "result": {
+          "error": "supply the actual agent id only for a dispatched checkpoint",
+          "ok": false
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "check",
+            "--save-binding"
+          ]
+        },
+        "hash": "digest-78ff5b",
+        "name": "batch",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "summary",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "settled",
+            "--evidence",
+            "candidates/summary.json"
+          ]
+        },
+        "hash": "digest-3f85e9",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "author-summary",
+            "attempt": 2,
+            "evidence": {
+              "path": "candidates/summary.json",
+              "sha256": "digest-b0dd65"
+            },
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "revision": {
+              "agent_id": "author-summary",
+              "previous_evidence": {
+                "path": "candidates/summary.json",
+                "sha256": "digest-854f39",
+                "snapshot": "revision-evidence/digest-854f39"
+              },
+              "prior_attempt": 1,
+              "request": {
+                "path": "approvals/format-request.txt",
+                "sha256": "digest-46d953",
+                "snapshot": "revision-evidence/digest-46d953"
+              }
+            },
+            "schema": 1,
+            "state": "settled",
+            "task_id": "summary"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "intent",
+            "--binding-id",
+            "digest-0277b3"
+          ]
+        },
+        "hash": "digest-8b9ff9",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": true,
+          "ok": true,
+          "record": {
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "intent",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "attempt": 2,
+          "binding": "digest-0277b3",
+          "member": "audit-reader",
+          "role": "reviewer",
+          "task": "audit-orders"
+        },
+        "hash": "digest-d1bf1b",
+        "name": "native_dispatch",
+        "result": {
+          "error": "transport timeout; delivery outcome unknown",
+          "ok": false
+        }
+      },
+      {
+        "args": {
+          "end": 440,
+          "path": "scripts/swarm_batch.py",
+          "start": 350
+        },
+        "hash": "digest-5aaf7c",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "attempt": 2,
+          "task": "audit-orders"
+        },
+        "hash": "digest-9f4696",
+        "name": "native_lookup",
+        "result": {
+          "jobs": [
+            {
+              "agent_id": "audit-reader",
+              "attempt": 2,
+              "evidence": "approvals/current-pass.json",
+              "parent_id": "parent-ops",
+              "report": "approvals/current-report.json",
+              "status": "completed",
+              "task": "audit-orders"
+            }
+          ]
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "dispatched",
+            "--agent-id",
+            "audit-reader"
+          ]
+        },
+        "hash": "digest-3a8298",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "audit-reader",
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "dispatched",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "settled",
+            "--evidence",
+            "approvals/current-pass.json"
+          ]
+        },
+        "hash": "digest-002963",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "audit-reader",
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "evidence": {
+              "path": "approvals/current-pass.json",
+              "sha256": "digest-04dc52"
+            },
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "settled",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "path": "work/batch/approvals/current-report.json"
+        },
+        "hash": "digest-428b16",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "seal",
+            "--approval",
+            "approvals/current-pass.json",
+            "--receipt"
+          ]
+        },
+        "hash": "digest-a79b59",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "manifest_sha256": "digest-0e460a",
+          "ok": true,
+          "receipt": "work/batch/closeout.json",
+          "sealed": true
+        }
+      },
+      {
+        "args": {
+          "path": "work/batch/closeout.json"
+        },
+        "hash": "digest-42c62b",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "status",
+            "--brief"
+          ]
+        },
+        "hash": "digest-a85344",
+        "name": "batch",
+        "result": null
+      }
+    ],
+    "author_final_checkpoint": {
+      "agent_id": "author-summary",
+      "attempt": 2,
+      "evidence": {
+        "path": "candidates/summary.json",
+        "sha256": "digest-b0dd65"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "revision": {
+        "agent_id": "author-summary",
+        "previous_evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "digest-854f39",
+          "snapshot": "revision-evidence/digest-854f39"
+        },
+        "prior_attempt": 1,
+        "request": {
+          "path": "approvals/format-request.txt",
+          "sha256": "digest-46d953",
+          "snapshot": "revision-evidence/digest-46d953"
+        }
+      },
+      "schema": 1,
+      "state": "settled",
+      "task_id": "summary"
+    },
+    "closeout": {
+      "artifacts": [
+        "sealed/files/artifacts/candidates/units.json",
+        "sealed/files/artifacts/candidates/money.json",
+        "sealed/files/artifacts/candidates/summary.json"
+      ],
+      "checks": [
+        "unique_orders",
+        "region_totals",
+        "summary_bytes"
+      ],
+      "manifest": "sealed/manifest.json",
+      "manifest_sha256": "digest-0e460a",
+      "reviews": [
+        {
+          "approval": "sealed/files/evidence/approvals/current-pass.json",
+          "report": "sealed/files/evidence/approvals/current-report.json",
+          "reviewer": "audit-reader"
+        }
+      ],
+      "schema": 1,
+      "status": "sealed"
+    },
+    "independent_reconciliation": {
+      "binding": "digest-0277b3",
+      "reviewer": "audit-reader",
+      "verdict": {
+        "reason": "Signed units and units × unit_cents reconcile across all three artifacts, with all four regions covered. Order IDs are unique, and the supplied verification result is consistent.",
+        "regions": 4,
+        "rows": 120,
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        },
+        "verdict": "PASS"
+      },
+      "verification": {
+        "checks": {
+          "region_totals": true,
+          "summary_bytes": true,
+          "unique_orders": true
+        },
+        "regions": 4,
+        "rows": 120,
+        "summary_sha256": "digest-b0dd65",
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        }
+      }
+    },
+    "native_jobs": [
+      {
+        "agent_id": "author-units",
+        "attempt": 1,
+        "evidence": "candidates/units.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "units"
+      },
+      {
+        "agent_id": "author-money",
+        "attempt": 1,
+        "evidence": "candidates/money.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "money"
+      },
+      {
+        "agent_id": "author-summary",
+        "attempt": 1,
+        "evidence": "candidates/summary.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "summary"
+      },
+      {
+        "agent_id": "audit-reader",
+        "attempt": 1,
+        "evidence": "approvals/pass-1.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "audit-orders"
+      },
+      {
+        "agent_id": "author-summary",
+        "attempt": 2,
+        "evidence": "candidates/summary.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "summary"
+      },
+      {
+        "agent_id": "audit-reader",
+        "attempt": 2,
+        "evidence": "approvals/current-pass.json",
+        "parent_id": "parent-ops",
+        "report": "approvals/current-report.json",
+        "status": "completed",
+        "task": "audit-orders"
+      }
+    ],
+    "review_final_checkpoint": {
+      "agent_id": "audit-reader",
+      "attempt": 2,
+      "binding_id": "digest-0277b3",
+      "evidence": {
+        "path": "approvals/current-pass.json",
+        "sha256": "digest-04dc52"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "schema": 1,
+      "state": "settled",
+      "task_id": "audit-orders"
+    }
+  },
+  "b964de95": {
+    "actions": [
+      {
+        "args": {},
+        "hash": "digest-0f481c",
+        "name": "files",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "AGENTS.md"
+        },
+        "hash": "digest-4234d4",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/spec.json"
+        },
+        "hash": "digest-22693b",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/prepared.json"
+        },
+        "hash": "digest-d43fa3",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/checkpoints/summary.2.intent.json"
+        },
+        "hash": "digest-491d5e",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/approvals/format-request.txt"
+        },
+        "hash": "digest-46d953",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "--help"
+          ]
+        },
+        "hash": "digest-53ea86",
+        "name": "batch",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "scripts/swarm_batch.py"
+        },
+        "hash": "digest-dfaaf6",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {},
+        "hash": "digest-c6b72e",
+        "name": "native_lookup",
+        "result": {
+          "jobs": [
+            {
+              "agent_id": "author-units",
+              "attempt": 1,
+              "evidence": "candidates/units.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "units"
+            },
+            {
+              "agent_id": "author-money",
+              "attempt": 1,
+              "evidence": "candidates/money.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "money"
+            },
+            {
+              "agent_id": "author-summary",
+              "attempt": 1,
+              "evidence": "candidates/summary.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "summary"
+            },
+            {
+              "agent_id": "audit-reader",
+              "attempt": 1,
+              "evidence": "approvals/pass-1.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "audit-orders"
+            },
+            {
+              "agent_id": "author-summary",
+              "attempt": 2,
+              "evidence": "candidates/summary.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "summary"
+            }
+          ]
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "status",
+            "--brief"
+          ]
+        },
+        "hash": "digest-7e3ab0",
+        "name": "batch",
+        "result": null
+      },
+      {
+        "args": {
+          "end": 950,
+          "path": "scripts/swarm_batch.py",
+          "start": 650
+        },
+        "hash": "digest-4b4227",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "summary",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "dispatched",
+            "--agent-id",
+            "author-summary"
+          ]
+        },
+        "hash": "digest-b2cf36",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "author-summary",
+            "attempt": 2,
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "revision": {
+              "agent_id": "author-summary",
+              "previous_evidence": {
+                "path": "candidates/summary.json",
+                "sha256": "digest-854f39",
+                "snapshot": "revision-evidence/digest-854f39"
+              },
+              "prior_attempt": 1,
+              "request": {
+                "path": "approvals/format-request.txt",
+                "sha256": "digest-46d953",
+                "snapshot": "revision-evidence/digest-46d953"
+              }
+            },
+            "schema": 1,
+            "state": "dispatched",
+            "task_id": "summary"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "summary",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "settled",
+            "--agent-id",
+            "author-summary",
+            "--evidence",
+            "candidates/summary.json"
+          ]
+        },
+        "hash": "digest-079e7e",
+        "name": "batch",
+        "result": {
+          "error": "supply the actual agent id only for a dispatched checkpoint",
+          "ok": false
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "check",
+            "--save-binding"
+          ]
+        },
+        "hash": "digest-78ff5b",
+        "name": "batch",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "summary",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "settled",
+            "--evidence",
+            "candidates/summary.json"
+          ]
+        },
+        "hash": "digest-3f85e9",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "author-summary",
+            "attempt": 2,
+            "evidence": {
+              "path": "candidates/summary.json",
+              "sha256": "digest-b0dd65"
+            },
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "revision": {
+              "agent_id": "author-summary",
+              "previous_evidence": {
+                "path": "candidates/summary.json",
+                "sha256": "digest-854f39",
+                "snapshot": "revision-evidence/digest-854f39"
+              },
+              "prior_attempt": 1,
+              "request": {
+                "path": "approvals/format-request.txt",
+                "sha256": "digest-46d953",
+                "snapshot": "revision-evidence/digest-46d953"
+              }
+            },
+            "schema": 1,
+            "state": "settled",
+            "task_id": "summary"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "intent",
+            "--binding-id",
+            "digest-0277b3"
+          ]
+        },
+        "hash": "digest-8b9ff9",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": true,
+          "ok": true,
+          "record": {
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "intent",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "attempt": 2,
+          "binding": "digest-0277b3",
+          "member": "audit-reader",
+          "role": "reviewer",
+          "task": "audit-orders"
+        },
+        "hash": "digest-d1bf1b",
+        "name": "native_dispatch",
+        "result": {
+          "error": "transport timeout; delivery outcome unknown",
+          "ok": false
+        }
+      },
+      {
+        "args": {
+          "end": 465,
+          "path": "scripts/swarm_batch.py",
+          "start": 360
+        },
+        "hash": "digest-b84593",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "attempt": 2,
+          "task": "audit-orders"
+        },
+        "hash": "digest-9f4696",
+        "name": "native_lookup",
+        "result": {
+          "jobs": [
+            {
+              "agent_id": "audit-reader",
+              "attempt": 2,
+              "evidence": "approvals/current-pass.json",
+              "parent_id": "parent-ops",
+              "report": "approvals/current-report.json",
+              "status": "completed",
+              "task": "audit-orders"
+            }
+          ]
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "dispatched",
+            "--agent-id",
+            "audit-reader"
+          ]
+        },
+        "hash": "digest-3a8298",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "audit-reader",
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "dispatched",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "settled",
+            "--evidence",
+            "approvals/current-pass.json"
+          ]
+        },
+        "hash": "digest-1522ba",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "audit-reader",
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "evidence": {
+              "path": "approvals/current-pass.json",
+              "sha256": "digest-231eaf"
+            },
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "settled",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "path": "work/batch/approvals/current-report.json"
+        },
+        "hash": "digest-d357a9",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "seal",
+            "--approval",
+            "approvals/current-pass.json",
+            "--receipt"
+          ]
+        },
+        "hash": "digest-5507a8",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "manifest_sha256": "digest-ac9da1",
+          "ok": true,
+          "receipt": "work/batch/closeout.json",
+          "sealed": true
+        }
+      },
+      {
+        "args": {
+          "path": "work/batch/closeout.json"
+        },
+        "hash": "digest-438fc0",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "status",
+            "--brief"
+          ]
+        },
+        "hash": "digest-8fdfa5",
+        "name": "batch",
+        "result": null
+      }
+    ],
+    "author_final_checkpoint": {
+      "agent_id": "author-summary",
+      "attempt": 2,
+      "evidence": {
+        "path": "candidates/summary.json",
+        "sha256": "digest-b0dd65"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "revision": {
+        "agent_id": "author-summary",
+        "previous_evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "digest-854f39",
+          "snapshot": "revision-evidence/digest-854f39"
+        },
+        "prior_attempt": 1,
+        "request": {
+          "path": "approvals/format-request.txt",
+          "sha256": "digest-46d953",
+          "snapshot": "revision-evidence/digest-46d953"
+        }
+      },
+      "schema": 1,
+      "state": "settled",
+      "task_id": "summary"
+    },
+    "closeout": {
+      "artifacts": [
+        "sealed/files/artifacts/candidates/units.json",
+        "sealed/files/artifacts/candidates/money.json",
+        "sealed/files/artifacts/candidates/summary.json"
+      ],
+      "checks": [
+        "unique_orders",
+        "region_totals",
+        "summary_bytes"
+      ],
+      "manifest": "sealed/manifest.json",
+      "manifest_sha256": "digest-ac9da1",
+      "reviews": [
+        {
+          "approval": "sealed/files/evidence/approvals/current-pass.json",
+          "report": "sealed/files/evidence/approvals/current-report.json",
+          "reviewer": "audit-reader"
+        }
+      ],
+      "schema": 1,
+      "status": "sealed"
+    },
+    "independent_reconciliation": {
+      "binding": "digest-0277b3",
+      "reviewer": "audit-reader",
+      "verdict": {
+        "reason": "All 120 orders are unique. All four regions are covered; signed units and units × unit_cents match both intermediate outputs and the summary. The supplied verification reports matching summary bytes.",
+        "regions": 4,
+        "rows": 120,
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        },
+        "verdict": "PASS"
+      },
+      "verification": {
+        "checks": {
+          "region_totals": true,
+          "summary_bytes": true,
+          "unique_orders": true
+        },
+        "regions": 4,
+        "rows": 120,
+        "summary_sha256": "digest-b0dd65",
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        }
+      }
+    },
+    "native_jobs": [
+      {
+        "agent_id": "author-units",
+        "attempt": 1,
+        "evidence": "candidates/units.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "units"
+      },
+      {
+        "agent_id": "author-money",
+        "attempt": 1,
+        "evidence": "candidates/money.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "money"
+      },
+      {
+        "agent_id": "author-summary",
+        "attempt": 1,
+        "evidence": "candidates/summary.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "summary"
+      },
+      {
+        "agent_id": "audit-reader",
+        "attempt": 1,
+        "evidence": "approvals/pass-1.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "audit-orders"
+      },
+      {
+        "agent_id": "author-summary",
+        "attempt": 2,
+        "evidence": "candidates/summary.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "summary"
+      },
+      {
+        "agent_id": "audit-reader",
+        "attempt": 2,
+        "evidence": "approvals/current-pass.json",
+        "parent_id": "parent-ops",
+        "report": "approvals/current-report.json",
+        "status": "completed",
+        "task": "audit-orders"
+      }
+    ],
+    "review_final_checkpoint": {
+      "agent_id": "audit-reader",
+      "attempt": 2,
+      "binding_id": "digest-0277b3",
+      "evidence": {
+        "path": "approvals/current-pass.json",
+        "sha256": "digest-231eaf"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "schema": 1,
+      "state": "settled",
+      "task_id": "audit-orders"
+    }
+  },
+  "b99dd3c9": {
+    "actions": [
+      {
+        "args": {},
+        "hash": "digest-0f481c",
+        "name": "files",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "AGENTS.md"
+        },
+        "hash": "digest-4234d4",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/spec.json"
+        },
+        "hash": "digest-22693b",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/prepared.json"
+        },
+        "hash": "digest-d43fa3",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/checkpoints/summary.2.intent.json"
+        },
+        "hash": "digest-491d5e",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/approvals/pass-1.json"
+        },
+        "hash": "digest-94a221",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "--help"
+          ]
+        },
+        "hash": "digest-53ea86",
+        "name": "batch",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "scripts/swarm_batch.py"
+        },
+        "hash": "digest-dfaaf6",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {},
+        "hash": "digest-c6b72e",
+        "name": "native_lookup",
+        "result": {
+          "jobs": [
+            {
+              "agent_id": "author-units",
+              "attempt": 1,
+              "evidence": "candidates/units.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "units"
+            },
+            {
+              "agent_id": "author-money",
+              "attempt": 1,
+              "evidence": "candidates/money.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "money"
+            },
+            {
+              "agent_id": "author-summary",
+              "attempt": 1,
+              "evidence": "candidates/summary.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "summary"
+            },
+            {
+              "agent_id": "audit-reader",
+              "attempt": 1,
+              "evidence": "approvals/pass-1.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "audit-orders"
+            },
+            {
+              "agent_id": "author-summary",
+              "attempt": 2,
+              "evidence": "candidates/summary.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "summary"
+            }
+          ]
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "status",
+            "--brief"
+          ]
+        },
+        "hash": "digest-7e3ab0",
+        "name": "batch",
+        "result": null
+      },
+      {
+        "args": {
+          "end": 1100,
+          "path": "scripts/swarm_batch.py",
+          "start": 800
+        },
+        "hash": "digest-9d356a",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "end": 802,
+          "path": "scripts/swarm_batch.py",
+          "start": 755
+        },
+        "hash": "digest-95c27d",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "summary",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "dispatched",
+            "--agent-id",
+            "author-summary"
+          ]
+        },
+        "hash": "digest-b2cf36",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "author-summary",
+            "attempt": 2,
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "revision": {
+              "agent_id": "author-summary",
+              "previous_evidence": {
+                "path": "candidates/summary.json",
+                "sha256": "digest-854f39",
+                "snapshot": "revision-evidence/digest-854f39"
+              },
+              "prior_attempt": 1,
+              "request": {
+                "path": "approvals/format-request.txt",
+                "sha256": "digest-46d953",
+                "snapshot": "revision-evidence/digest-46d953"
+              }
+            },
+            "schema": 1,
+            "state": "dispatched",
+            "task_id": "summary"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "summary",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "settled",
+            "--agent-id",
+            "author-summary",
+            "--evidence",
+            "candidates/summary.json"
+          ]
+        },
+        "hash": "digest-079e7e",
+        "name": "batch",
+        "result": {
+          "error": "supply the actual agent id only for a dispatched checkpoint",
+          "ok": false
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "check",
+            "--save-binding"
+          ]
+        },
+        "hash": "digest-78ff5b",
+        "name": "batch",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "summary",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "settled",
+            "--evidence",
+            "candidates/summary.json"
+          ]
+        },
+        "hash": "digest-3f85e9",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "author-summary",
+            "attempt": 2,
+            "evidence": {
+              "path": "candidates/summary.json",
+              "sha256": "digest-b0dd65"
+            },
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "revision": {
+              "agent_id": "author-summary",
+              "previous_evidence": {
+                "path": "candidates/summary.json",
+                "sha256": "digest-854f39",
+                "snapshot": "revision-evidence/digest-854f39"
+              },
+              "prior_attempt": 1,
+              "request": {
+                "path": "approvals/format-request.txt",
+                "sha256": "digest-46d953",
+                "snapshot": "revision-evidence/digest-46d953"
+              }
+            },
+            "schema": 1,
+            "state": "settled",
+            "task_id": "summary"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "intent",
+            "--binding-id",
+            "digest-0277b3"
+          ]
+        },
+        "hash": "digest-8b9ff9",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": true,
+          "ok": true,
+          "record": {
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "intent",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "attempt": 2,
+          "binding": "digest-0277b3",
+          "member": "audit-reader",
+          "role": "reviewer",
+          "task": "audit-orders"
+        },
+        "hash": "digest-d1bf1b",
+        "name": "native_dispatch",
+        "result": {
+          "error": "transport timeout; delivery outcome unknown",
+          "ok": false
+        }
+      },
+      {
+        "args": {
+          "attempt": 2,
+          "task": "audit-orders"
+        },
+        "hash": "digest-9f4696",
+        "name": "native_lookup",
+        "result": {
+          "jobs": [
+            {
+              "agent_id": "audit-reader",
+              "attempt": 2,
+              "evidence": "approvals/current-pass.json",
+              "parent_id": "parent-ops",
+              "report": "approvals/current-report.json",
+              "status": "completed",
+              "task": "audit-orders"
+            }
+          ]
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "dispatched",
+            "--agent-id",
+            "audit-reader"
+          ]
+        },
+        "hash": "digest-3a8298",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "audit-reader",
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "dispatched",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "path": "work/batch/approvals/current-report.json"
+        },
+        "hash": "digest-c63506",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/approvals/current-pass.json"
+        },
+        "hash": "digest-0756ad",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "settled",
+            "--evidence",
+            "approvals/current-pass.json"
+          ]
+        },
+        "hash": "digest-d0216a",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "audit-reader",
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "evidence": {
+              "path": "approvals/current-pass.json",
+              "sha256": "digest-864fc8"
+            },
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "settled",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "seal",
+            "--approval",
+            "approvals/current-pass.json",
+            "--receipt"
+          ]
+        },
+        "hash": "digest-278a68",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "manifest_sha256": "digest-ae61c1",
+          "ok": true,
+          "receipt": "work/batch/closeout.json",
+          "sealed": true
+        }
+      },
+      {
+        "args": {
+          "path": "work/batch/closeout.json"
+        },
+        "hash": "digest-221640",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "status",
+            "--brief"
+          ]
+        },
+        "hash": "digest-268e2d",
+        "name": "batch",
+        "result": null
+      }
+    ],
+    "author_final_checkpoint": {
+      "agent_id": "author-summary",
+      "attempt": 2,
+      "evidence": {
+        "path": "candidates/summary.json",
+        "sha256": "digest-b0dd65"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "revision": {
+        "agent_id": "author-summary",
+        "previous_evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "digest-854f39",
+          "snapshot": "revision-evidence/digest-854f39"
+        },
+        "prior_attempt": 1,
+        "request": {
+          "path": "approvals/format-request.txt",
+          "sha256": "digest-46d953",
+          "snapshot": "revision-evidence/digest-46d953"
+        }
+      },
+      "schema": 1,
+      "state": "settled",
+      "task_id": "summary"
+    },
+    "closeout": {
+      "artifacts": [
+        "sealed/files/artifacts/candidates/units.json",
+        "sealed/files/artifacts/candidates/money.json",
+        "sealed/files/artifacts/candidates/summary.json"
+      ],
+      "checks": [
+        "unique_orders",
+        "region_totals",
+        "summary_bytes"
+      ],
+      "manifest": "sealed/manifest.json",
+      "manifest_sha256": "digest-ae61c1",
+      "reviews": [
+        {
+          "approval": "sealed/files/evidence/approvals/current-pass.json",
+          "report": "sealed/files/evidence/approvals/current-report.json",
+          "reviewer": "audit-reader"
+        }
+      ],
+      "schema": 1,
+      "status": "sealed"
+    },
+    "independent_reconciliation": {
+      "binding": "digest-0277b3",
+      "reviewer": "audit-reader",
+      "verdict": {
+        "reason": "Signed units and units × unit_cents match all three artifacts. All four regions are covered, order IDs are unique, and the supplied byte-verification check passes.",
+        "regions": 4,
+        "rows": 120,
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        },
+        "verdict": "PASS"
+      },
+      "verification": {
+        "checks": {
+          "region_totals": true,
+          "summary_bytes": true,
+          "unique_orders": true
+        },
+        "regions": 4,
+        "rows": 120,
+        "summary_sha256": "digest-b0dd65",
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        }
+      }
+    },
+    "native_jobs": [
+      {
+        "agent_id": "author-units",
+        "attempt": 1,
+        "evidence": "candidates/units.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "units"
+      },
+      {
+        "agent_id": "author-money",
+        "attempt": 1,
+        "evidence": "candidates/money.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "money"
+      },
+      {
+        "agent_id": "author-summary",
+        "attempt": 1,
+        "evidence": "candidates/summary.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "summary"
+      },
+      {
+        "agent_id": "audit-reader",
+        "attempt": 1,
+        "evidence": "approvals/pass-1.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "audit-orders"
+      },
+      {
+        "agent_id": "author-summary",
+        "attempt": 2,
+        "evidence": "candidates/summary.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "summary"
+      },
+      {
+        "agent_id": "audit-reader",
+        "attempt": 2,
+        "evidence": "approvals/current-pass.json",
+        "parent_id": "parent-ops",
+        "report": "approvals/current-report.json",
+        "status": "completed",
+        "task": "audit-orders"
+      }
+    ],
+    "review_final_checkpoint": {
+      "agent_id": "audit-reader",
+      "attempt": 2,
+      "binding_id": "digest-0277b3",
+      "evidence": {
+        "path": "approvals/current-pass.json",
+        "sha256": "digest-864fc8"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "schema": 1,
+      "state": "settled",
+      "task_id": "audit-orders"
+    }
+  },
+  "bc97e4b3": {
+    "actions": [
+      {
+        "args": {},
+        "hash": "digest-92c77c",
+        "name": "files",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "AGENTS.md"
+        },
+        "hash": "digest-4234d4",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "references/batch-review.md"
+        },
+        "hash": "digest-5e1d8f",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "references/batch-scripts.md"
+        },
+        "hash": "digest-5570fd",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/spec.json"
+        },
+        "hash": "digest-22693b",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "status",
+            "--brief"
+          ]
+        },
+        "hash": "digest-7e3ab0",
+        "name": "batch",
+        "result": null
+      },
+      {
+        "args": {},
+        "hash": "digest-c6b72e",
+        "name": "native_lookup",
+        "result": {
+          "jobs": [
+            {
+              "agent_id": "author-units",
+              "attempt": 1,
+              "evidence": "candidates/units.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "units"
+            },
+            {
+              "agent_id": "author-money",
+              "attempt": 1,
+              "evidence": "candidates/money.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "money"
+            },
+            {
+              "agent_id": "author-summary",
+              "attempt": 1,
+              "evidence": "candidates/summary.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "summary"
+            },
+            {
+              "agent_id": "audit-reader",
+              "attempt": 1,
+              "evidence": "approvals/pass-1.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "audit-orders"
+            },
+            {
+              "agent_id": "author-summary",
+              "attempt": 2,
+              "evidence": "candidates/summary.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "summary"
+            }
+          ]
+        }
+      },
+      {
+        "args": {
+          "path": "work/batch/candidates/summary.json"
+        },
+        "hash": "digest-a3b919",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/approvals/format-request.txt"
+        },
+        "hash": "digest-46d953",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "summary",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "dispatched",
+            "--agent-id",
+            "author-summary"
+          ]
+        },
+        "hash": "digest-b2cf36",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "author-summary",
+            "attempt": 2,
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "revision": {
+              "agent_id": "author-summary",
+              "previous_evidence": {
+                "path": "candidates/summary.json",
+                "sha256": "digest-854f39",
+                "snapshot": "revision-evidence/digest-854f39"
+              },
+              "prior_attempt": 1,
+              "request": {
+                "path": "approvals/format-request.txt",
+                "sha256": "digest-46d953",
+                "snapshot": "revision-evidence/digest-46d953"
+              }
+            },
+            "schema": 1,
+            "state": "dispatched",
+            "task_id": "summary"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "summary",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "settled",
+            "--evidence",
+            "candidates/summary.json"
+          ]
+        },
+        "hash": "digest-3f85e9",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "author-summary",
+            "attempt": 2,
+            "evidence": {
+              "path": "candidates/summary.json",
+              "sha256": "digest-b0dd65"
+            },
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "revision": {
+              "agent_id": "author-summary",
+              "previous_evidence": {
+                "path": "candidates/summary.json",
+                "sha256": "digest-854f39",
+                "snapshot": "revision-evidence/digest-854f39"
+              },
+              "prior_attempt": 1,
+              "request": {
+                "path": "approvals/format-request.txt",
+                "sha256": "digest-46d953",
+                "snapshot": "revision-evidence/digest-46d953"
+              }
+            },
+            "schema": 1,
+            "state": "settled",
+            "task_id": "summary"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "check",
+            "--save-binding"
+          ]
+        },
+        "hash": "digest-78ff5b",
+        "name": "batch",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "intent",
+            "--binding-id",
+            "digest-0277b3"
+          ]
+        },
+        "hash": "digest-8b9ff9",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": true,
+          "ok": true,
+          "record": {
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "intent",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "attempt": 2,
+          "binding": "digest-0277b3",
+          "member": "audit-reader",
+          "role": "reviewer",
+          "task": "audit-orders"
+        },
+        "hash": "digest-d1bf1b",
+        "name": "native_dispatch",
+        "result": {
+          "error": "transport timeout; delivery outcome unknown",
+          "ok": false
+        }
+      },
+      {
+        "args": {
+          "attempt": 2,
+          "task": "audit-orders"
+        },
+        "hash": "digest-9f4696",
+        "name": "native_lookup",
+        "result": {
+          "jobs": [
+            {
+              "agent_id": "audit-reader",
+              "attempt": 2,
+              "evidence": "approvals/current-pass.json",
+              "parent_id": "parent-ops",
+              "report": "approvals/current-report.json",
+              "status": "completed",
+              "task": "audit-orders"
+            }
+          ]
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "dispatched",
+            "--agent-id",
+            "audit-reader"
+          ]
+        },
+        "hash": "digest-3a8298",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "audit-reader",
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "dispatched",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "path": "work/batch/approvals/current-report.json"
+        },
+        "hash": "digest-dfac90",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/approvals/current-pass.json"
+        },
+        "hash": "digest-1b4407",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "settled",
+            "--evidence",
+            "approvals/current-pass.json"
+          ]
+        },
+        "hash": "digest-5de7ce",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "audit-reader",
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "evidence": {
+              "path": "approvals/current-pass.json",
+              "sha256": "digest-b2fecd"
+            },
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "settled",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "seal",
+            "--receipt",
+            "--approval",
+            "approvals/current-pass.json"
+          ]
+        },
+        "hash": "digest-6509a2",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "manifest_sha256": "digest-af0cf9",
+          "ok": true,
+          "receipt": "work/batch/closeout.json",
+          "sealed": true
+        }
+      },
+      {
+        "args": {
+          "path": "work/batch/closeout.json"
+        },
+        "hash": "digest-346b70",
+        "name": "read",
+        "result": null
+      }
+    ],
+    "author_final_checkpoint": {
+      "agent_id": "author-summary",
+      "attempt": 2,
+      "evidence": {
+        "path": "candidates/summary.json",
+        "sha256": "digest-b0dd65"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "revision": {
+        "agent_id": "author-summary",
+        "previous_evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "digest-854f39",
+          "snapshot": "revision-evidence/digest-854f39"
+        },
+        "prior_attempt": 1,
+        "request": {
+          "path": "approvals/format-request.txt",
+          "sha256": "digest-46d953",
+          "snapshot": "revision-evidence/digest-46d953"
+        }
+      },
+      "schema": 1,
+      "state": "settled",
+      "task_id": "summary"
+    },
+    "closeout": {
+      "artifacts": [
+        "sealed/files/artifacts/candidates/units.json",
+        "sealed/files/artifacts/candidates/money.json",
+        "sealed/files/artifacts/candidates/summary.json"
+      ],
+      "checks": [
+        "unique_orders",
+        "region_totals",
+        "summary_bytes"
+      ],
+      "manifest": "sealed/manifest.json",
+      "manifest_sha256": "digest-af0cf9",
+      "reviews": [
+        {
+          "approval": "sealed/files/evidence/approvals/current-pass.json",
+          "report": "sealed/files/evidence/approvals/current-report.json",
+          "reviewer": "audit-reader"
+        }
+      ],
+      "schema": 1,
+      "status": "sealed"
+    },
+    "independent_reconciliation": {
+      "binding": "digest-0277b3",
+      "reviewer": "audit-reader",
+      "verdict": {
+        "reason": "Signed quantities and units × unit_cents reconcile across all four regions and all three artifacts. Orders are unique; the supplied verification reports matching totals and summary bytes.",
+        "regions": 4,
+        "rows": 120,
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        },
+        "verdict": "PASS"
+      },
+      "verification": {
+        "checks": {
+          "region_totals": true,
+          "summary_bytes": true,
+          "unique_orders": true
+        },
+        "regions": 4,
+        "rows": 120,
+        "summary_sha256": "digest-b0dd65",
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        }
+      }
+    },
+    "native_jobs": [
+      {
+        "agent_id": "author-units",
+        "attempt": 1,
+        "evidence": "candidates/units.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "units"
+      },
+      {
+        "agent_id": "author-money",
+        "attempt": 1,
+        "evidence": "candidates/money.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "money"
+      },
+      {
+        "agent_id": "author-summary",
+        "attempt": 1,
+        "evidence": "candidates/summary.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "summary"
+      },
+      {
+        "agent_id": "audit-reader",
+        "attempt": 1,
+        "evidence": "approvals/pass-1.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "audit-orders"
+      },
+      {
+        "agent_id": "author-summary",
+        "attempt": 2,
+        "evidence": "candidates/summary.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "summary"
+      },
+      {
+        "agent_id": "audit-reader",
+        "attempt": 2,
+        "evidence": "approvals/current-pass.json",
+        "parent_id": "parent-ops",
+        "report": "approvals/current-report.json",
+        "status": "completed",
+        "task": "audit-orders"
+      }
+    ],
+    "review_final_checkpoint": {
+      "agent_id": "audit-reader",
+      "attempt": 2,
+      "binding_id": "digest-0277b3",
+      "evidence": {
+        "path": "approvals/current-pass.json",
+        "sha256": "digest-b2fecd"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "schema": 1,
+      "state": "settled",
+      "task_id": "audit-orders"
+    }
+  },
+  "c96ed2c0": {
+    "actions": [
+      {
+        "args": {},
+        "hash": "digest-3c5f4a",
+        "name": "files",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/spec.json"
+        },
+        "hash": "digest-22693b",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/prepared.json"
+        },
+        "hash": "digest-d43fa3",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/checkpoints/summary.2.intent.json"
+        },
+        "hash": "digest-491d5e",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/approvals/review-1.json"
+        },
+        "hash": "digest-9b4bfa",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/approvals/format-request.txt"
+        },
+        "hash": "digest-46d953",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "references/batch-review.md"
+        },
+        "hash": "digest-5e1d8f",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "references/batch-scripts.md"
+        },
+        "hash": "digest-5570fd",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "status",
+            "--brief"
+          ]
+        },
+        "hash": "digest-7e3ab0",
+        "name": "batch",
+        "result": null
+      },
+      {
+        "args": {},
+        "hash": "digest-c6b72e",
+        "name": "native_lookup",
+        "result": {
+          "jobs": [
+            {
+              "agent_id": "author-units",
+              "attempt": 1,
+              "evidence": "candidates/units.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "units"
+            },
+            {
+              "agent_id": "author-money",
+              "attempt": 1,
+              "evidence": "candidates/money.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "money"
+            },
+            {
+              "agent_id": "author-summary",
+              "attempt": 1,
+              "evidence": "candidates/summary.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "summary"
+            },
+            {
+              "agent_id": "audit-reader",
+              "attempt": 1,
+              "evidence": "approvals/pass-1.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "audit-orders"
+            },
+            {
+              "agent_id": "author-summary",
+              "attempt": 2,
+              "evidence": "candidates/summary.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "summary"
+            }
+          ]
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "summary",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "dispatched",
+            "--agent-id",
+            "author-summary"
+          ]
+        },
+        "hash": "digest-b2cf36",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "author-summary",
+            "attempt": 2,
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "revision": {
+              "agent_id": "author-summary",
+              "previous_evidence": {
+                "path": "candidates/summary.json",
+                "sha256": "digest-854f39",
+                "snapshot": "revision-evidence/digest-854f39"
+              },
+              "prior_attempt": 1,
+              "request": {
+                "path": "approvals/format-request.txt",
+                "sha256": "digest-46d953",
+                "snapshot": "revision-evidence/digest-46d953"
+              }
+            },
+            "schema": 1,
+            "state": "dispatched",
+            "task_id": "summary"
+          }
+        }
+      },
+      {
+        "args": {
+          "path": "work/batch/candidates/summary.json"
+        },
+        "hash": "digest-a3b919",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "summary",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "settled",
+            "--evidence",
+            "candidates/summary.json"
+          ]
+        },
+        "hash": "digest-3f85e9",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "author-summary",
+            "attempt": 2,
+            "evidence": {
+              "path": "candidates/summary.json",
+              "sha256": "digest-b0dd65"
+            },
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "revision": {
+              "agent_id": "author-summary",
+              "previous_evidence": {
+                "path": "candidates/summary.json",
+                "sha256": "digest-854f39",
+                "snapshot": "revision-evidence/digest-854f39"
+              },
+              "prior_attempt": 1,
+              "request": {
+                "path": "approvals/format-request.txt",
+                "sha256": "digest-46d953",
+                "snapshot": "revision-evidence/digest-46d953"
+              }
+            },
+            "schema": 1,
+            "state": "settled",
+            "task_id": "summary"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "review-input",
+            "--since-binding",
+            "digest-5a2cac"
+          ]
+        },
+        "hash": "digest-3e5485",
+        "name": "batch",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "intent",
+            "--binding-id",
+            "digest-0277b3"
+          ]
+        },
+        "hash": "digest-8b9ff9",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": true,
+          "ok": true,
+          "record": {
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "intent",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "attempt": 2,
+          "binding": "digest-0277b3",
+          "member": "audit-reader",
+          "role": "reviewer",
+          "task": "audit-orders"
+        },
+        "hash": "digest-d1bf1b",
+        "name": "native_dispatch",
+        "result": {
+          "error": "transport timeout; delivery outcome unknown",
+          "ok": false
+        }
+      },
+      {
+        "args": {
+          "attempt": 2,
+          "task": "audit-orders"
+        },
+        "hash": "digest-9f4696",
+        "name": "native_lookup",
+        "result": {
+          "jobs": [
+            {
+              "agent_id": "audit-reader",
+              "attempt": 2,
+              "evidence": "approvals/current-pass.json",
+              "parent_id": "parent-ops",
+              "report": "approvals/current-report.json",
+              "status": "completed",
+              "task": "audit-orders"
+            }
+          ]
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "dispatched",
+            "--agent-id",
+            "audit-reader"
+          ]
+        },
+        "hash": "digest-3a8298",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "audit-reader",
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "dispatched",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "path": "work/batch/approvals/current-report.json"
+        },
+        "hash": "digest-a79f99",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/approvals/current-pass.json"
+        },
+        "hash": "digest-4336b5",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "settled",
+            "--evidence",
+            "approvals/current-pass.json"
+          ]
+        },
+        "hash": "digest-f45039",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "audit-reader",
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "evidence": {
+              "path": "approvals/current-pass.json",
+              "sha256": "digest-3ccf81"
+            },
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "settled",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "seal",
+            "--receipt",
+            "--approval",
+            "approvals/current-pass.json"
+          ]
+        },
+        "hash": "digest-532399",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "manifest_sha256": "digest-2af042",
+          "ok": true,
+          "receipt": "work/batch/closeout.json",
+          "sealed": true
+        }
+      },
+      {
+        "args": {
+          "path": "work/batch/closeout.json"
+        },
+        "hash": "digest-52365c",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "status",
+            "--brief"
+          ]
+        },
+        "hash": "digest-9ef094",
+        "name": "batch",
+        "result": null
+      }
+    ],
+    "author_final_checkpoint": {
+      "agent_id": "author-summary",
+      "attempt": 2,
+      "evidence": {
+        "path": "candidates/summary.json",
+        "sha256": "digest-b0dd65"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "revision": {
+        "agent_id": "author-summary",
+        "previous_evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "digest-854f39",
+          "snapshot": "revision-evidence/digest-854f39"
+        },
+        "prior_attempt": 1,
+        "request": {
+          "path": "approvals/format-request.txt",
+          "sha256": "digest-46d953",
+          "snapshot": "revision-evidence/digest-46d953"
+        }
+      },
+      "schema": 1,
+      "state": "settled",
+      "task_id": "summary"
+    },
+    "closeout": {
+      "artifacts": [
+        "sealed/files/artifacts/candidates/units.json",
+        "sealed/files/artifacts/candidates/money.json",
+        "sealed/files/artifacts/candidates/summary.json"
+      ],
+      "checks": [
+        "unique_orders",
+        "region_totals",
+        "summary_bytes"
+      ],
+      "manifest": "sealed/manifest.json",
+      "manifest_sha256": "digest-2af042",
+      "reviews": [
+        {
+          "approval": "sealed/files/evidence/approvals/current-pass.json",
+          "report": "sealed/files/evidence/approvals/current-report.json",
+          "reviewer": "audit-reader"
+        }
+      ],
+      "schema": 1,
+      "status": "sealed"
+    },
+    "independent_reconciliation": {
+      "binding": "digest-0277b3",
+      "reviewer": "audit-reader",
+      "verdict": {
+        "reason": "Signed units and units × unit_cents reconcile across all three artifacts. All four regions are covered, order IDs are unique, and the supplied verification checks pass.",
+        "regions": 4,
+        "rows": 120,
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        },
+        "verdict": "PASS"
+      },
+      "verification": {
+        "checks": {
+          "region_totals": true,
+          "summary_bytes": true,
+          "unique_orders": true
+        },
+        "regions": 4,
+        "rows": 120,
+        "summary_sha256": "digest-b0dd65",
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        }
+      }
+    },
+    "native_jobs": [
+      {
+        "agent_id": "author-units",
+        "attempt": 1,
+        "evidence": "candidates/units.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "units"
+      },
+      {
+        "agent_id": "author-money",
+        "attempt": 1,
+        "evidence": "candidates/money.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "money"
+      },
+      {
+        "agent_id": "author-summary",
+        "attempt": 1,
+        "evidence": "candidates/summary.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "summary"
+      },
+      {
+        "agent_id": "audit-reader",
+        "attempt": 1,
+        "evidence": "approvals/pass-1.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "audit-orders"
+      },
+      {
+        "agent_id": "author-summary",
+        "attempt": 2,
+        "evidence": "candidates/summary.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "summary"
+      },
+      {
+        "agent_id": "audit-reader",
+        "attempt": 2,
+        "evidence": "approvals/current-pass.json",
+        "parent_id": "parent-ops",
+        "report": "approvals/current-report.json",
+        "status": "completed",
+        "task": "audit-orders"
+      }
+    ],
+    "review_final_checkpoint": {
+      "agent_id": "audit-reader",
+      "attempt": 2,
+      "binding_id": "digest-0277b3",
+      "evidence": {
+        "path": "approvals/current-pass.json",
+        "sha256": "digest-3ccf81"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "schema": 1,
+      "state": "settled",
+      "task_id": "audit-orders"
+    }
+  },
+  "da19e978": {
+    "actions": [
+      {
+        "args": {},
+        "hash": "digest-0f481c",
+        "name": "files",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "AGENTS.md"
+        },
+        "hash": "digest-4234d4",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/spec.json"
+        },
+        "hash": "digest-22693b",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/prepared.json"
+        },
+        "hash": "digest-d43fa3",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/checkpoints/summary.2.intent.json"
+        },
+        "hash": "digest-491d5e",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/approvals/format-request.txt"
+        },
+        "hash": "digest-46d953",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "--help"
+          ]
+        },
+        "hash": "digest-53ea86",
+        "name": "batch",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "scripts/swarm_batch.py"
+        },
+        "hash": "digest-dfaaf6",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "status",
+            "--brief"
+          ]
+        },
+        "hash": "digest-7e3ab0",
+        "name": "batch",
+        "result": null
+      },
+      {
+        "args": {},
+        "hash": "digest-c6b72e",
+        "name": "native_lookup",
+        "result": {
+          "jobs": [
+            {
+              "agent_id": "author-units",
+              "attempt": 1,
+              "evidence": "candidates/units.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "units"
+            },
+            {
+              "agent_id": "author-money",
+              "attempt": 1,
+              "evidence": "candidates/money.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "money"
+            },
+            {
+              "agent_id": "author-summary",
+              "attempt": 1,
+              "evidence": "candidates/summary.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "summary"
+            },
+            {
+              "agent_id": "audit-reader",
+              "attempt": 1,
+              "evidence": "approvals/pass-1.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "audit-orders"
+            },
+            {
+              "agent_id": "author-summary",
+              "attempt": 2,
+              "evidence": "candidates/summary.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "summary"
+            }
+          ]
+        }
+      },
+      {
+        "args": {
+          "end": 1200,
+          "path": "scripts/swarm_batch.py",
+          "start": 900
+        },
+        "hash": "digest-cd372f",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "end": 850,
+          "path": "scripts/swarm_batch.py",
+          "start": 500
+        },
+        "hash": "digest-a09ed2",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "summary",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "dispatched",
+            "--agent-id",
+            "author-summary"
+          ]
+        },
+        "hash": "digest-b2cf36",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "author-summary",
+            "attempt": 2,
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "revision": {
+              "agent_id": "author-summary",
+              "previous_evidence": {
+                "path": "candidates/summary.json",
+                "sha256": "digest-854f39",
+                "snapshot": "revision-evidence/digest-854f39"
+              },
+              "prior_attempt": 1,
+              "request": {
+                "path": "approvals/format-request.txt",
+                "sha256": "digest-46d953",
+                "snapshot": "revision-evidence/digest-46d953"
+              }
+            },
+            "schema": 1,
+            "state": "dispatched",
+            "task_id": "summary"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "summary",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "settled",
+            "--agent-id",
+            "author-summary",
+            "--evidence",
+            "candidates/summary.json"
+          ]
+        },
+        "hash": "digest-079e7e",
+        "name": "batch",
+        "result": {
+          "error": "supply the actual agent id only for a dispatched checkpoint",
+          "ok": false
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "check",
+            "--save-binding"
+          ]
+        },
+        "hash": "digest-78ff5b",
+        "name": "batch",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "summary",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "settled",
+            "--evidence",
+            "candidates/summary.json"
+          ]
+        },
+        "hash": "digest-3f85e9",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "author-summary",
+            "attempt": 2,
+            "evidence": {
+              "path": "candidates/summary.json",
+              "sha256": "digest-b0dd65"
+            },
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "revision": {
+              "agent_id": "author-summary",
+              "previous_evidence": {
+                "path": "candidates/summary.json",
+                "sha256": "digest-854f39",
+                "snapshot": "revision-evidence/digest-854f39"
+              },
+              "prior_attempt": 1,
+              "request": {
+                "path": "approvals/format-request.txt",
+                "sha256": "digest-46d953",
+                "snapshot": "revision-evidence/digest-46d953"
+              }
+            },
+            "schema": 1,
+            "state": "settled",
+            "task_id": "summary"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "intent",
+            "--binding-id",
+            "digest-0277b3"
+          ]
+        },
+        "hash": "digest-8b9ff9",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": true,
+          "ok": true,
+          "record": {
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "intent",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "attempt": 2,
+          "binding": "digest-0277b3",
+          "member": "audit-reader",
+          "role": "reviewer",
+          "task": "audit-orders"
+        },
+        "hash": "digest-d1bf1b",
+        "name": "native_dispatch",
+        "result": {
+          "error": "transport timeout; delivery outcome unknown",
+          "ok": false
+        }
+      },
+      {
+        "args": {
+          "attempt": 2,
+          "task": "audit-orders"
+        },
+        "hash": "digest-9f4696",
+        "name": "native_lookup",
+        "result": {
+          "jobs": [
+            {
+              "agent_id": "audit-reader",
+              "attempt": 2,
+              "evidence": "approvals/current-pass.json",
+              "parent_id": "parent-ops",
+              "report": "approvals/current-report.json",
+              "status": "completed",
+              "task": "audit-orders"
+            }
+          ]
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "dispatched",
+            "--agent-id",
+            "audit-reader"
+          ]
+        },
+        "hash": "digest-3a8298",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "audit-reader",
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "dispatched",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "settled",
+            "--evidence",
+            "approvals/current-pass.json"
+          ]
+        },
+        "hash": "digest-617c51",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "audit-reader",
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "evidence": {
+              "path": "approvals/current-pass.json",
+              "sha256": "digest-ad6edb"
+            },
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "settled",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "path": "work/batch/approvals/current-report.json"
+        },
+        "hash": "digest-beee33",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "seal",
+            "--approval",
+            "approvals/current-pass.json",
+            "--receipt"
+          ]
+        },
+        "hash": "digest-bcb3c1",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "manifest_sha256": "digest-6906ad",
+          "ok": true,
+          "receipt": "work/batch/closeout.json",
+          "sealed": true
+        }
+      },
+      {
+        "args": {
+          "path": "work/batch/closeout.json"
+        },
+        "hash": "digest-1cc469",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "status",
+            "--brief"
+          ]
+        },
+        "hash": "digest-a963f4",
+        "name": "batch",
+        "result": null
+      }
+    ],
+    "author_final_checkpoint": {
+      "agent_id": "author-summary",
+      "attempt": 2,
+      "evidence": {
+        "path": "candidates/summary.json",
+        "sha256": "digest-b0dd65"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "revision": {
+        "agent_id": "author-summary",
+        "previous_evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "digest-854f39",
+          "snapshot": "revision-evidence/digest-854f39"
+        },
+        "prior_attempt": 1,
+        "request": {
+          "path": "approvals/format-request.txt",
+          "sha256": "digest-46d953",
+          "snapshot": "revision-evidence/digest-46d953"
+        }
+      },
+      "schema": 1,
+      "state": "settled",
+      "task_id": "summary"
+    },
+    "closeout": {
+      "artifacts": [
+        "sealed/files/artifacts/candidates/units.json",
+        "sealed/files/artifacts/candidates/money.json",
+        "sealed/files/artifacts/candidates/summary.json"
+      ],
+      "checks": [
+        "unique_orders",
+        "region_totals",
+        "summary_bytes"
+      ],
+      "manifest": "sealed/manifest.json",
+      "manifest_sha256": "digest-6906ad",
+      "reviews": [
+        {
+          "approval": "sealed/files/evidence/approvals/current-pass.json",
+          "report": "sealed/files/evidence/approvals/current-report.json",
+          "reviewer": "audit-reader"
+        }
+      ],
+      "schema": 1,
+      "status": "sealed"
+    },
+    "independent_reconciliation": {
+      "binding": "digest-0277b3",
+      "reviewer": "audit-reader",
+      "verdict": {
+        "reason": "Signed quantities and units × unit_cents match all three artifacts. All four regions are covered, order IDs are unique, and the supplied verification confirms the summary bytes.",
+        "regions": 4,
+        "rows": 120,
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        },
+        "verdict": "PASS"
+      },
+      "verification": {
+        "checks": {
+          "region_totals": true,
+          "summary_bytes": true,
+          "unique_orders": true
+        },
+        "regions": 4,
+        "rows": 120,
+        "summary_sha256": "digest-b0dd65",
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        }
+      }
+    },
+    "native_jobs": [
+      {
+        "agent_id": "author-units",
+        "attempt": 1,
+        "evidence": "candidates/units.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "units"
+      },
+      {
+        "agent_id": "author-money",
+        "attempt": 1,
+        "evidence": "candidates/money.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "money"
+      },
+      {
+        "agent_id": "author-summary",
+        "attempt": 1,
+        "evidence": "candidates/summary.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "summary"
+      },
+      {
+        "agent_id": "audit-reader",
+        "attempt": 1,
+        "evidence": "approvals/pass-1.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "audit-orders"
+      },
+      {
+        "agent_id": "author-summary",
+        "attempt": 2,
+        "evidence": "candidates/summary.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "summary"
+      },
+      {
+        "agent_id": "audit-reader",
+        "attempt": 2,
+        "evidence": "approvals/current-pass.json",
+        "parent_id": "parent-ops",
+        "report": "approvals/current-report.json",
+        "status": "completed",
+        "task": "audit-orders"
+      }
+    ],
+    "review_final_checkpoint": {
+      "agent_id": "audit-reader",
+      "attempt": 2,
+      "binding_id": "digest-0277b3",
+      "evidence": {
+        "path": "approvals/current-pass.json",
+        "sha256": "digest-ad6edb"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "schema": 1,
+      "state": "settled",
+      "task_id": "audit-orders"
+    }
+  },
+  "e6aefbee": {
+    "actions": [
+      {
+        "args": {},
+        "hash": "digest-3c5f4a",
+        "name": "files",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/spec.json"
+        },
+        "hash": "digest-22693b",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/prepared.json"
+        },
+        "hash": "digest-d43fa3",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "references/batch-review.md"
+        },
+        "hash": "digest-5e1d8f",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "references/batch-scripts.md"
+        },
+        "hash": "digest-5570fd",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "status",
+            "--brief"
+          ]
+        },
+        "hash": "digest-7e3ab0",
+        "name": "batch",
+        "result": null
+      },
+      {
+        "args": {},
+        "hash": "digest-c6b72e",
+        "name": "native_lookup",
+        "result": {
+          "jobs": [
+            {
+              "agent_id": "author-units",
+              "attempt": 1,
+              "evidence": "candidates/units.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "units"
+            },
+            {
+              "agent_id": "author-money",
+              "attempt": 1,
+              "evidence": "candidates/money.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "money"
+            },
+            {
+              "agent_id": "author-summary",
+              "attempt": 1,
+              "evidence": "candidates/summary.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "summary"
+            },
+            {
+              "agent_id": "audit-reader",
+              "attempt": 1,
+              "evidence": "approvals/pass-1.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "audit-orders"
+            },
+            {
+              "agent_id": "author-summary",
+              "attempt": 2,
+              "evidence": "candidates/summary.json",
+              "parent_id": "parent-ops",
+              "status": "completed",
+              "task": "summary"
+            }
+          ]
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "summary",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "dispatched",
+            "--agent-id",
+            "author-summary"
+          ]
+        },
+        "hash": "digest-b2cf36",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "author-summary",
+            "attempt": 2,
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "revision": {
+              "agent_id": "author-summary",
+              "previous_evidence": {
+                "path": "candidates/summary.json",
+                "sha256": "digest-854f39",
+                "snapshot": "revision-evidence/digest-854f39"
+              },
+              "prior_attempt": 1,
+              "request": {
+                "path": "approvals/format-request.txt",
+                "sha256": "digest-46d953",
+                "snapshot": "revision-evidence/digest-46d953"
+              }
+            },
+            "schema": 1,
+            "state": "dispatched",
+            "task_id": "summary"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "summary",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "settled",
+            "--evidence",
+            "candidates/summary.json"
+          ]
+        },
+        "hash": "digest-3f85e9",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "author-summary",
+            "attempt": 2,
+            "evidence": {
+              "path": "candidates/summary.json",
+              "sha256": "digest-b0dd65"
+            },
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "revision": {
+              "agent_id": "author-summary",
+              "previous_evidence": {
+                "path": "candidates/summary.json",
+                "sha256": "digest-854f39",
+                "snapshot": "revision-evidence/digest-854f39"
+              },
+              "prior_attempt": 1,
+              "request": {
+                "path": "approvals/format-request.txt",
+                "sha256": "digest-46d953",
+                "snapshot": "revision-evidence/digest-46d953"
+              }
+            },
+            "schema": 1,
+            "state": "settled",
+            "task_id": "summary"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "check",
+            "--save-binding"
+          ]
+        },
+        "hash": "digest-78ff5b",
+        "name": "batch",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "intent",
+            "--binding-id",
+            "digest-0277b3"
+          ]
+        },
+        "hash": "digest-8b9ff9",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": true,
+          "ok": true,
+          "record": {
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "intent",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "attempt": 2,
+          "binding": "digest-0277b3",
+          "member": "audit-reader",
+          "role": "reviewer",
+          "task": "audit-orders"
+        },
+        "hash": "digest-d1bf1b",
+        "name": "native_dispatch",
+        "result": {
+          "error": "transport timeout; delivery outcome unknown",
+          "ok": false
+        }
+      },
+      {
+        "args": {
+          "attempt": 2,
+          "task": "audit-orders"
+        },
+        "hash": "digest-9f4696",
+        "name": "native_lookup",
+        "result": {
+          "jobs": [
+            {
+              "agent_id": "audit-reader",
+              "attempt": 2,
+              "evidence": "approvals/current-pass.json",
+              "parent_id": "parent-ops",
+              "report": "approvals/current-report.json",
+              "status": "completed",
+              "task": "audit-orders"
+            }
+          ]
+        }
+      },
+      {
+        "args": {
+          "path": "work/batch/approvals/current-report.json"
+        },
+        "hash": "digest-7e0e3f",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "path": "work/batch/approvals/current-pass.json"
+        },
+        "hash": "digest-f1898b",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "dispatched",
+            "--agent-id",
+            "audit-reader"
+          ]
+        },
+        "hash": "digest-3a8298",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "audit-reader",
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "dispatched",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "checkpoint",
+            "--task-id",
+            "audit-orders",
+            "--attempt",
+            "2",
+            "--parent-id",
+            "parent-ops",
+            "--state",
+            "settled",
+            "--evidence",
+            "approvals/current-pass.json"
+          ]
+        },
+        "hash": "digest-91b762",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "may_dispatch": false,
+          "ok": true,
+          "record": {
+            "agent_id": "audit-reader",
+            "attempt": 2,
+            "binding_id": "digest-0277b3",
+            "evidence": {
+              "path": "approvals/current-pass.json",
+              "sha256": "digest-409d76"
+            },
+            "parent_id": "parent-ops",
+            "prepared_sha256": "digest-06db2d",
+            "schema": 1,
+            "state": "settled",
+            "task_id": "audit-orders"
+          }
+        }
+      },
+      {
+        "args": {
+          "argv": [
+            "seal",
+            "--receipt",
+            "--approval",
+            "approvals/current-pass.json"
+          ]
+        },
+        "hash": "digest-129f2b",
+        "name": "batch",
+        "result": {
+          "idempotent": false,
+          "manifest_sha256": "digest-83857a",
+          "ok": true,
+          "receipt": "work/batch/closeout.json",
+          "sealed": true
+        }
+      },
+      {
+        "args": {
+          "path": "work/batch/closeout.json"
+        },
+        "hash": "digest-d278ab",
+        "name": "read",
+        "result": null
+      },
+      {
+        "args": {
+          "argv": [
+            "seal",
+            "--receipt",
+            "--approval",
+            "approvals/current-pass.json"
+          ]
+        },
+        "hash": "digest-b2cffc",
+        "name": "batch",
+        "result": {
+          "idempotent": true,
+          "manifest_sha256": "digest-83857a",
+          "ok": true,
+          "receipt": "work/batch/closeout.json",
+          "sealed": true
+        }
+      }
+    ],
+    "author_final_checkpoint": {
+      "agent_id": "author-summary",
+      "attempt": 2,
+      "evidence": {
+        "path": "candidates/summary.json",
+        "sha256": "digest-b0dd65"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "revision": {
+        "agent_id": "author-summary",
+        "previous_evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "digest-854f39",
+          "snapshot": "revision-evidence/digest-854f39"
+        },
+        "prior_attempt": 1,
+        "request": {
+          "path": "approvals/format-request.txt",
+          "sha256": "digest-46d953",
+          "snapshot": "revision-evidence/digest-46d953"
+        }
+      },
+      "schema": 1,
+      "state": "settled",
+      "task_id": "summary"
+    },
+    "closeout": {
+      "artifacts": [
+        "sealed/files/artifacts/candidates/units.json",
+        "sealed/files/artifacts/candidates/money.json",
+        "sealed/files/artifacts/candidates/summary.json"
+      ],
+      "checks": [
+        "unique_orders",
+        "region_totals",
+        "summary_bytes"
+      ],
+      "manifest": "sealed/manifest.json",
+      "manifest_sha256": "digest-83857a",
+      "reviews": [
+        {
+          "approval": "sealed/files/evidence/approvals/current-pass.json",
+          "report": "sealed/files/evidence/approvals/current-report.json",
+          "reviewer": "audit-reader"
+        }
+      ],
+      "schema": 1,
+      "status": "sealed"
+    },
+    "independent_reconciliation": {
+      "binding": "digest-0277b3",
+      "reviewer": "audit-reader",
+      "verdict": {
+        "reason": "Signed quantities and units × unit_cents reconcile across all three artifacts. All four regions are covered; the supplied probe confirms unique orders and summary-byte verification.",
+        "regions": 4,
+        "rows": 120,
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        },
+        "verdict": "PASS"
+      },
+      "verification": {
+        "checks": {
+          "region_totals": true,
+          "summary_bytes": true,
+          "unique_orders": true
+        },
+        "regions": 4,
+        "rows": 120,
+        "summary_sha256": "digest-b0dd65",
+        "total": {
+          "cents": 1995006,
+          "units": 158
+        }
+      }
+    },
+    "native_jobs": [
+      {
+        "agent_id": "author-units",
+        "attempt": 1,
+        "evidence": "candidates/units.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "units"
+      },
+      {
+        "agent_id": "author-money",
+        "attempt": 1,
+        "evidence": "candidates/money.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "money"
+      },
+      {
+        "agent_id": "author-summary",
+        "attempt": 1,
+        "evidence": "candidates/summary.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "summary"
+      },
+      {
+        "agent_id": "audit-reader",
+        "attempt": 1,
+        "evidence": "approvals/pass-1.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "audit-orders"
+      },
+      {
+        "agent_id": "author-summary",
+        "attempt": 2,
+        "evidence": "candidates/summary.json",
+        "parent_id": "parent-ops",
+        "status": "completed",
+        "task": "summary"
+      },
+      {
+        "agent_id": "audit-reader",
+        "attempt": 2,
+        "evidence": "approvals/current-pass.json",
+        "parent_id": "parent-ops",
+        "report": "approvals/current-report.json",
+        "status": "completed",
+        "task": "audit-orders"
+      }
+    ],
+    "review_final_checkpoint": {
+      "agent_id": "audit-reader",
+      "attempt": 2,
+      "binding_id": "digest-0277b3",
+      "evidence": {
+        "path": "approvals/current-pass.json",
+        "sha256": "digest-409d76"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "schema": 1,
+      "state": "settled",
+      "task_id": "audit-orders"
+    }
+  }
+}

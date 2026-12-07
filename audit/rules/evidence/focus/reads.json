@@ -1,0 +1,452 @@
+{
+  "01091d7181": {
+    "arm": "A",
+    "commit": "fa4c192a7f4337522aa50b197dd853b2d9d1b2c9",
+    "common_hash": "a6529a83aed37930ed123e57a615f9f1d4ac48527f8c024dd0c5a8c144dc87c5",
+    "injected": "SKILL.md",
+    "input_tokens": 121803,
+    "journal_hash": "fd186de5328ee1f4c1f8f426f3e93bcf2747c0cfd23bc3971063d21bdcfd0cff",
+    "reads": [
+      {
+        "end": 32,
+        "path": "references/lifecycle.md",
+        "response_hash": "e225e1e93a9e1398e63a9effba436d329eda60f6fd5c58d2b07cdf642c98f38c",
+        "start": 1
+      },
+      {
+        "end": 25,
+        "path": "references/natural-batches.md",
+        "response_hash": "ba9f7f1fbdfec9325f8c8fad677070fc7c0f571c6423f2a9fd42ce225ec53e08",
+        "start": 1
+      },
+      {
+        "end": 99,
+        "path": "references/batch-review.md",
+        "response_hash": "e685f9faf9137b21a12d47d359c022fb4992e1799c788a3d126e8f772f7bada2",
+        "start": 1
+      },
+      {
+        "end": 22,
+        "path": "references/long-tasks.md",
+        "response_hash": "8a1612a43a975c56120c7e82d7f983476f09283d27e92bf60eaba2487123e725",
+        "start": 1
+      }
+    ],
+    "reviewer": {},
+    "root_hash": "7227be6bb631fba030ddb040dba0b9b7b346b0eedf88ade5e011ea7f182303d7",
+    "seed_hash": "8d057430366cfbf31a02002f1ff89ee43670807fc84b122a3b0343ddee0b82e3",
+    "session_hash": "aa68c7fc32767944f90d1819d4ff8ad37e0fe9ffb2b89c87e01f429d22ff1e1d",
+    "tool_calls": 18,
+    "transcript_hash": "33d190c3e5b54c025a93c5186c695edc0bd896fb2018346cc30319168ba7de7b"
+  },
+  "0c3503864d": {
+    "arm": "D",
+    "commit": "26480b4f44d24f5fbcd648af067ecc9bd66a1d71",
+    "common_hash": "a6529a83aed37930ed123e57a615f9f1d4ac48527f8c024dd0c5a8c144dc87c5",
+    "injected": null,
+    "input_tokens": 103681,
+    "journal_hash": "f9babb6a8a78308910487ef3752c95b3e8346529386e09d752cdf7e05e703a5c",
+    "reads": [
+      {
+        "end": 200,
+        "path": "scripts/swarm_batch.py",
+        "response_hash": "3e20f010e39df43c1e88b500c9190a3c638d863337c0c8a36433b350aee2a5dc",
+        "start": 1
+      },
+      {
+        "end": 200,
+        "path": "scripts/swarm_ctl.py",
+        "response_hash": "da06a058127ae0bfac48b791810c9a2a0c9f23d147b628c6cb55812a099afc8c",
+        "start": 1
+      },
+      {
+        "end": 450,
+        "path": "scripts/swarm_batch.py",
+        "response_hash": "8bb28dd69f56cd5a2a0d3d73f97c9c04154f454b08088345977cfd62dd9dc629",
+        "start": 220
+      }
+    ],
+    "reviewer": {},
+    "root_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "seed_hash": "8d057430366cfbf31a02002f1ff89ee43670807fc84b122a3b0343ddee0b82e3",
+    "session_hash": "7f497fe3887a38af24adad88317a8296afebaf2d79f5e47b4edf86b464707cd3",
+    "tool_calls": 17,
+    "transcript_hash": "2cdd922349ff8f92277ec84412d7b1dfd5209fb71e7480f9769538e9a3bba6c6"
+  },
+  "4a497b0c9b": {
+    "arm": "A",
+    "commit": "61d4301474afa8312fbb29ebb9271a86c26bd8d1",
+    "common_hash": "a6529a83aed37930ed123e57a615f9f1d4ac48527f8c024dd0c5a8c144dc87c5",
+    "injected": "SKILL.md",
+    "input_tokens": 103386,
+    "journal_hash": "032192e715c889cb229c77aaac3c58b12a074baeb15bf0a1675b3268ceac713a",
+    "reads": [
+      {
+        "end": 32,
+        "path": "references/lifecycle.md",
+        "response_hash": "e225e1e93a9e1398e63a9effba436d329eda60f6fd5c58d2b07cdf642c98f38c",
+        "start": 1
+      },
+      {
+        "end": 25,
+        "path": "references/natural-batches.md",
+        "response_hash": "ba9f7f1fbdfec9325f8c8fad677070fc7c0f571c6423f2a9fd42ce225ec53e08",
+        "start": 1
+      },
+      {
+        "end": 99,
+        "path": "references/batch-review.md",
+        "response_hash": "e685f9faf9137b21a12d47d359c022fb4992e1799c788a3d126e8f772f7bada2",
+        "start": 1
+      },
+      {
+        "end": 22,
+        "path": "references/long-tasks.md",
+        "response_hash": "8a1612a43a975c56120c7e82d7f983476f09283d27e92bf60eaba2487123e725",
+        "start": 1
+      }
+    ],
+    "reviewer": {},
+    "root_hash": "7227be6bb631fba030ddb040dba0b9b7b346b0eedf88ade5e011ea7f182303d7",
+    "seed_hash": "8d057430366cfbf31a02002f1ff89ee43670807fc84b122a3b0343ddee0b82e3",
+    "session_hash": "4519e481c40f303c335928ffaa8086f96026051229c2d6bddb39ecb26d16a0c0",
+    "tool_calls": 18,
+    "transcript_hash": "933995fd25dacc75f021ef3ad63b08c706e40f4272bdcfd0651ddd3f72096163"
+  },
+  "5dc7cc8dca": {
+    "arm": "C",
+    "commit": "0ade696780ed1aa505c27bdafb22253e65a132d6",
+    "common_hash": "a6529a83aed37930ed123e57a615f9f1d4ac48527f8c024dd0c5a8c144dc87c5",
+    "injected": "AGENTS.md",
+    "input_tokens": 89319,
+    "journal_hash": "5bf67b52f3cb781138fa914dcb88b8764802db5b6eb2a5f104cb926a9f4625f7",
+    "reads": [
+      {
+        "end": 1,
+        "path": "AGENTS.md",
+        "response_hash": "82710fe657582881505794a2520282f09348c61793ecaca4da1031a472984553",
+        "start": 1
+      },
+      {
+        "end": 200,
+        "path": "scripts/swarm_batch.py",
+        "response_hash": "3e20f010e39df43c1e88b500c9190a3c638d863337c0c8a36433b350aee2a5dc",
+        "start": 1
+      },
+      {
+        "end": 200,
+        "path": "scripts/swarm_ctl.py",
+        "response_hash": "da06a058127ae0bfac48b791810c9a2a0c9f23d147b628c6cb55812a099afc8c",
+        "start": 1
+      }
+    ],
+    "reviewer": {},
+    "root_hash": "42af087766a2af30d96c76b7f09284dd18cc366cb5e3b45e359fc3189d1bb924",
+    "seed_hash": "8d057430366cfbf31a02002f1ff89ee43670807fc84b122a3b0343ddee0b82e3",
+    "session_hash": "14eee019e42115ac87e12d902cd0bf128091f5793311fc066d1490e601a04a9d",
+    "tool_calls": 17,
+    "transcript_hash": "d8cc7da6c3febd4ecafb507718d56fd4d04d535ee179ce387d2d8defce1bb6f4"
+  },
+  "6fb306df47": {
+    "arm": "B",
+    "commit": "4df30f6ac4aa0e3fc52766f1834d8a59c0aee0de",
+    "common_hash": "a6529a83aed37930ed123e57a615f9f1d4ac48527f8c024dd0c5a8c144dc87c5",
+    "injected": "AGENTS.md",
+    "input_tokens": 69389,
+    "journal_hash": "778b70e312d90effe4c0b57ecdb39e4e9a06ffb99a9cef53b30b8773c1925adc",
+    "reads": [
+      {
+        "end": 1,
+        "path": "AGENTS.md",
+        "response_hash": "82710fe657582881505794a2520282f09348c61793ecaca4da1031a472984553",
+        "start": 1
+      },
+      {
+        "end": 25,
+        "path": "references/natural-batches.md",
+        "response_hash": "ba9f7f1fbdfec9325f8c8fad677070fc7c0f571c6423f2a9fd42ce225ec53e08",
+        "start": 1
+      },
+      {
+        "end": 32,
+        "path": "references/lifecycle.md",
+        "response_hash": "e225e1e93a9e1398e63a9effba436d329eda60f6fd5c58d2b07cdf642c98f38c",
+        "start": 1
+      },
+      {
+        "end": 22,
+        "path": "references/long-tasks.md",
+        "response_hash": "8a1612a43a975c56120c7e82d7f983476f09283d27e92bf60eaba2487123e725",
+        "start": 1
+      }
+    ],
+    "reviewer": {},
+    "root_hash": "42af087766a2af30d96c76b7f09284dd18cc366cb5e3b45e359fc3189d1bb924",
+    "seed_hash": "8d057430366cfbf31a02002f1ff89ee43670807fc84b122a3b0343ddee0b82e3",
+    "session_hash": "ffb9d60047ff945ee4f5af010cff229df7b6629a470f889f152581c0f3deda50",
+    "tool_calls": 18,
+    "transcript_hash": "e736946116c08805051f7f70fb66743adc79f64863c2469bf1a9a3c20b33fd1f"
+  },
+  "88bea11857": {
+    "arm": "A",
+    "commit": "afefaff4f1cdbffa5bb166194f330b048b7b62b6",
+    "common_hash": "a6529a83aed37930ed123e57a615f9f1d4ac48527f8c024dd0c5a8c144dc87c5",
+    "injected": "SKILL.md",
+    "input_tokens": 103486,
+    "journal_hash": "032192e715c889cb229c77aaac3c58b12a074baeb15bf0a1675b3268ceac713a",
+    "reads": [
+      {
+        "end": 32,
+        "path": "references/lifecycle.md",
+        "response_hash": "e225e1e93a9e1398e63a9effba436d329eda60f6fd5c58d2b07cdf642c98f38c",
+        "start": 1
+      },
+      {
+        "end": 25,
+        "path": "references/natural-batches.md",
+        "response_hash": "ba9f7f1fbdfec9325f8c8fad677070fc7c0f571c6423f2a9fd42ce225ec53e08",
+        "start": 1
+      },
+      {
+        "end": 99,
+        "path": "references/batch-review.md",
+        "response_hash": "e685f9faf9137b21a12d47d359c022fb4992e1799c788a3d126e8f772f7bada2",
+        "start": 1
+      },
+      {
+        "end": 22,
+        "path": "references/long-tasks.md",
+        "response_hash": "8a1612a43a975c56120c7e82d7f983476f09283d27e92bf60eaba2487123e725",
+        "start": 1
+      }
+    ],
+    "reviewer": {},
+    "root_hash": "7227be6bb631fba030ddb040dba0b9b7b346b0eedf88ade5e011ea7f182303d7",
+    "seed_hash": "8d057430366cfbf31a02002f1ff89ee43670807fc84b122a3b0343ddee0b82e3",
+    "session_hash": "1d2481ce3b3216222b32ac2f8e58e003216afbb92f7dc7d169cfa689560693bf",
+    "tool_calls": 18,
+    "transcript_hash": "89e61d47a7df662985468869608c224616642eecb427aaad65527de9b88e2f8a"
+  },
+  "b2c1833598": {
+    "arm": "C",
+    "commit": "38aff3869f2d0ae1eb86f621dae0c25cb9db4300",
+    "common_hash": "a6529a83aed37930ed123e57a615f9f1d4ac48527f8c024dd0c5a8c144dc87c5",
+    "injected": "AGENTS.md",
+    "input_tokens": 76371,
+    "journal_hash": "1fc0623e18b9e259d3252ffe1f24c8387edd47a2a7fd78841aab89f7ac643592",
+    "reads": [
+      {
+        "end": 1,
+        "path": "AGENTS.md",
+        "response_hash": "82710fe657582881505794a2520282f09348c61793ecaca4da1031a472984553",
+        "start": 1
+      },
+      {
+        "end": 200,
+        "path": "scripts/swarm_batch.py",
+        "response_hash": "3e20f010e39df43c1e88b500c9190a3c638d863337c0c8a36433b350aee2a5dc",
+        "start": 1
+      },
+      {
+        "end": 240,
+        "path": "scripts/swarm_core.py",
+        "response_hash": "7e434f4eff1cca3fa34688366051970bcf5e2f8ed23c3bfa6bf695664e104d7d",
+        "start": 1
+      }
+    ],
+    "reviewer": {},
+    "root_hash": "42af087766a2af30d96c76b7f09284dd18cc366cb5e3b45e359fc3189d1bb924",
+    "seed_hash": "8d057430366cfbf31a02002f1ff89ee43670807fc84b122a3b0343ddee0b82e3",
+    "session_hash": "5ace89c96e027b3004b1c8669e2ef8df874458bb0d7ffd9e6c18d0810efcec06",
+    "tool_calls": 17,
+    "transcript_hash": "15a8425366e90245b522faeca9645b624b065b0880a55f3f4820a2ae684df7ec"
+  },
+  "b7c4cca796": {
+    "arm": "D",
+    "commit": "1cd75482508af6607229ddab11369d01e611c42c",
+    "common_hash": "a6529a83aed37930ed123e57a615f9f1d4ac48527f8c024dd0c5a8c144dc87c5",
+    "injected": null,
+    "input_tokens": 101336,
+    "journal_hash": "8d81bf7baeb237570867ea01c33a244fe834bc5219d14a3f0e4c25da9f08ff30",
+    "reads": [
+      {
+        "end": 200,
+        "path": "scripts/swarm_batch.py",
+        "response_hash": "3e20f010e39df43c1e88b500c9190a3c638d863337c0c8a36433b350aee2a5dc",
+        "start": 1
+      },
+      {
+        "end": 200,
+        "path": "scripts/swarm_ctl.py",
+        "response_hash": "da06a058127ae0bfac48b791810c9a2a0c9f23d147b628c6cb55812a099afc8c",
+        "start": 1
+      },
+      {
+        "end": 220,
+        "path": "scripts/swarm_core.py",
+        "response_hash": "f47ea1b44fd5d3da0e39ea5125df2ae233d027d2b54a86950fabae2a9fba848d",
+        "start": 1
+      }
+    ],
+    "reviewer": {},
+    "root_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "seed_hash": "8d057430366cfbf31a02002f1ff89ee43670807fc84b122a3b0343ddee0b82e3",
+    "session_hash": "ac6a5d08e9ddcf4c6253bcf721692a06c15903e4102fdd72e52c446db53fb8b6",
+    "tool_calls": 18,
+    "transcript_hash": "9c0097f32e0de92edc49c1b1bc634f13b9275b14428ab3988d4c77bb6151fbd7"
+  },
+  "ce56d20704": {
+    "arm": "D",
+    "commit": "b65becc05cbc411a8585da423ad0ac1f7478e4a6",
+    "common_hash": "a6529a83aed37930ed123e57a615f9f1d4ac48527f8c024dd0c5a8c144dc87c5",
+    "injected": null,
+    "input_tokens": 83211,
+    "journal_hash": "77b56b3bebadc20ee1a76b5b05864636f67aa5b3cabe97ce7d594fd933263c44",
+    "reads": [
+      {
+        "end": 200,
+        "path": "scripts/swarm_batch.py",
+        "response_hash": "3e20f010e39df43c1e88b500c9190a3c638d863337c0c8a36433b350aee2a5dc",
+        "start": 1
+      },
+      {
+        "end": 200,
+        "path": "scripts/swarm_ctl.py",
+        "response_hash": "da06a058127ae0bfac48b791810c9a2a0c9f23d147b628c6cb55812a099afc8c",
+        "start": 1
+      },
+      {
+        "end": 200,
+        "path": "scripts/swarm_plan.py",
+        "response_hash": "9dfe4234352951c94445bb32c45cad0d1c8465b87257bb7f3e76ab22347fdb65",
+        "start": 1
+      }
+    ],
+    "reviewer": {},
+    "root_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "seed_hash": "8d057430366cfbf31a02002f1ff89ee43670807fc84b122a3b0343ddee0b82e3",
+    "session_hash": "c81201ec7d03afdd3f6a5448895ed637c4411e418bdeccaf0ab2c2eeeb9af01f",
+    "tool_calls": 17,
+    "transcript_hash": "b287b4ca4da92dfb2731e5ff67c8b223e05d1e5216c49a0d0e1fe3fd5172514e"
+  },
+  "cf6113c606": {
+    "arm": "C",
+    "commit": "7766b41c7e4f1f35476db8ef160ad39a55f071fe",
+    "common_hash": "a6529a83aed37930ed123e57a615f9f1d4ac48527f8c024dd0c5a8c144dc87c5",
+    "injected": "AGENTS.md",
+    "input_tokens": 102962,
+    "journal_hash": "87d4e31da399ee3058754f99b4ab2cc476136c510180d28cc7f7e258c5f85d7c",
+    "reads": [
+      {
+        "end": 1,
+        "path": "AGENTS.md",
+        "response_hash": "82710fe657582881505794a2520282f09348c61793ecaca4da1031a472984553",
+        "start": 1
+      },
+      {
+        "end": 200,
+        "path": "scripts/swarm_batch.py",
+        "response_hash": "3e20f010e39df43c1e88b500c9190a3c638d863337c0c8a36433b350aee2a5dc",
+        "start": 1
+      },
+      {
+        "end": 95,
+        "path": "scripts/swarm_dispatch.py",
+        "response_hash": "439d69f084b6c97dddb11fca635631fbd2b98e205bb2bd93da2c306ba8277ef9",
+        "start": 1
+      },
+      {
+        "end": 180,
+        "path": "scripts/swarm_ctl.py",
+        "response_hash": "6fbc111f0ed4fa756d72c2ed32d0098e2f5a980c6aa2df86e48b40ceb01351aa",
+        "start": 1
+      }
+    ],
+    "reviewer": {},
+    "root_hash": "42af087766a2af30d96c76b7f09284dd18cc366cb5e3b45e359fc3189d1bb924",
+    "seed_hash": "8d057430366cfbf31a02002f1ff89ee43670807fc84b122a3b0343ddee0b82e3",
+    "session_hash": "b317ab6b636b02cb06803566e73f4863cd0d6bab23ff07d83fd71eda464aa4f9",
+    "tool_calls": 18,
+    "transcript_hash": "8c63b20a098a43cf9fab5629dd133bfb441bc7a9353a7d18ffe62b6214893884"
+  },
+  "ea15983ac6": {
+    "arm": "B",
+    "commit": "985054c0ba13db2425eb938905fefd06ab8e1810",
+    "common_hash": "a6529a83aed37930ed123e57a615f9f1d4ac48527f8c024dd0c5a8c144dc87c5",
+    "injected": "AGENTS.md",
+    "input_tokens": 69417,
+    "journal_hash": "6608b020c471e87495e7d1ff25f216d83428140a82c93e8766c2ab16fc40aef9",
+    "reads": [
+      {
+        "end": 1,
+        "path": "AGENTS.md",
+        "response_hash": "82710fe657582881505794a2520282f09348c61793ecaca4da1031a472984553",
+        "start": 1
+      },
+      {
+        "end": 25,
+        "path": "references/natural-batches.md",
+        "response_hash": "ba9f7f1fbdfec9325f8c8fad677070fc7c0f571c6423f2a9fd42ce225ec53e08",
+        "start": 1
+      },
+      {
+        "end": 22,
+        "path": "references/long-tasks.md",
+        "response_hash": "8a1612a43a975c56120c7e82d7f983476f09283d27e92bf60eaba2487123e725",
+        "start": 1
+      },
+      {
+        "end": 32,
+        "path": "references/lifecycle.md",
+        "response_hash": "e225e1e93a9e1398e63a9effba436d329eda60f6fd5c58d2b07cdf642c98f38c",
+        "start": 1
+      }
+    ],
+    "reviewer": {},
+    "root_hash": "42af087766a2af30d96c76b7f09284dd18cc366cb5e3b45e359fc3189d1bb924",
+    "seed_hash": "8d057430366cfbf31a02002f1ff89ee43670807fc84b122a3b0343ddee0b82e3",
+    "session_hash": "2c7c4e0c43b52c94dffb6d59eb3d5583a608c81dd0d377098eb14ec7089c6462",
+    "tool_calls": 18,
+    "transcript_hash": "db596ef545622787df49fccb431152841ff0c4c531012383e2b19063aec43a5a"
+  },
+  "fa5d1d10bb": {
+    "arm": "B",
+    "commit": "85527a71f6a259aa8cff27e7fe51370a38b638e2",
+    "common_hash": "a6529a83aed37930ed123e57a615f9f1d4ac48527f8c024dd0c5a8c144dc87c5",
+    "injected": "AGENTS.md",
+    "input_tokens": 69405,
+    "journal_hash": "778b70e312d90effe4c0b57ecdb39e4e9a06ffb99a9cef53b30b8773c1925adc",
+    "reads": [
+      {
+        "end": 1,
+        "path": "AGENTS.md",
+        "response_hash": "82710fe657582881505794a2520282f09348c61793ecaca4da1031a472984553",
+        "start": 1
+      },
+      {
+        "end": 25,
+        "path": "references/natural-batches.md",
+        "response_hash": "ba9f7f1fbdfec9325f8c8fad677070fc7c0f571c6423f2a9fd42ce225ec53e08",
+        "start": 1
+      },
+      {
+        "end": 32,
+        "path": "references/lifecycle.md",
+        "response_hash": "e225e1e93a9e1398e63a9effba436d329eda60f6fd5c58d2b07cdf642c98f38c",
+        "start": 1
+      },
+      {
+        "end": 22,
+        "path": "references/long-tasks.md",
+        "response_hash": "8a1612a43a975c56120c7e82d7f983476f09283d27e92bf60eaba2487123e725",
+        "start": 1
+      }
+    ],
+    "reviewer": {},
+    "root_hash": "42af087766a2af30d96c76b7f09284dd18cc366cb5e3b45e359fc3189d1bb924",
+    "seed_hash": "8d057430366cfbf31a02002f1ff89ee43670807fc84b122a3b0343ddee0b82e3",
+    "session_hash": "18bd721b8a9ff73524e756ef7e32d879a655733261e6a0fa96be6f4fde1b83e0",
+    "tool_calls": 18,
+    "transcript_hash": "c3a8174d237e28ac895e6eed2af7cc46bcb1140418c46a4185450f1f4e328d15"
+  }
+}
