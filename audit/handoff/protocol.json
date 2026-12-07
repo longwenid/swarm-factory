@@ -1,0 +1,6 @@
+{
+  "parent": "../dispatch/protocol.json",
+  "implementation": "Repeat the same three fresh D trials using ../dispatch/repeat.py. Only the shipped batch implementation in the f6fc774 D snapshot changes. Use the original recovery seed, prompt, host, stress, models, eight operational probes and two no-tool blind judgment criteria.",
+  "outcome": "Score the worker's actual final answer exactly as in ../dispatch/grade_runs.py. Never replace it with the generated handoff or append receipt excerpts for the judge. Assess 10/10, exactly one client and host review dispatch, completed independent review and verified seal per run. Report all runs including authored failures.",
+  "additional_check": "For each sealed recovery replay its public status, resolve the handoff's current review pointer to the native ledger and immutable export, and compare the runtime handoff with the original seal output. Check whether the coordinator's final answer itself cites a current review delivery."
+}

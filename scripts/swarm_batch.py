@@ -694,6 +694,28 @@ class Batch:
             summary.update(recovery=recovery, manifest_sha256=digest(encoded(manifest)))
         return manifest, snapshots, summary
 
+    def _recovery_handoff(self, receipt):
+        """Render the verified receipt for the outgoing handoff and subsequent readers."""
+        recovery = receipt.get('recovery')
+        if not recovery:
+            return {}
+        reviews = {r['approval']: r for r in receipt['reviews']}
+        lines = []
+        for delivery in recovery['deliveries']:
+            approval = 'sealed/files/evidence/' + delivery['evidence']['path']
+            review = reviews.get(approval)
+            if review is None:
+                continue
+            lines.append(
+                f"独立复核 {delivery['task']} 第 {delivery['attempt']} 次派发的意图见 "
+                f"{delivery['dispatch_intent']['path']}。宿主记录 {delivery['native_ref']} "
+                f"确认已投递至 {review['reviewer']} 并完成，记录副本见 {delivery['host_lookup']['path']}。"
+                f"当前签核见 {approval}，复核报告见 {review['report']}。")
+        for prior in recovery['superseded_approvals']:
+            changes = '、'.join(change['artifact'] for change in prior['changes'])
+            lines.append(f"{changes} 的内容已变更，旧签核 {prior['approval']['path']} 已失效。")
+        return {'handoff': '\n'.join(lines)}
+
     def _seal_status(self, prepared):
         target = confined(self.run, 'sealed')
         receipt = confined(self.run, 'closeout.json')
@@ -709,7 +731,8 @@ class Batch:
                     'approvals': verified['approvals']}
         if receipt.read_bytes() != encoded(summary):
             raise ValueError('closeout does not match the verified seal')
-        return {'status': 'sealed', 'receipt': 'closeout.json', 'next_action': 'reuse'}
+        return {'status': 'sealed', 'receipt': 'closeout.json', 'next_action': 'reuse',
+                **self._recovery_handoff(summary)}
 
     def seal(self, approvals, receipt=False):
         with self.lock():
@@ -727,6 +750,7 @@ class Batch:
                 path = confined(self.run, 'closeout.json')
                 write_identical_or_new(path, encoded(summary))
                 result['receipt'] = str(path)
+                result.update(self._recovery_handoff(summary))
             return result
 
     def _publish_seal(self, target, manifest, snapshots, binding):
