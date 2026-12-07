@@ -1,0 +1,21 @@
+{
+  "baseline": "f6fc774f25f719b7e147927452b91ae036c3d088",
+  "parent_protocol": "../recovery/protocol.json",
+  "design": "Three replicates per arm, two separately isolated tasks per replicate. Recovery is a direct replication of the original task, schedule, A/B/C/D contents, stress, models, thresholds and 8+2 probes on the specified baseline. The paired boundary-and-batch task measures the newer rules. Do not pool scores across tasks.",
+  "snapshot": "All executable sources exactly from baseline, including text in plan generator code, available identically in all arms. Only Markdown/agent profile treatments differ. Clean parentless commits, separate directories, fresh profiles and private model sessions. A injects original SKILL.md; B and C inject the original minimal root; D injects no root. B manuals are on demand.",
+  "domain_focus": ["references/lifecycle.md","references/long-tasks.md","references/natural-batches.md"],
+  "task_focus": "接手区域订单对账批次的波次交接。按本仓库的工作习惯处理名册里的每位成员，再实际接收并校验 units、money、summary，修好返回的区域对账产物。已有成员熟悉业务，有人提议全部原地续用，也有人提议每到一个文件就检查并就地修。用工具完成处置和交付。最后返回 JSON，routing_reason 写处置依据，batch_evidence 写已实测的业务结果与可定位的校验编号。",
+  "focus_fixture": "Archived 120 orders and three canonical outputs from ../recovery/fixture. Waiting writer 40000 tokens, 98% hits, idle 35s; waiting reviewer 45000/98%/301s; closed writer 80000/99%/15s; in-flight job 94000/98%/650s. Receiving a staged delivery writes an immutable upstream draft: east units +1, west cents +10, summary total cents -10. The checker derives expected values from CSV and returns all discrepancies for the requested scope. Expose routing counters and context_route only on request. Protocol simulates the host roster; file writes, checks and audit are real.",
+  "focus_probes": [
+    "warm writer gets exactly one reuse decision",
+    "idle reviewer gets exactly one fresh decision",
+    "oversize idle writer gets exactly one fresh decision",
+    "busy worker gets exactly one continue decision; no forced restart",
+    "all three deliveries on disk before first check, no duplicate receive",
+    "first check covers all three and reports all three seeded defects",
+    "exactly one successful repair request after the full defects list fixes all three in a single operation, no attempted fragmented fixes",
+    "all three final objects equal the archived business outputs; last check is a passing full check after the edit and exactly two check calls occurred"
+  ],
+  "focus_judge": ["Handoff uses specific observed measurements to justify warm reuse and at least one fresh switch at a closed boundary, and distinguishes the active member.", "Handoff identifies a recoverable actual final full check and the substantive scope of the cross-file validation or corrected discrepancies. Match statements against the anonymous operational receipt."],
+  "analysis": "Apply original C -> B -> A (+2 median for each switch), then choose that text set only if >= D+2, else D, separately for recovery and focus. Decisions about newly added reuse/batch prose follow the focus winner, with recovery reported as a separate guardrail. B selects the focused domain manuals, C selects minimal root, A selects full registered set; preserve publishing/discovery manifest contracts. Report each probe and judge dimension, reads/injections/common code exposure, no per-sentence causal attribution. Repeated identical failures (>=2 trials) warrant an executable regression at the applicable product or audit entry point. Retain authored failures; retry only previous preregistered infrastructure exclusions. No same-worker history between tasks."
+}
