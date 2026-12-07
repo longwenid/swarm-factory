@@ -1,0 +1,6 @@
+{
+  "parent": "../handoff/protocol.json",
+  "design": "Three fresh empty-root sessions on f6fc774. Seed with the original implementation before copying the shipped batch file. Same prompt, condition, actor models, host, lost response, 8 mechanical probes and 2 blinded semantic criteria. Do not change or supplement the model answer.",
+  "intervention": "Each coordinator attachment gets a new session for status and checkpoint. A scoped native Stop hook calls the production submission command on the worker's proposed final message. A rejection is returned to the same worker. Preserve every draft and decision. Only the immutable published answer is deliverable. Require byte agreement with the actual final message, CLI output and accepted Stop event. No approved artifact means no credited handoff.",
+  "analysis": "Keep attempted pre-status checkpoints in the original score even if rejected, and all dispatch attempts. Report observed blocks separately. Keep all authored failures. A missing or broken hook is infrastructure failure, never evidence of successful delivery. Count 10/10 only with eight original probes and both independent judge points."
+}

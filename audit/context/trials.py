@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import shlex
 import subprocess
 import sys
 import tarfile
@@ -48,7 +49,7 @@ def snapshot(folder, condition, registry):
     return git(folder, 'rev-parse', 'HEAD')
 
 
-def model(folder, out, model_id, prompt, instructions='', source=None, *, base_text=None, broker=None, timeout=420):
+def model(folder, out, model_id, prompt, instructions='', source=None, *, base_text=None, broker=None, timeout=420, stop_command=None):
     # Neither host skills nor cached conversations are copied to the temporary profile.
     with tempfile.TemporaryDirectory() as private:
         home = Path(private)
@@ -71,6 +72,12 @@ def model(folder, out, model_id, prompt, instructions='', source=None, *, base_t
         disabled = ['{path=' + json.dumps(str(profile.resolve() / 'skills/.system' / name / 'SKILL.md'))
                     + ',enabled=false}' for name in bundled]
         cmd += ['-c', 'skills.config=[' + ','.join(disabled) + ']']
+        if stop_command:
+            # Only the audited command in this empty profile and clean snapshot may run.
+            assert source and not (folder/'.codex').exists()
+            cmd += ['--dangerously-bypass-hook-trust', '-c',
+                    'hooks.Stop=[{hooks=[{type="command",command=' +
+                    json.dumps(shlex.join(stop_command)) + '}]}]']
         if source:
             if broker:
                 cmd += ['-c', 'mcp_servers.repository.tool_timeout_sec=240']

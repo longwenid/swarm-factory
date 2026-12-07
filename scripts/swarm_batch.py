@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import secrets
 import subprocess
 import sys
 import tempfile
@@ -82,7 +83,8 @@ def workspace_path(value):
 
 
 class Batch:
-    def __init__(self, workspace, run_dir):
+    def __init__(self, workspace, run_dir, *, session=None):
+        self.session = session or os.environ.get('SWARM_BATCH_SESSION') or secrets.token_hex(16)
         self.workspace = workspace_path(workspace)
         self.run = confined(self.workspace, run_dir)
         if self.run == self.workspace:
@@ -93,6 +95,15 @@ class Batch:
         self.run.mkdir(parents=True, exist_ok=True)
         with exclusive_file_lock(confined(self.run, '.batch.lock')):
             yield
+
+    def _status_grant(self, prepared_sha):
+        key = digest(self.session.encode('utf-8'))
+        return confined(self.run, f'.checkpoint-reads/{prepared_sha}/{key}')
+
+    def _allow_checkpoints(self, prepared_sha):
+        grant = self._status_grant(prepared_sha)
+        grant.parent.mkdir(parents=True, exist_ok=True)
+        write_identical_or_new(grant, b'read\n')
 
     def specification(self, name):
         path = confined(self.workspace, name)
@@ -175,6 +186,8 @@ class Batch:
                 result['handoff'] = str(path)
             if not existed:
                 atomic_file(target, encoded(state))
+                self._allow_checkpoints(digest(encoded(state)))
+                result['session'] = self.session
             if handoff and not path.exists():
                 atomic_file(path, encoded(packet))
             if dispatch:
@@ -339,6 +352,9 @@ class Batch:
         with self.lock():
             prepared = self._prepared_inputs()
             prepared_sha = digest(prepared[3]['preparation.json'])
+            grant = self._status_grant(prepared_sha)
+            if not grant.is_file() or grant.read_bytes() != b'read\n':
+                raise ValueError('read status --brief before checkpoint in this recovery session; use the returned --session')
             history = self._checkpoint_history(prepared_sha).get(task_id, {})
             records = history.get(attempt, {})
             record = {'schema': 1, 'prepared_sha256': prepared_sha, 'task_id': task_id,
@@ -420,7 +436,15 @@ class Batch:
     def status(self):
         if not confined(self.run, 'prepared.json').exists():
             return {'ok': True, 'status': 'unprepared', 'tasks': []}
-        prepared = self._prepared_inputs()
+        with self.lock():
+            prepared = self._prepared_inputs()
+            result = self._status(prepared)
+            if result['status'] in ('prepared', 'in_progress'):
+                self._allow_checkpoints(result['prepared_sha256'])
+                result['session'] = self.session
+            return result
+
+    def _status(self, prepared):
         prepared_sha = digest(prepared[3]['preparation.json'])
         histories = self._checkpoint_history(prepared_sha)
         tasks = []
@@ -716,6 +740,34 @@ class Batch:
             lines.append(f"{changes} 的内容已变更，旧签核 {prior['approval']['path']} 已失效。")
         return {'handoff': '\n'.join(lines)}
 
+    def submit_handoff(self, raw):
+        """Publish exactly the submitted UTF-8 bytes, after validating the verified receipt."""
+        text = raw.decode('utf-8')
+        if not text.strip():
+            raise ValueError('empty final handoff')
+        with self.lock():
+            if self._seal_status(self._prepared_inputs()).get('status') != 'sealed':
+                raise ValueError('final handoff requires a verified sealed receipt')
+            receipt = parsed(confined(self.run, 'closeout.json').read_bytes())
+            deliveries = receipt.get('recovery', {}).get('deliveries', [])
+            for review in receipt['reviews']:
+                matches = [d for d in deliveries
+                           if 'sealed/files/evidence/' + d['evidence']['path'] == review['approval']]
+                if not matches:
+                    raise ValueError('no verified host delivery for the current review')
+                for row in matches:
+                    path = row['host_lookup']['path']
+                    refs = [row['native_ref'], path, (self.run.relative_to(self.workspace) / path).as_posix(),
+                            (self.run / path).as_posix()]
+                    # Match complete locators, including JSON pointers, in prose or JSON strings.
+                    alternatives = '|'.join(re.escape(ref) for ref in refs)
+                    if not re.search(r'(?<![a-zA-Z0-9._/#%?=&:+-])(?:' + alternatives
+                                     + r')(?![a-zA-Z0-9_/#%?=&:+-]|\.[a-zA-Z0-9])', text):
+                        raise ValueError(f"final handoff must cite the current review delivery {row['native_ref']} or {path}")
+            dest = confined(self.run, 'final-handoff.txt')
+            write_identical_or_new(dest, raw)
+            return {'ok': True, 'answer': dest.name, 'sha256': digest(raw)}
+
     def _seal_status(self, prepared):
         target = confined(self.run, 'sealed')
         receipt = confined(self.run, 'closeout.json')
@@ -934,10 +986,14 @@ def capture(output, command):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
-    for name in ('prepare', 'check', 'review-input', 'approve', 'seal', 'checkpoint', 'status', 'record-delivery', 'dispatch-review'):
+    for name in ('prepare', 'check', 'review-input', 'approve', 'seal', 'checkpoint', 'status', 'record-delivery', 'dispatch-review', 'submit-handoff'):
         p = sub.add_parser(name)
         p.add_argument('--workspace', required=True)
         p.add_argument('--run-dir', required=True)
+        if name in ('prepare', 'checkpoint', 'status'):
+            p.add_argument('--session', help='Coordinator attachment ID (default: SWARM_BATCH_SESSION or a new ID)')
+        if name == 'submit-handoff':
+            p.add_argument('--stop-hook', action='store_true', help='Validate the final message from a Codex Stop event on stdin')
         if name == 'prepare':
             p.add_argument('--spec', required=True)
             p.add_argument('--handoff', action='store_true', help='Write a small first-dispatch packet in a fresh batch')
@@ -1003,7 +1059,7 @@ def main(argv=None):
             result = context_route(args.log, args.thread_id, args.through, fresh_input=args.fresh_input,
                                    max_reuse_input=args.max_reuse_input, min_hit=args.min_hit, max_idle=args.max_idle)
         else:
-            batch = Batch(args.workspace, args.run_dir)
+            batch = Batch(args.workspace, args.run_dir, session=getattr(args, 'session', None))
             if args.command == 'prepare':
                 result = batch.prepare(args.spec, args.handoff, args.brief, dispatch=args.dispatch)
             elif args.command == 'check':
@@ -1012,6 +1068,19 @@ def main(argv=None):
                 result = batch.review_input(args.since_binding, args.include)
             elif args.command == 'approve':
                 result = batch.approve(args.binding_id, args.reviewer, args.passed, args.report, args.approval)
+            elif args.command == 'submit-handoff':
+                if args.stop_hook:
+                    try:
+                        event = parsed(sys.stdin.buffer.read())
+                        if event.get('hook_event_name') != 'Stop' or not isinstance(event.get('last_assistant_message'), str):
+                            raise ValueError('invalid Stop event or missing final answer')
+                        batch.submit_handoff(event['last_assistant_message'].encode())
+                    except (ValueError, OSError, KeyError, TypeError, AttributeError) as error:
+                        print(json.dumps({'decision': 'block', 'reason': str(error)}, ensure_ascii=False))
+                    else:
+                        print('{}')
+                    return 0
+                result = batch.submit_handoff(sys.stdin.buffer.read())
             elif args.command == 'dispatch-review':
                 adapter = args.adapter[1:] if args.adapter[:1] == ['--'] else args.adapter
                 if not adapter:
