@@ -17,5 +17,7 @@ jobs:
       - name: Replay the three archived recovery receipts against their host ledgers
         if: ${{ hashFiles('audit/recovery/protocol.json') != '' }}
         run: python audit/receipt/replay.py
+      - name: Replay dispatch requests and sealed empty-root recoveries
+        run: python audit/dispatch/verify.py
       - run: python factory.py check
       - run: node tests/office-layout.mjs
