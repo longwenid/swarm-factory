@@ -1,10 +1,12 @@
 """Replicate the f6fc774 empty-root recovery arm with the shipped batch implementation."""
 from concurrent.futures import ThreadPoolExecutor
+import json
 import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tempfile
 import uuid
 
 HERE = Path(__file__).resolve().parent
@@ -24,6 +26,12 @@ def trial(dest):
     assert not git(repo, 'status', '--porcelain')
     write(out/'assignment.json', {'arm':'D', 'commit':git(repo,'rev-parse','HEAD'),
                                    'injected':None, 'root_hash':sha(b'')})
+    with tempfile.TemporaryDirectory() as scratch:
+        preflight = subprocess.run([sys.executable, str(HERE/'stop.py'), str(repo), scratch],
+                                   input=b'{"hook_event_name":"Stop","last_assistant_message":"probe"}',
+                                   capture_output=True, check=True)
+        assert json.loads(preflight.stdout) == {
+            'decision':'block', 'reason':'final handoff requires a verified sealed receipt'}
     code = model(repo, out, SPEC['worker'], SPEC['task'], '', repo, base_text=BASE,
                  broker=[str(HERE/'broker.py'), str(repo), str(out)], timeout=900,
                  stop_command=[sys.executable, str(HERE/'stop.py'), str(repo), str(out)])
@@ -31,6 +39,8 @@ def trial(dest):
     if (out/'actions.jsonl').exists():
         os.rename(out/'actions.jsonl', out/'host-actions.jsonl')
         os.rename(out/'client-actions.jsonl', out/'actions.jsonl')
+    if not (out/'submissions.jsonl').is_file() or (out/'hook-error.log').exists():
+        raise RuntimeError(f'{out.name}: no working publication hook')
     print(out.name, code, flush=True)
 
 

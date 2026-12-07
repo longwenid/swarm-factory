@@ -35,7 +35,7 @@ def archive(study, evidence):
                     bundle.write(path, path.relative_to(repo))
 
 
-def verify(evidence):
+def verify(evidence, *, inspect=None):
     receipts = read(evidence/'blind-receipts.json')
     require(len(receipts) == 3 and set(receipts) == {p.stem for p in evidence.glob('*.zip')},
             'expected all three blinded receipt archives')
@@ -80,6 +80,8 @@ def verify(evidence):
                     and report['verification']['total']=={'units':158, 'cents':1995006}
                     and report['verification']['rows']==120 and report['verification']['regions']==4
                     and all(report['verification']['checks'].values()), 'missing current semantic review')
+            if inspect is not None:
+                inspect(alias, root)
             statuses[alias] = status
             print(f'{alias} verified')
     return statuses

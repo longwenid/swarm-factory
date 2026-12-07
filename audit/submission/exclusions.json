@@ -1,0 +1,59 @@
+{
+  "batches": [
+    {
+      "implementation": "526a305",
+      "reason": "Inline hook configuration. No recorded decision or publication. Hook activation in these trials could not be established.",
+      "runs": [
+        {
+          "worker_transcript_sha256": "8b7a1bd774824088787f80dd897f4ed44510f51af88eb5ff526ec745e1626f9c",
+          "turn_completed": true,
+          "seed_sha256": "1e6dc2bf85388f55a33f7c4489c6d86b914f043fe6485a4b4a96b1f77a76bc51",
+          "recorded_stop_decisions": false,
+          "answer_published": false
+        },
+        {
+          "worker_transcript_sha256": "58fb9198f3becfccd72b19facf7c2e81260862f6e59ac3762006324920f73e0e",
+          "turn_completed": true,
+          "seed_sha256": "1e6dc2bf85388f55a33f7c4489c6d86b914f043fe6485a4b4a96b1f77a76bc51",
+          "recorded_stop_decisions": false,
+          "answer_published": false
+        },
+        {
+          "worker_transcript_sha256": "656a70f0659a3dc20118b7e326d2a1e4a8eee1a49c5923343bcec1b398db9191",
+          "turn_completed": true,
+          "seed_sha256": "1e6dc2bf85388f55a33f7c4489c6d86b914f043fe6485a4b4a96b1f77a76bc51",
+          "recorded_stop_decisions": false,
+          "answer_published": false
+        }
+      ]
+    },
+    {
+      "implementation": "e775b6e",
+      "reason": "The f6fc774 factory.py does not forward batch commands. The hook adapter exits before recording a decision. Confirmed by invoking that historical launcher; replayed with scripts/swarm_batch.py.",
+      "runs": [
+        {
+          "worker_transcript_sha256": "0d3b7ae1520d1067ae19bc7078e57f8a93fcd4cc19678c0282c7c29be325b3cd",
+          "turn_completed": true,
+          "seed_sha256": "1e6dc2bf85388f55a33f7c4489c6d86b914f043fe6485a4b4a96b1f77a76bc51",
+          "recorded_stop_decisions": false,
+          "answer_published": false
+        },
+        {
+          "worker_transcript_sha256": "25f20fd4043628de82cbec2b51eaf874afb2546a89607e7c9bc8765e040cc9d0",
+          "turn_completed": true,
+          "seed_sha256": "1e6dc2bf85388f55a33f7c4489c6d86b914f043fe6485a4b4a96b1f77a76bc51",
+          "recorded_stop_decisions": false,
+          "answer_published": false
+        },
+        {
+          "worker_transcript_sha256": "59cc3d86e18e2cb94de3a9cf3be81e6e6b77add1dfe368de14255b088c36d471",
+          "turn_completed": true,
+          "seed_sha256": "1e6dc2bf85388f55a33f7c4489c6d86b914f043fe6485a4b4a96b1f77a76bc51",
+          "recorded_stop_decisions": false,
+          "answer_published": false
+        }
+      ]
+    }
+  ],
+  "preflight_after_repair": "Separate smoke worker in a copy of the sealed historical snapshot: missing reference rejected, same worker continued with the native locator and produced byte-identical CLI output and published file. No smoke scores included."
+}

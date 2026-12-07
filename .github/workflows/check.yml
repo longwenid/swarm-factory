@@ -21,5 +21,7 @@ jobs:
         run: python audit/dispatch/verify.py
       - name: Replay review delivery citations in outgoing handoffs
         run: python audit/handoff/replay_handoffs.py
+      - name: Replay publication gates on the actual final answers
+        run: python audit/submission/verify_publication.py
       - run: python factory.py check
       - run: node tests/office-layout.mjs

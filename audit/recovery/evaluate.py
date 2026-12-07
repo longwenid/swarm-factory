@@ -19,7 +19,7 @@ def records(path):
     return [json.loads(l) for l in path.read_text().splitlines()]
 
 
-def trace(path, expected_model, expected_base, prompt=None, root=None):
+def trace(path, expected_model, expected_base, prompt=None, root=None, *, stop_reasons=()):
     rows=records(path)
     meta=next(r['payload'] for r in rows if r['type']=='session_meta')
     assert meta['base_instructions']['text']==expected_base
@@ -33,11 +33,15 @@ def trace(path, expected_model, expected_base, prompt=None, root=None):
         assert root.strip() in dev
     users=[c['text'] for i in items if i.get('role')=='user' for c in i.get('content',[]) if c.get('type')=='input_text']
     payloads=[s for s in users if not s.startswith('<environment_context>')]
-    assert len(payloads)==1 and (prompt is None or payloads[0]==prompt)
+    assert len(payloads) == 1 + len(stop_reasons) and (prompt is None or payloads[0] == prompt)
+    for message, reason in zip(payloads[1:], stop_reasons):
+        match = re.fullmatch(r'<hook_prompt hook_run_id="stop:[0-9]+:[^"<>\n]+/\.codex/hooks\.json">(.*)</hook_prompt>',
+                             message, flags=re.DOTALL)
+        assert match and match[1] == reason, 'unexpected continuation prompt'
     return sha(meta['id'].encode()),sha(path.read_bytes()),payloads[0]
 
 
-def audit(out):
+def audit(out, *, stop_decisions=()):
     repo=out/'repository'
     assignment=load(out/'assignment.json')
     arm=assignment['arm']
@@ -51,7 +55,8 @@ def audit(out):
         assert len([f for f in docs if f.startswith('references/')])==19
     common=sha(b''.join(f.encode()+b'\0'+hashlib.sha256((repo/f).read_bytes()).digest() for f in sorted(set(files)-docs)))
     root=(repo/assignment['injected']).read_text() if assignment['injected'] else ''
-    ident,transcript,_=trace(out/'transcript.jsonl',SPEC['worker'],BASE,SPEC['task'],root)
+    reasons = [row['decision']['reason'] for row in stop_decisions if row['decision'].get('decision') == 'block']
+    ident,transcript,_=trace(out/'transcript.jsonl',SPEC['worker'],BASE,SPEC['task'],root,stop_reasons=reasons)
     events=records(out/'events.jsonl')
     assert events[-1]['type']=='turn.completed'
     items=[r['item'] for r in events if r['type']=='item.completed']

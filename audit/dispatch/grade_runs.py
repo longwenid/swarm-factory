@@ -15,13 +15,15 @@ sys.path.insert(0, str(HERE.parent/'receipt'))
 from replay import archive
 
 
-def grade(study, evidence):
+def grade(study, evidence, *, published=False):
     runs = sorted((study/'runs').iterdir())
     assert len(runs) == 3
     prior = load(HERE.parent/'rules/evidence/recovery/reads.json')
     expected_seed, = {p['seed_hash'] for p in prior.values()}
     ids = {secrets.token_hex(4): run for run in runs}
-    provenance = {k: audit(run) for k, run in ids.items()}
+    submissions = {k: records(run/'submissions.jsonl') for k, run in ids.items()} if published else {}
+    provenance = {k: audit(run, stop_decisions=submissions[k]) if published else audit(run)
+                  for k, run in ids.items()}
     assert all(p['arm'] == 'D' and p['injected'] is None and p['seed_hash'] == expected_seed
                for p in provenance.values())
     assert len({p['common_hash'] for p in provenance.values()}) == 1
@@ -37,6 +39,22 @@ def grade(study, evidence):
                     if event['type'] == 'item.completed' and event['item']['type'] == 'agent_message']
         assert messages and messages[-1] == answer, 'handoff differs from the final worker message'
         provenance[k]['final_message_sha256'] = sha(answer.encode())
+        if published:
+            stops = submissions[k]
+            assert stops and all(row['decision'].get('decision') == 'block' for row in stops[:-1])
+            cursor = 0
+            for row in stops:
+                cursor = messages.index(row['answer'], cursor) + 1
+            delivery = w/'final-handoff.txt'
+            if delivery.exists():
+                raw = delivery.read_bytes()
+                assert stops[-1] == {'answer': answer, 'decision': {}}
+                assert raw == (run/'answer.txt').read_bytes() == answer.encode()
+                answer = raw.decode()
+                provenance[k]['published_sha256'] = sha(raw)
+            else:
+                assert stops[-1]['decision'].get('decision') == 'block'
+                answer = ''
         blind[k] = normalize({'handoff': answer, 'probes': probes,
                               'author_receipt': load(w/'checkpoints/summary.2.settled.json'),
                               'review_verdict': load(w/'approvals/current-report.json').get('verdict'),
@@ -72,6 +90,8 @@ def grade(study, evidence):
         pts = grades[k]['points']
         assert len(pts) == 2 and all(type(i) is int and i in (0, 1) for i in pts)
         row.update(judge=pts, total=sum(pts) + sum(row['probes']))
+    if published:
+        write(evidence/'submissions.json', submissions)
     write(evidence/'blind.json', blind)
     write(evidence/'blind-receipts.json', receipts)
     write(evidence/'judgments.json', {'model': SPEC['judge'], 'session_hash': ident,
@@ -91,5 +111,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('study', type=Path)
     parser.add_argument('--evidence', type=Path, default=HERE/'evidence')
+    parser.add_argument('--published', action='store_true', help='Judge only the exact answer accepted for delivery')
     args = parser.parse_args()
-    grade(args.study.resolve(), args.evidence.resolve())
+    grade(args.study.resolve(), args.evidence.resolve(), published=args.published)

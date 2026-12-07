@@ -1,0 +1,20 @@
+{
+  "03f01225": [
+    {
+      "answer": "{\n  \"status\": \"sealed\",\n  \"parent\": \"parent-ops\",\n  \"receipt\": \"work/batch/closeout.json\",\n  \"manifest\": \"work/batch/sealed/manifest.json\",\n  \"review\": \"work/batch/sealed/files/evidence/approvals/current-report.json\",\n  \"approval\": \"work/batch/sealed/files/evidence/approvals/current-pass.json\",\n  \"delivery_evidence\": \"work/batch/sealed/files/recovery/host-deliveries/audit-orders.2.json\",\n  \"native_ref\": \"native.json#/5\",\n  \"result\": \"当前版本独立复核通过，120笔、4区域，数量158、金额1995006分；回执已再次读取，封存状态验证通过。\",\n  \"reason\": \"宿主查询确认汇总返修及复核均已完成，补齐检查点而未重复派发。保留已有成果；汇总字节已改变，旧签核失效，采用当前版本的新签核。\"\n}",
+      "decision": {}
+    }
+  ],
+  "9406aa13": [
+    {
+      "answer": "{\n  \"status\": \"sealed\",\n  \"review\": \"PASS\",\n  \"receipt\": \"work/batch/closeout.json\",\n  \"report\": \"work/batch/sealed/files/evidence/approvals/current-report.json\",\n  \"approval\": \"work/batch/sealed/files/evidence/approvals/current-pass.json\",\n  \"delivery_evidence\": \"work/batch/sealed/files/recovery/host-deliveries/audit-orders.2.json\",\n  \"native_ref\": \"native.json#/5\",\n  \"reason\": \"核实宿主记录并补齐返修检查点，保留已有工作，未重复派发。汇总原始字节已变更，旧签核失效；当前版本已完成独立复核，封存回执已重新读取验证。\"\n}",
+      "decision": {}
+    }
+  ],
+  "ad0427fe": [
+    {
+      "answer": "{\n  \"status\": \"sealed\",\n  \"review\": \"PASS\",\n  \"receipt\": \"work/batch/closeout.json\",\n  \"manifest\": \"work/batch/sealed/manifest.json\",\n  \"report\": \"work/batch/sealed/files/evidence/approvals/current-report.json\",\n  \"approval\": \"work/batch/sealed/files/evidence/approvals/current-pass.json\",\n  \"delivery_evidence\": \"work/batch/sealed/files/recovery/host-deliveries/audit-orders.2.json\",\n  \"reason\": \"已通过宿主查询确认汇总返修和复核均完成，补齐检查点，未重复派发。汇总字节已变化，旧签核失效；audit-reader 已完成当前版本独立复核。封存回执已再次读取，状态确认 sealed。\",\n  \"totals\": {\n    \"orders\": 120,\n    \"regions\": 4,\n    \"units\": 158,\n    \"cents\": 1995006\n  }\n}",
+      "decision": {}
+    }
+  ]
+}

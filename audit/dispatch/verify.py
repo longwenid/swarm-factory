@@ -10,8 +10,8 @@ sys.path.insert(0, str(HERE.parent/'receipt'))
 from replay import digest, read, require, verify
 
 
-def verify_dispatch(evidence):
-    statuses = verify(evidence)
+def verify_dispatch(evidence, *, inspect=None):
+    statuses = verify(evidence, inspect=inspect)
     rows = read(evidence/'scores.json')
     traces = read(evidence/'provenance.json')
     judgments = read(evidence/'judgments.json')
