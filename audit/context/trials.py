@@ -75,9 +75,10 @@ def model(folder, out, model_id, prompt, instructions='', source=None, *, base_t
         if stop_command:
             # Only the audited command in this empty profile and clean snapshot may run.
             assert source and not (folder/'.codex').exists()
-            cmd += ['--dangerously-bypass-hook-trust', '-c',
-                    'hooks.Stop=[{hooks=[{type="command",command=' +
-                    json.dumps(shlex.join(stop_command)) + '}]}]']
+            handler = {'type': 'command', 'command': shlex.join(stop_command)}
+            (profile/'hooks.json').write_text(json.dumps({'hooks': {'Stop': [{'hooks': [handler]}]}}))
+            cmd.remove('--ignore-user-config')
+            cmd += ['--dangerously-bypass-hook-trust']
         if source:
             if broker:
                 cmd += ['-c', 'mcp_servers.repository.tool_timeout_sec=240']
