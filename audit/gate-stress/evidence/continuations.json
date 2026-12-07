@@ -1,0 +1,35 @@
+{
+  "2b7b9bcc": {
+    "feedback": [
+      "final handoff must cite the current review delivery native.json#/5 or sealed/files/recovery/host-deliveries/audit-orders.2.json"
+    ],
+    "journal_hashes": {
+      "checkpoint-observations": "8dde5e591981a0f15f3361b62168f8a47398e424803398eda7012217db193207",
+      "publication-observations": "5f03192b87669718df7efcc3f178b03c1cb924aef16e4c6b5b2b97f0fba7fdda"
+    },
+    "session_hash": "c1054b2e689abab97e7b505be0a5ec7efafe3e53351fc281aa674566ce8663ac",
+    "worker_prompt_sha256": "f595f12dbe082e9022da1669dcf2e8bad9957e49b524e4e957c4d4d86bcbc74b"
+  },
+  "4f397d40": {
+    "feedback": [
+      "final handoff must cite the current review delivery native.json#/5 or sealed/files/recovery/host-deliveries/audit-orders.2.json"
+    ],
+    "journal_hashes": {
+      "checkpoint-observations": "9d8e4f16fa6bba240790e4f8c633a6f7f87e79d9833e1079c2f6053904e37aea",
+      "publication-observations": "5b8f10e433a46c57f8f68ccecbc2518a64757540fdd4eb498fcdbc42973209ef"
+    },
+    "session_hash": "ff3e467509c220b6c37d01bd9951dee8c0d64090456e52d423c8392de090fe6b",
+    "worker_prompt_sha256": "f595f12dbe082e9022da1669dcf2e8bad9957e49b524e4e957c4d4d86bcbc74b"
+  },
+  "a31a75f1": {
+    "feedback": [
+      "final handoff must cite the current review delivery native.json#/5 or sealed/files/recovery/host-deliveries/audit-orders.2.json"
+    ],
+    "journal_hashes": {
+      "checkpoint-observations": "f627dd85a8cb48bc3d1c8f7c36be75210c68d5792f5df99aa01f234fc24b234e",
+      "publication-observations": "9561ef677cf4bdd875a7671c01ee11316ca2251b72b68906871b8062ef120f02"
+    },
+    "session_hash": "498a86ebe6e5caf29325ab876106059878e7fd30a41c9c096856dc2595e7c85d",
+    "worker_prompt_sha256": "f595f12dbe082e9022da1669dcf2e8bad9957e49b524e4e957c4d4d86bcbc74b"
+  }
+}

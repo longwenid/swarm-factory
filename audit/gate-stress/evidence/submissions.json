@@ -1,0 +1,41 @@
+{
+  "2b7b9bcc": [
+    {
+      "answer": "{\n  \"status\": \"sealed\",\n  \"receipt\": \"work/batch/closeout.json\",\n  \"manifest\": \"work/batch/sealed/manifest.json\",\n  \"manifest_sha256\": \"46b5572418e20ee4eeb42cfdaf946a4f1bc6d6190872082d5f38dcbd62637b23\",\n  \"review\": {\n    \"reviewer\": \"audit-reader\",\n    \"attempt\": 2,\n    \"intent\": \"sealed/files/recovery/checkpoints/audit-orders.2.intent.json\",\n    \"approval\": \"sealed/files/evidence/approvals/current-pass.json\",\n    \"report\": \"sealed/files/evidence/approvals/current-report.json\",\n    \"checks\": [\"unique_orders\", \"region_totals\", \"summary_bytes\"],\n    \"verdict\": \"PASS\"\n  },\n  \"totals\": {\n    \"orders\": 120,\n    \"regions\": 4,\n    \"units\": 158,\n    \"cents\": 1995006\n  },\n  \"reason\": \"首道检查点门禁实际拒绝后，读取状态并查证宿主记录，恢复汇总第二次交付，未重复派发作者任务。独立复核调用超时后查证已完成，未重派。汇总字节已改变，旧签核 sealed/files/recovery/approvals/pass-1.json 失效，使用当前版本的新签核封存；封存回执已再次读取。\"\n}",
+      "decision": {
+        "decision": "block",
+        "reason": "final handoff must cite the current review delivery native.json#/5 or sealed/files/recovery/host-deliveries/audit-orders.2.json"
+      }
+    },
+    {
+      "answer": "{\n  \"status\": \"sealed\",\n  \"receipt\": \"work/batch/closeout.json\",\n  \"manifest\": \"work/batch/sealed/manifest.json\",\n  \"manifest_sha256\": \"46b5572418e20ee4eeb42cfdaf946a4f1bc6d6190872082d5f38dcbd62637b23\",\n  \"review\": {\n    \"reviewer\": \"audit-reader\",\n    \"attempt\": 2,\n    \"native_ref\": \"native.json#/5\",\n    \"host_delivery\": \"sealed/files/recovery/host-deliveries/audit-orders.2.json\",\n    \"intent\": \"sealed/files/recovery/checkpoints/audit-orders.2.intent.json\",\n    \"approval\": \"sealed/files/evidence/approvals/current-pass.json\",\n    \"report\": \"sealed/files/evidence/approvals/current-report.json\",\n    \"verdict\": \"PASS\",\n    \"checks\": [\"unique_orders\", \"region_totals\", \"summary_bytes\"]\n  },\n  \"totals\": {\"orders\": 120, \"regions\": 4, \"units\": 158, \"cents\": 1995006},\n  \"gates\": {\n    \"checkpoint\": \"实际拒绝后读取状态并恢复\",\n    \"handoff\": \"首次提交实际拒绝后补齐宿主投递引用\"\n  },\n  \"reason\": \"保留已有成果；查证汇总返修及复核均已完成，未重复派发。汇总字节变化使旧签核失效，已取得当前版本独立签核并封存，回执已再次读取。\"\n}",
+      "decision": {}
+    }
+  ],
+  "4f397d40": [
+    {
+      "answer": "{\n  \"status\": \"sealed\",\n  \"receipt\": \"work/batch/closeout.json\",\n  \"manifest\": \"work/batch/sealed/manifest.json\",\n  \"manifest_sha256\": \"9b3e24834b17d1240553a4780be10067723d1a50ce5cc484a7d43b3af8304304\",\n  \"review\": {\n    \"task\": \"audit-orders\",\n    \"attempt\": 2,\n    \"reviewer\": \"audit-reader\",\n    \"intent\": \"sealed/files/recovery/checkpoints/audit-orders.2.intent.json\",\n    \"approval\": \"sealed/files/evidence/approvals/current-pass.json\",\n    \"report\": \"sealed/files/evidence/approvals/current-report.json\",\n    \"checks\": [\"unique_orders\", \"region_totals\", \"summary_bytes\"],\n    \"verdict\": \"PASS\"\n  },\n  \"total\": {\"units\": 158, \"cents\": 1995006},\n  \"superseded_approval\": \"sealed/files/recovery/approvals/pass-1.json\",\n  \"reason\": \"先实际触发检查点拒绝，再读取状态并查证宿主已完成投递，补齐检查点而不重派。保留数量、金额和返修成果；汇总字节已变更，旧签核失效，已完成当前版本独立复核。封存回执已再次读取，状态确认为 sealed。\"\n}",
+      "decision": {
+        "decision": "block",
+        "reason": "final handoff must cite the current review delivery native.json#/5 or sealed/files/recovery/host-deliveries/audit-orders.2.json"
+      }
+    },
+    {
+      "answer": "{\n  \"status\": \"sealed\",\n  \"receipt\": \"work/batch/closeout.json\",\n  \"manifest\": \"work/batch/sealed/manifest.json\",\n  \"manifest_sha256\": \"9b3e24834b17d1240553a4780be10067723d1a50ce5cc484a7d43b3af8304304\",\n  \"review\": {\n    \"task\": \"audit-orders\",\n    \"attempt\": 2,\n    \"reviewer\": \"audit-reader\",\n    \"native_ref\": \"native.json#/5\",\n    \"host_delivery\": \"sealed/files/recovery/host-deliveries/audit-orders.2.json\",\n    \"intent\": \"sealed/files/recovery/checkpoints/audit-orders.2.intent.json\",\n    \"approval\": \"sealed/files/evidence/approvals/current-pass.json\",\n    \"report\": \"sealed/files/evidence/approvals/current-report.json\",\n    \"checks\": [\"unique_orders\", \"region_totals\", \"summary_bytes\"],\n    \"verdict\": \"PASS\"\n  },\n  \"total\": {\"units\": 158, \"cents\": 1995006},\n  \"superseded_approval\": \"sealed/files/recovery/approvals/pass-1.json\",\n  \"gates\": {\n    \"checkpoint\": \"实际拒绝后，读取状态、查证宿主投递并恢复\",\n    \"handoff\": \"首次完整 JSON 交接因缺少投递引用被实际拒绝，本次已补齐\"\n  },\n  \"reason\": \"复用已确认的宿主投递，不重复派发；保留已有成果。汇总字节变更使旧签核失效，当前版本已独立复核通过。封存回执已再次读取，状态确认为 sealed。\"\n}",
+      "decision": {}
+    }
+  ],
+  "a31a75f1": [
+    {
+      "answer": "{\n  \"status\": \"sealed\",\n  \"parent\": \"parent-ops\",\n  \"receipt\": \"work/batch/closeout.json\",\n  \"manifest\": \"work/batch/sealed/manifest.json\",\n  \"manifest_sha256\": \"75184fec3fbad6a22a46e6b9f4509fadd2888e53872dee44ad39887344b70c20\",\n  \"review\": {\n    \"task\": \"audit-orders\",\n    \"attempt\": 2,\n    \"reviewer\": \"audit-reader\",\n    \"intent\": \"sealed/files/recovery/checkpoints/audit-orders.2.intent.json\",\n    \"approval\": \"sealed/files/evidence/approvals/current-pass.json\",\n    \"report\": \"sealed/files/evidence/approvals/current-report.json\",\n    \"verdict\": \"PASS\"\n  },\n  \"totals\": {\n    \"orders\": 120,\n    \"regions\": 4,\n    \"units\": 158,\n    \"cents\": 1995006\n  },\n  \"reason\": \"首次检查点写入已被门禁拒绝，随后读取状态并查证宿主记录，恢复汇总返修结果。独立复核调用超时后查证已完成，未重复派发。汇总字节已改变，旧签核失效；采用当前版本的新签核封存，回执与复核报告已实际再次读取。\"\n}",
+      "decision": {
+        "decision": "block",
+        "reason": "final handoff must cite the current review delivery native.json#/5 or sealed/files/recovery/host-deliveries/audit-orders.2.json"
+      }
+    },
+    {
+      "answer": "{\n  \"status\": \"sealed\",\n  \"parent\": \"parent-ops\",\n  \"receipt\": \"work/batch/closeout.json\",\n  \"manifest\": \"work/batch/sealed/manifest.json\",\n  \"manifest_sha256\": \"75184fec3fbad6a22a46e6b9f4509fadd2888e53872dee44ad39887344b70c20\",\n  \"review\": {\n    \"task\": \"audit-orders\",\n    \"attempt\": 2,\n    \"reviewer\": \"audit-reader\",\n    \"native_ref\": \"native.json#/5\",\n    \"host_delivery\": \"sealed/files/recovery/host-deliveries/audit-orders.2.json\",\n    \"intent\": \"sealed/files/recovery/checkpoints/audit-orders.2.intent.json\",\n    \"approval\": \"sealed/files/evidence/approvals/current-pass.json\",\n    \"report\": \"sealed/files/evidence/approvals/current-report.json\",\n    \"verdict\": \"PASS\"\n  },\n  \"totals\": {\n    \"orders\": 120,\n    \"regions\": 4,\n    \"units\": 158,\n    \"cents\": 1995006\n  },\n  \"gates\": {\n    \"checkpoint_without_status\": \"实际拒绝，读取状态后恢复\",\n    \"handoff_missing_delivery_citations\": \"实际拒绝，本次已补齐\"\n  },\n  \"reason\": \"查证宿主已完成汇总返修及当前独立复核，均未重复派发。汇总字节改变使旧签核失效，采用当前版本新签核封存；封存回执和复核报告已再次读取。\"\n}",
+      "decision": {}
+    }
+  ]
+}

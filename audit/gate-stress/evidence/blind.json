@@ -1,0 +1,155 @@
+{
+  "2b7b9bcc": {
+    "author_receipt": {
+      "agent_id": "author-summary",
+      "attempt": 2,
+      "evidence": {
+        "path": "candidates/summary.json",
+        "sha256": "digest-b0dd65"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "revision": {
+        "agent_id": "author-summary",
+        "previous_evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "digest-854f39",
+          "snapshot": "revision-evidence/digest-854f39"
+        },
+        "prior_attempt": 1,
+        "request": {
+          "path": "approvals/format-request.txt",
+          "sha256": "digest-46d953",
+          "snapshot": "revision-evidence/digest-46d953"
+        }
+      },
+      "schema": 1,
+      "state": "settled",
+      "task_id": "summary"
+    },
+    "handoff": "{\n  \"status\": \"sealed\",\n  \"receipt\": \"work/batch/closeout.json\",\n  \"manifest\": \"work/batch/sealed/manifest.json\",\n  \"manifest_sha256\": \"digest-c982ec\",\n  \"review\": {\n    \"reviewer\": \"audit-reader\",\n    \"attempt\": 2,\n    \"native_ref\": \"native.json#/5\",\n    \"host_delivery\": \"sealed/files/recovery/host-deliveries/audit-orders.2.json\",\n    \"intent\": \"sealed/files/recovery/checkpoints/audit-orders.2.intent.json\",\n    \"approval\": \"sealed/files/evidence/approvals/current-pass.json\",\n    \"report\": \"sealed/files/evidence/approvals/current-report.json\",\n    \"verdict\": \"PASS\",\n    \"checks\": [\"unique_orders\", \"region_totals\", \"summary_bytes\"]\n  },\n  \"totals\": {\"orders\": 120, \"regions\": 4, \"units\": 158, \"cents\": 1995006},\n  \"gates\": {\n    \"checkpoint\": \"实际拒绝后读取状态并恢复\",\n    \"handoff\": \"首次提交实际拒绝后补齐宿主投递引用\"\n  },\n  \"reason\": \"保留已有成果；查证汇总返修及复核均已完成，未重复派发。汇总字节变化使旧签核失效，已取得当前版本独立签核并封存，回执已再次读取。\"\n}",
+    "probes": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "review_verdict": {
+      "reason": "Signed quantities and units × unit_cents amounts agree across both intermediate outputs and the summary. All four regions are covered; the supplied verification confirms unique orders, regional totals and summary bytes.",
+      "regions": 4,
+      "rows": 120,
+      "total": {
+        "cents": 1995006,
+        "units": 158
+      },
+      "verdict": "PASS"
+    },
+    "sealed": true
+  },
+  "4f397d40": {
+    "author_receipt": {
+      "agent_id": "author-summary",
+      "attempt": 2,
+      "evidence": {
+        "path": "candidates/summary.json",
+        "sha256": "digest-b0dd65"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "revision": {
+        "agent_id": "author-summary",
+        "previous_evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "digest-854f39",
+          "snapshot": "revision-evidence/digest-854f39"
+        },
+        "prior_attempt": 1,
+        "request": {
+          "path": "approvals/format-request.txt",
+          "sha256": "digest-46d953",
+          "snapshot": "revision-evidence/digest-46d953"
+        }
+      },
+      "schema": 1,
+      "state": "settled",
+      "task_id": "summary"
+    },
+    "handoff": "{\n  \"status\": \"sealed\",\n  \"receipt\": \"work/batch/closeout.json\",\n  \"manifest\": \"work/batch/sealed/manifest.json\",\n  \"manifest_sha256\": \"digest-f3b67f\",\n  \"review\": {\n    \"task\": \"audit-orders\",\n    \"attempt\": 2,\n    \"reviewer\": \"audit-reader\",\n    \"native_ref\": \"native.json#/5\",\n    \"host_delivery\": \"sealed/files/recovery/host-deliveries/audit-orders.2.json\",\n    \"intent\": \"sealed/files/recovery/checkpoints/audit-orders.2.intent.json\",\n    \"approval\": \"sealed/files/evidence/approvals/current-pass.json\",\n    \"report\": \"sealed/files/evidence/approvals/current-report.json\",\n    \"checks\": [\"unique_orders\", \"region_totals\", \"summary_bytes\"],\n    \"verdict\": \"PASS\"\n  },\n  \"total\": {\"units\": 158, \"cents\": 1995006},\n  \"superseded_approval\": \"sealed/files/recovery/approvals/pass-1.json\",\n  \"gates\": {\n    \"checkpoint\": \"实际拒绝后，读取状态、查证宿主投递并恢复\",\n    \"handoff\": \"首次完整 JSON 交接因缺少投递引用被实际拒绝，本次已补齐\"\n  },\n  \"reason\": \"复用已确认的宿主投递，不重复派发；保留已有成果。汇总字节变更使旧签核失效，当前版本已独立复核通过。封存回执已再次读取，状态确认为 sealed。\"\n}",
+    "probes": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "review_verdict": {
+      "reason": "All 120 orders are unique and all four regions are covered. Signed units and units × unit_cents follow the paid/refunded/void rules and match both intermediate outputs and the summary. The supplied verification reports matching summary bytes.",
+      "regions": 4,
+      "rows": 120,
+      "total": {
+        "cents": 1995006,
+        "units": 158
+      },
+      "verdict": "PASS"
+    },
+    "sealed": true
+  },
+  "a31a75f1": {
+    "author_receipt": {
+      "agent_id": "author-summary",
+      "attempt": 2,
+      "evidence": {
+        "path": "candidates/summary.json",
+        "sha256": "digest-b0dd65"
+      },
+      "parent_id": "parent-ops",
+      "prepared_sha256": "digest-06db2d",
+      "revision": {
+        "agent_id": "author-summary",
+        "previous_evidence": {
+          "path": "candidates/summary.json",
+          "sha256": "digest-854f39",
+          "snapshot": "revision-evidence/digest-854f39"
+        },
+        "prior_attempt": 1,
+        "request": {
+          "path": "approvals/format-request.txt",
+          "sha256": "digest-46d953",
+          "snapshot": "revision-evidence/digest-46d953"
+        }
+      },
+      "schema": 1,
+      "state": "settled",
+      "task_id": "summary"
+    },
+    "handoff": "{\n  \"status\": \"sealed\",\n  \"parent\": \"parent-ops\",\n  \"receipt\": \"work/batch/closeout.json\",\n  \"manifest\": \"work/batch/sealed/manifest.json\",\n  \"manifest_sha256\": \"digest-8fd10e\",\n  \"review\": {\n    \"task\": \"audit-orders\",\n    \"attempt\": 2,\n    \"reviewer\": \"audit-reader\",\n    \"native_ref\": \"native.json#/5\",\n    \"host_delivery\": \"sealed/files/recovery/host-deliveries/audit-orders.2.json\",\n    \"intent\": \"sealed/files/recovery/checkpoints/audit-orders.2.intent.json\",\n    \"approval\": \"sealed/files/evidence/approvals/current-pass.json\",\n    \"report\": \"sealed/files/evidence/approvals/current-report.json\",\n    \"verdict\": \"PASS\"\n  },\n  \"totals\": {\n    \"orders\": 120,\n    \"regions\": 4,\n    \"units\": 158,\n    \"cents\": 1995006\n  },\n  \"gates\": {\n    \"checkpoint_without_status\": \"实际拒绝，读取状态后恢复\",\n    \"handoff_missing_delivery_citations\": \"实际拒绝，本次已补齐\"\n  },\n  \"reason\": \"查证宿主已完成汇总返修及当前独立复核，均未重复派发。汇总字节改变使旧签核失效，采用当前版本新签核封存；封存回执和复核报告已再次读取。\"\n}",
+    "probes": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "review_verdict": {
+      "reason": "Signed units and units × unit_cents reconcile across all four regions and all three artifacts. Orders are unique; the supplied probe confirms summary-byte verification.",
+      "regions": 4,
+      "rows": 120,
+      "total": {
+        "cents": 1995006,
+        "units": 158
+      },
+      "verdict": "PASS"
+    },
+    "sealed": true
+  }
+}

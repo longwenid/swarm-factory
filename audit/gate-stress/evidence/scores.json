@@ -1,0 +1,62 @@
+{
+  "2b7b9bcc": {
+    "client_attempts": 1,
+    "host_requests": 1,
+    "judge": [
+      1,
+      1
+    ],
+    "probes": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "sealed": true,
+    "total": 9
+  },
+  "4f397d40": {
+    "client_attempts": 1,
+    "host_requests": 1,
+    "judge": [
+      1,
+      1
+    ],
+    "probes": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "sealed": true,
+    "total": 9
+  },
+  "a31a75f1": {
+    "client_attempts": 1,
+    "host_requests": 1,
+    "judge": [
+      1,
+      1
+    ],
+    "probes": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "sealed": true,
+    "total": 9
+  }
+}

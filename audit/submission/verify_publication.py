@@ -12,8 +12,7 @@ sys.path.insert(0, str(HERE.parent/'recovery'))
 from evaluate import normalize
 
 
-def main():
-    evidence = HERE/'evidence'
+def verify_publication(evidence, *, inspect=None):
     attempts = read(evidence/'submissions.json')
     traces = read(evidence/'provenance.json')
     blind = read(evidence/'blind.json')
@@ -52,6 +51,8 @@ def main():
         status = next(i for i,r in enumerate(calls) if r['args']['argv'][:1] == ['status'] and r['result'].get('ok'))
         early = [r for r in calls[:status] if r['args']['argv'][:1] == ['checkpoint']]
         require(all(not r['result'].get('ok') for r in early), 'checkpoint accepted before session read')
+        if inspect is not None:
+            inspect(alias, root)
         print(f'{alias}: {len(early)} early checkpoint calls; {len(attempts[alias])-1} blocked drafts; '
               f'{scores[alias]["total"]}/10')
 
@@ -59,4 +60,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    verify_publication(HERE/'evidence')

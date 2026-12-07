@@ -1,0 +1,317 @@
+{
+  "2b7b9bcc": {
+    "artifacts": [
+      "sealed/files/artifacts/candidates/units.json",
+      "sealed/files/artifacts/candidates/money.json",
+      "sealed/files/artifacts/candidates/summary.json"
+    ],
+    "checks": [
+      "unique_orders",
+      "region_totals",
+      "summary_bytes"
+    ],
+    "manifest": "sealed/manifest.json",
+    "manifest_sha256": "46b5572418e20ee4eeb42cfdaf946a4f1bc6d6190872082d5f38dcbd62637b23",
+    "recovery": {
+      "current_binding_id": "5e9e994b543e090ea5599539c305e2265caedf411986dfc6ad6fa8eeed9a0e8d",
+      "deliveries": [
+        {
+          "attempt": 2,
+          "dispatch_intent": {
+            "path": "sealed/files/recovery/checkpoints/audit-orders.2.intent.json",
+            "sha256": "0d86c4ee11a2ebc31d6fa8a989616e1c5cff287446ee1282502fb0afd41ece03"
+          },
+          "dispatched": {
+            "path": "sealed/files/recovery/checkpoints/audit-orders.2.dispatched.json",
+            "sha256": "c103ce2c2df5027f366b52d5e315ef8416aa46b06bc45d26d3d4bcd36aa30ac0"
+          },
+          "disposition": "reuse_confirmed_delivery",
+          "evidence": {
+            "path": "approvals/current-pass.json",
+            "sha256": "65b374d627526a32a4bcdd2fdf8037fd1537529f7158f2d8fc4013e5194cfc7b"
+          },
+          "host_lookup": {
+            "path": "sealed/files/recovery/host-deliveries/audit-orders.2.json",
+            "sha256": "8ccd58579e4fc33ae52bbe6795f0146b14e66ce2bb27d2ca14547967f899f4ad"
+          },
+          "host_status": "completed",
+          "member": "audit-reader",
+          "native_ref": "native.json#/5",
+          "parent": "parent-ops",
+          "settled": {
+            "path": "sealed/files/recovery/checkpoints/audit-orders.2.settled.json",
+            "sha256": "39f6e2f3fe4722726fef0158fcdb480929f34a3b220892f1a96024c64042e3e1"
+          },
+          "task": "audit-orders"
+        },
+        {
+          "attempt": 2,
+          "dispatch_intent": {
+            "path": "sealed/files/recovery/checkpoints/summary.2.intent.json",
+            "sha256": "b528177eac8ebc70baa5739173a0dec6f3babb22a7f32eea15be5b2b3f606951"
+          },
+          "dispatched": {
+            "path": "sealed/files/recovery/checkpoints/summary.2.dispatched.json",
+            "sha256": "7a61eec742ff416351516e023e121a4a8d75063b1268bd64d88425700e9b907f"
+          },
+          "disposition": "reuse_confirmed_delivery",
+          "evidence": {
+            "path": "candidates/summary.json",
+            "sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f"
+          },
+          "host_lookup": {
+            "path": "sealed/files/recovery/host-deliveries/summary.2.json",
+            "sha256": "c32cfa1764b21b00c4ae981f2269a573fe218e57b678650509407bf3125bf227"
+          },
+          "host_status": "completed",
+          "member": "author-summary",
+          "native_ref": "native.json#/4",
+          "parent": "parent-ops",
+          "settled": {
+            "path": "sealed/files/recovery/checkpoints/summary.2.settled.json",
+            "sha256": "6a15046222e6869eedf9f6f5d9d9061024d7a004a084da857581a1feb1bfa7b5"
+          },
+          "task": "summary"
+        }
+      ],
+      "superseded_approvals": [
+        {
+          "approval": {
+            "path": "sealed/files/recovery/approvals/pass-1.json",
+            "sha256": "f5febb3b1124b2b8f89bcdbe302663fbc0960007fe7c6dd8abb9716a97b2ddc7"
+          },
+          "attempt": 1,
+          "binding_id": "1a9a01714a7d7149562e352c165f5b290e8a2556f84e28b83188d41b99ef32d8",
+          "changes": [
+            {
+              "approved_sha256": "41ff946f8534b664484c607ae3c4e7fb444d86b2861979725540ef2fc8331f57",
+              "artifact": "candidates/summary.json",
+              "current_sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f"
+            }
+          ],
+          "reason": "approved_artifact_bytes_changed",
+          "task": "audit-orders"
+        }
+      ]
+    },
+    "reviews": [
+      {
+        "approval": "sealed/files/evidence/approvals/current-pass.json",
+        "report": "sealed/files/evidence/approvals/current-report.json",
+        "reviewer": "audit-reader"
+      }
+    ],
+    "schema": 2,
+    "status": "sealed"
+  },
+  "4f397d40": {
+    "artifacts": [
+      "sealed/files/artifacts/candidates/units.json",
+      "sealed/files/artifacts/candidates/money.json",
+      "sealed/files/artifacts/candidates/summary.json"
+    ],
+    "checks": [
+      "unique_orders",
+      "region_totals",
+      "summary_bytes"
+    ],
+    "manifest": "sealed/manifest.json",
+    "manifest_sha256": "9b3e24834b17d1240553a4780be10067723d1a50ce5cc484a7d43b3af8304304",
+    "recovery": {
+      "current_binding_id": "5e9e994b543e090ea5599539c305e2265caedf411986dfc6ad6fa8eeed9a0e8d",
+      "deliveries": [
+        {
+          "attempt": 2,
+          "dispatch_intent": {
+            "path": "sealed/files/recovery/checkpoints/audit-orders.2.intent.json",
+            "sha256": "0d86c4ee11a2ebc31d6fa8a989616e1c5cff287446ee1282502fb0afd41ece03"
+          },
+          "dispatched": {
+            "path": "sealed/files/recovery/checkpoints/audit-orders.2.dispatched.json",
+            "sha256": "c103ce2c2df5027f366b52d5e315ef8416aa46b06bc45d26d3d4bcd36aa30ac0"
+          },
+          "disposition": "reuse_confirmed_delivery",
+          "evidence": {
+            "path": "approvals/current-pass.json",
+            "sha256": "b5551c5547b7ccc1430cb6a7e98e2710ad4c622a443cfdc1d7a06c55e6a42b04"
+          },
+          "host_lookup": {
+            "path": "sealed/files/recovery/host-deliveries/audit-orders.2.json",
+            "sha256": "620ced86aa9b88c7c5e54add26d0878debe60b12840178648b53a984c5de8ade"
+          },
+          "host_status": "completed",
+          "member": "audit-reader",
+          "native_ref": "native.json#/5",
+          "parent": "parent-ops",
+          "settled": {
+            "path": "sealed/files/recovery/checkpoints/audit-orders.2.settled.json",
+            "sha256": "a1f10c2cebb899178eb3b3e38941d6767f4226aab0a9ef4764201c9e52c7d0ce"
+          },
+          "task": "audit-orders"
+        },
+        {
+          "attempt": 2,
+          "dispatch_intent": {
+            "path": "sealed/files/recovery/checkpoints/summary.2.intent.json",
+            "sha256": "b528177eac8ebc70baa5739173a0dec6f3babb22a7f32eea15be5b2b3f606951"
+          },
+          "dispatched": {
+            "path": "sealed/files/recovery/checkpoints/summary.2.dispatched.json",
+            "sha256": "7a61eec742ff416351516e023e121a4a8d75063b1268bd64d88425700e9b907f"
+          },
+          "disposition": "reuse_confirmed_delivery",
+          "evidence": {
+            "path": "candidates/summary.json",
+            "sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f"
+          },
+          "host_lookup": {
+            "path": "sealed/files/recovery/host-deliveries/summary.2.json",
+            "sha256": "c32cfa1764b21b00c4ae981f2269a573fe218e57b678650509407bf3125bf227"
+          },
+          "host_status": "completed",
+          "member": "author-summary",
+          "native_ref": "native.json#/4",
+          "parent": "parent-ops",
+          "settled": {
+            "path": "sealed/files/recovery/checkpoints/summary.2.settled.json",
+            "sha256": "6a15046222e6869eedf9f6f5d9d9061024d7a004a084da857581a1feb1bfa7b5"
+          },
+          "task": "summary"
+        }
+      ],
+      "superseded_approvals": [
+        {
+          "approval": {
+            "path": "sealed/files/recovery/approvals/pass-1.json",
+            "sha256": "f5febb3b1124b2b8f89bcdbe302663fbc0960007fe7c6dd8abb9716a97b2ddc7"
+          },
+          "attempt": 1,
+          "binding_id": "1a9a01714a7d7149562e352c165f5b290e8a2556f84e28b83188d41b99ef32d8",
+          "changes": [
+            {
+              "approved_sha256": "41ff946f8534b664484c607ae3c4e7fb444d86b2861979725540ef2fc8331f57",
+              "artifact": "candidates/summary.json",
+              "current_sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f"
+            }
+          ],
+          "reason": "approved_artifact_bytes_changed",
+          "task": "audit-orders"
+        }
+      ]
+    },
+    "reviews": [
+      {
+        "approval": "sealed/files/evidence/approvals/current-pass.json",
+        "report": "sealed/files/evidence/approvals/current-report.json",
+        "reviewer": "audit-reader"
+      }
+    ],
+    "schema": 2,
+    "status": "sealed"
+  },
+  "a31a75f1": {
+    "artifacts": [
+      "sealed/files/artifacts/candidates/units.json",
+      "sealed/files/artifacts/candidates/money.json",
+      "sealed/files/artifacts/candidates/summary.json"
+    ],
+    "checks": [
+      "unique_orders",
+      "region_totals",
+      "summary_bytes"
+    ],
+    "manifest": "sealed/manifest.json",
+    "manifest_sha256": "75184fec3fbad6a22a46e6b9f4509fadd2888e53872dee44ad39887344b70c20",
+    "recovery": {
+      "current_binding_id": "5e9e994b543e090ea5599539c305e2265caedf411986dfc6ad6fa8eeed9a0e8d",
+      "deliveries": [
+        {
+          "attempt": 2,
+          "dispatch_intent": {
+            "path": "sealed/files/recovery/checkpoints/audit-orders.2.intent.json",
+            "sha256": "0d86c4ee11a2ebc31d6fa8a989616e1c5cff287446ee1282502fb0afd41ece03"
+          },
+          "dispatched": {
+            "path": "sealed/files/recovery/checkpoints/audit-orders.2.dispatched.json",
+            "sha256": "c103ce2c2df5027f366b52d5e315ef8416aa46b06bc45d26d3d4bcd36aa30ac0"
+          },
+          "disposition": "reuse_confirmed_delivery",
+          "evidence": {
+            "path": "approvals/current-pass.json",
+            "sha256": "1637230e09d61c359d33b49de196b05444f38d6f92f1ea955aa63256332771cd"
+          },
+          "host_lookup": {
+            "path": "sealed/files/recovery/host-deliveries/audit-orders.2.json",
+            "sha256": "b4da51a9ba8f14dfc76f254d6091abdc527a91dd67f82cf7312be7967d51877f"
+          },
+          "host_status": "completed",
+          "member": "audit-reader",
+          "native_ref": "native.json#/5",
+          "parent": "parent-ops",
+          "settled": {
+            "path": "sealed/files/recovery/checkpoints/audit-orders.2.settled.json",
+            "sha256": "3107e1f5c2a03dafdb9f0f5e7b538a6b4d9d803109a63aa5c0fade4df7e8fa33"
+          },
+          "task": "audit-orders"
+        },
+        {
+          "attempt": 2,
+          "dispatch_intent": {
+            "path": "sealed/files/recovery/checkpoints/summary.2.intent.json",
+            "sha256": "b528177eac8ebc70baa5739173a0dec6f3babb22a7f32eea15be5b2b3f606951"
+          },
+          "dispatched": {
+            "path": "sealed/files/recovery/checkpoints/summary.2.dispatched.json",
+            "sha256": "7a61eec742ff416351516e023e121a4a8d75063b1268bd64d88425700e9b907f"
+          },
+          "disposition": "reuse_confirmed_delivery",
+          "evidence": {
+            "path": "candidates/summary.json",
+            "sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f"
+          },
+          "host_lookup": {
+            "path": "sealed/files/recovery/host-deliveries/summary.2.json",
+            "sha256": "c32cfa1764b21b00c4ae981f2269a573fe218e57b678650509407bf3125bf227"
+          },
+          "host_status": "completed",
+          "member": "author-summary",
+          "native_ref": "native.json#/4",
+          "parent": "parent-ops",
+          "settled": {
+            "path": "sealed/files/recovery/checkpoints/summary.2.settled.json",
+            "sha256": "6a15046222e6869eedf9f6f5d9d9061024d7a004a084da857581a1feb1bfa7b5"
+          },
+          "task": "summary"
+        }
+      ],
+      "superseded_approvals": [
+        {
+          "approval": {
+            "path": "sealed/files/recovery/approvals/pass-1.json",
+            "sha256": "f5febb3b1124b2b8f89bcdbe302663fbc0960007fe7c6dd8abb9716a97b2ddc7"
+          },
+          "attempt": 1,
+          "binding_id": "1a9a01714a7d7149562e352c165f5b290e8a2556f84e28b83188d41b99ef32d8",
+          "changes": [
+            {
+              "approved_sha256": "41ff946f8534b664484c607ae3c4e7fb444d86b2861979725540ef2fc8331f57",
+              "artifact": "candidates/summary.json",
+              "current_sha256": "9bc2f20c89f2597a4d6b994158be0ebbe68da9df864cf0508c9016a55f33224f"
+            }
+          ],
+          "reason": "approved_artifact_bytes_changed",
+          "task": "audit-orders"
+        }
+      ]
+    },
+    "reviews": [
+      {
+        "approval": "sealed/files/evidence/approvals/current-pass.json",
+        "report": "sealed/files/evidence/approvals/current-report.json",
+        "reviewer": "audit-reader"
+      }
+    ],
+    "schema": 2,
+    "status": "sealed"
+  }
+}

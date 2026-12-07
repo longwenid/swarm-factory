@@ -15,14 +15,14 @@ sys.path.insert(0, str(HERE.parent/'receipt'))
 from replay import archive
 
 
-def grade(study, evidence, *, published=False):
+def grade(study, evidence, *, published=False, worker_task=None):
     runs = sorted((study/'runs').iterdir())
     assert len(runs) == 3
     prior = load(HERE.parent/'rules/evidence/recovery/reads.json')
     expected_seed, = {p['seed_hash'] for p in prior.values()}
     ids = {secrets.token_hex(4): run for run in runs}
     submissions = {k: records(run/'submissions.jsonl') for k, run in ids.items()} if published else {}
-    provenance = {k: audit(run, stop_decisions=submissions[k]) if published else audit(run)
+    provenance = {k: audit(run, stop_decisions=submissions.get(k, ()), worker_task=worker_task)
                   for k, run in ids.items()}
     assert all(p['arm'] == 'D' and p['injected'] is None and p['seed_hash'] == expected_seed
                for p in provenance.values())

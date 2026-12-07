@@ -41,7 +41,7 @@ def trace(path, expected_model, expected_base, prompt=None, root=None, *, stop_r
     return sha(meta['id'].encode()),sha(path.read_bytes()),payloads[0]
 
 
-def audit(out, *, stop_decisions=()):
+def audit(out, *, stop_decisions=(), worker_task=None):
     repo=out/'repository'
     assignment=load(out/'assignment.json')
     arm=assignment['arm']
@@ -56,7 +56,7 @@ def audit(out, *, stop_decisions=()):
     common=sha(b''.join(f.encode()+b'\0'+hashlib.sha256((repo/f).read_bytes()).digest() for f in sorted(set(files)-docs)))
     root=(repo/assignment['injected']).read_text() if assignment['injected'] else ''
     reasons = [row['decision']['reason'] for row in stop_decisions if row['decision'].get('decision') == 'block']
-    ident,transcript,_=trace(out/'transcript.jsonl',SPEC['worker'],BASE,SPEC['task'],root,stop_reasons=reasons)
+    ident,transcript,_=trace(out/'transcript.jsonl',SPEC['worker'],BASE,worker_task or SPEC['task'],root,stop_reasons=reasons)
     events=records(out/'events.jsonl')
     assert events[-1]['type']=='turn.completed'
     items=[r['item'] for r in events if r['type']=='item.completed']
