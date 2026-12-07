@@ -257,6 +257,38 @@ class Batch:
             return None
         return digest(encoded(binding))
 
+    def dispatch_review(self, task, attempt, parent_id, member, binding, send, *, fork=None):
+        """Reserve one host call for an open review intent, then send outside the lock."""
+        if not valid_hash(binding):
+            raise ValueError('binding must be the 64-character lowercase binding_id from review-input')
+        if not isinstance(task, str) or not TASK_ID.fullmatch(task) or type(attempt) is not int or attempt < 1:
+            raise ValueError('expected a stable review task and positive attempt')
+        if fork or not isinstance(member, str) or not member.strip() or member == parent_id:
+            raise ValueError('an independent reviewer without a context fork is required')
+        with self.lock():
+            prepared = self._prepared_inputs()
+            history = self._checkpoint_history(digest(prepared[3]['preparation.json'])).get(task, {})
+            states = history.get(attempt, {})
+            intent = states.get('intent', {})
+            if (attempt != max(history, default=0) or set(states) != {'intent'}
+                    or intent.get('parent_id') != parent_id or intent.get('binding_id') != binding
+                    or confined(self.run, 'sealed').exists()):
+                raise ValueError('dispatch requires the open review intent for this parent and binding')
+            if member in {a['author'] for a in prepared[0]['artifacts']}:
+                raise ValueError('an independent reviewer is required')
+            saved = confined(self.run, f'review-bindings/{binding}.json')
+            if (self._current_binding_id(prepared) != binding or not saved.is_file()
+                    or digest(saved.read_bytes()) != binding):
+                raise ValueError('current saved review binding required')
+            request = {'role': 'reviewer', 'task': task, 'attempt': attempt,
+                       'member': member, 'binding': binding}
+            reservation = confined(self.run, f'review-requests/{task}.{attempt}.json')
+            if reservation.exists():
+                raise ValueError('review request already reserved; reconcile its native delivery')
+            reservation.parent.mkdir(exist_ok=True)
+            atomic_file(reservation, encoded(request))
+        return send(request)
+
     def _revision(self, history, attempt, parent_id, request):
         previous = history[attempt - 1].get('settled')
         if not previous or previous['parent_id'] != parent_id or previous.get('binding_id'):
@@ -427,7 +459,7 @@ class Batch:
         if save_binding:
             with self.lock():
                 path = self._save_binding(binding)
-            return {'ok': True, 'mechanical': 'pass', 'binding_path': str(path)}
+            return {'ok': True, 'mechanical': 'pass', 'binding_path': str(path), 'binding_id': path.stem}
         return {'ok': True, 'mechanical': 'pass', 'binding': binding}
 
     def _review_delta(self, binding, previous_id, include, spec):
@@ -878,7 +910,7 @@ def capture(output, command):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
-    for name in ('prepare', 'check', 'review-input', 'approve', 'seal', 'checkpoint', 'status', 'record-delivery'):
+    for name in ('prepare', 'check', 'review-input', 'approve', 'seal', 'checkpoint', 'status', 'record-delivery', 'dispatch-review'):
         p = sub.add_parser(name)
         p.add_argument('--workspace', required=True)
         p.add_argument('--run-dir', required=True)
@@ -887,6 +919,12 @@ def main(argv=None):
             p.add_argument('--handoff', action='store_true', help='Write a small first-dispatch packet in a fresh batch')
             p.add_argument('--dispatch', action='store_true', help='Prepare a fresh batch and return its frozen assignment spec to the incoming coordinator')
             p.add_argument('--brief', help='Optional workspace-relative task brief listed in spec.sources')
+        if name == 'dispatch-review':
+            for flag in ('task-id', 'parent-id', 'member', 'binding-id'):
+                p.add_argument('--' + flag, required=True)
+            p.add_argument('--attempt', type=int, required=True)
+            p.add_argument('adapter', nargs=argparse.REMAINDER,
+                           help='-- HOST_COMMAND [args]; receives the checked native request as JSON on stdin')
         if name == 'record-delivery':
             p.add_argument('--record', required=True, help='Host job JSON export, or - for stdin. Required fields: '
                            'task, attempt, parent_id, agent_id, status, native_ref, evidence, evidence_sha256, prepared_sha256')
@@ -950,6 +988,18 @@ def main(argv=None):
                 result = batch.review_input(args.since_binding, args.include)
             elif args.command == 'approve':
                 result = batch.approve(args.binding_id, args.reviewer, args.passed, args.report, args.approval)
+            elif args.command == 'dispatch-review':
+                adapter = args.adapter[1:] if args.adapter[:1] == ['--'] else args.adapter
+                if not adapter:
+                    raise ValueError('a host adapter command is required')
+
+                def send(request):
+                    proc = subprocess.run(adapter, input=encoded(request), stdout=subprocess.PIPE)
+                    return {'ok': proc.returncode == 0, 'host_exit_code': proc.returncode,
+                            'host_response': proc.stdout.decode('utf-8', errors='replace')}
+
+                result = batch.dispatch_review(args.task_id, args.attempt, args.parent_id,
+                                               args.member, args.binding_id, send)
             elif args.command == 'record-delivery':
                 raw = sys.stdin.buffer.read() if args.record == '-' else Path(args.record).read_bytes()
                 result = batch.record_delivery(raw)

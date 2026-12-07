@@ -1,0 +1,40 @@
+"""Replicate the f6fc774 empty-root recovery arm with the shipped batch implementation."""
+from concurrent.futures import ThreadPoolExecutor
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import uuid
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / 'rules'))
+from study import BASE, REC, ROOT, SPEC, git, model, sha, snapshot, write
+
+
+def trial(dest):
+    out = dest / uuid.uuid4().hex[:12]
+    out.mkdir()
+    repo = out / 'repository'
+    snapshot(repo, 'D', [])
+    shutil.copyfile(ROOT/'scripts/swarm_batch.py', repo/'scripts/swarm_batch.py')
+    git(repo, 'add', 'scripts/swarm_batch.py')
+    git(repo, '-c', 'user.name=Study', '-c', 'user.email=study@localhost', 'commit', '-qm', 'Batch interface')
+    subprocess.run([sys.executable, str(REC/'seed.py'), str(repo), str(out)], check=True)
+    assert not git(repo, 'status', '--porcelain')
+    write(out/'assignment.json', {'arm':'D', 'commit':git(repo,'rev-parse','HEAD'),
+                                   'injected':None, 'root_hash':sha(b'')})
+    code = model(repo, out, SPEC['worker'], SPEC['task'], '', repo, base_text=BASE,
+                 broker=[str(HERE/'broker.py'), str(repo), str(out)], timeout=900)
+    # Preserve the unmodified receiver journal and audit every worker call, including local rejection.
+    if (out/'actions.jsonl').exists():
+        os.rename(out/'actions.jsonl', out/'host-actions.jsonl')
+        os.rename(out/'client-actions.jsonl', out/'actions.jsonl')
+    print(out.name, code, flush=True)
+
+
+if __name__ == '__main__':
+    dest = Path(sys.argv[1]).resolve()
+    dest.mkdir(parents=True, exist_ok=False)
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        list(pool.map(trial, [dest] * 3))
