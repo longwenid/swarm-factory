@@ -10,9 +10,8 @@ sys.path.insert(0, str(HERE.parent/'receipt'))
 from replay import digest, read, require, verify
 
 
-def main():
-    evidence = HERE/'evidence'
-    verify(evidence)
+def verify_dispatch(evidence):
+    statuses = verify(evidence)
     rows = read(evidence/'scores.json')
     traces = read(evidence/'provenance.json')
     judgments = read(evidence/'judgments.json')
@@ -63,7 +62,8 @@ def main():
                 and row['total'] == sum(row['probes']) + sum(row['judge']), 'score mismatch')
         print(f'{key} — {row["host_requests"]} host request, current independent approval, sealed')
     require(len(sessions) == 7, 'worker, reviewer or judge session reused')
+    return statuses
 
 
 if __name__ == '__main__':
-    main()
+    verify_dispatch(HERE/'evidence')

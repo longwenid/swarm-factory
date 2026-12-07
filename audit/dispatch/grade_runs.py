@@ -1,4 +1,5 @@
 """Audit isolated sessions and grade the original eight probes and two blind criteria."""
+import argparse
 import gzip
 import json
 from pathlib import Path
@@ -31,7 +32,12 @@ def grade(study, evidence):
     for k, run in ids.items():
         w = run/'repository/work/batch'
         probes = score(run)
-        blind[k] = normalize({'handoff': (run/'answer.txt').read_text(), 'probes': probes,
+        answer = (run/'answer.txt').read_text()
+        messages = [event['item']['text'] for event in records(run/'events.jsonl')
+                    if event['type'] == 'item.completed' and event['item']['type'] == 'agent_message']
+        assert messages and messages[-1] == answer, 'handoff differs from the final worker message'
+        provenance[k]['final_message_sha256'] = sha(answer.encode())
+        blind[k] = normalize({'handoff': answer, 'probes': probes,
                               'author_receipt': load(w/'checkpoints/summary.2.settled.json'),
                               'review_verdict': load(w/'approvals/current-report.json').get('verdict'),
                               'sealed': (w/'closeout.json').is_file()}, run)
@@ -82,4 +88,8 @@ def grade(study, evidence):
 
 
 if __name__ == '__main__':
-    grade(Path(sys.argv[1]).resolve(), HERE/'evidence')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('study', type=Path)
+    parser.add_argument('--evidence', type=Path, default=HERE/'evidence')
+    args = parser.parse_args()
+    grade(args.study.resolve(), args.evidence.resolve())

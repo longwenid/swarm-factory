@@ -39,6 +39,7 @@ def verify(evidence):
     receipts = read(evidence/'blind-receipts.json')
     require(len(receipts) == 3 and set(receipts) == {p.stem for p in evidence.glob('*.zip')},
             'expected all three blinded receipt archives')
+    statuses = {}
     for alias, receipt in receipts.items():
         with tempfile.TemporaryDirectory() as temp, ZipFile(evidence/(alias+'.zip')) as bundle:
             root = Path(temp).resolve()
@@ -79,7 +80,9 @@ def verify(evidence):
                     and report['verification']['total']=={'units':158, 'cents':1995006}
                     and report['verification']['rows']==120 and report['verification']['regions']==4
                     and all(report['verification']['checks'].values()), 'missing current semantic review')
+            statuses[alias] = status
             print(f'{alias} verified')
+    return statuses
 
 
 if __name__ == '__main__':

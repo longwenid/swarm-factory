@@ -19,5 +19,7 @@ jobs:
         run: python audit/receipt/replay.py
       - name: Replay dispatch requests and sealed empty-root recoveries
         run: python audit/dispatch/verify.py
+      - name: Replay review delivery citations in outgoing handoffs
+        run: python audit/handoff/replay_handoffs.py
       - run: python factory.py check
       - run: node tests/office-layout.mjs
